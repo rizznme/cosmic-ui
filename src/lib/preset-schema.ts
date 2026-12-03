@@ -433,5 +433,15 @@ export const partSchemas: Record<string, PartSchema> = Object.assign(
   ...Object.values(schemas).map((c) => c.parts),
 );
 
+/** Colors everything is built on, by the name they have in a preset's `theme`. */
+export const themeColors = {
+  primary: "--color-primary",
+  accent: "--color-accent",
+  destructive: "--color-destructive",
+  success: "--color-success",
+  background: "--color-background",
+  foreground: "--color-foreground",
+};
+
 /** What /r/presets.json serves, and what compilePreset expects. */
-export const presetSchema = { version: PRESET_VERSION, components: schemas };
+export const presetSchema = { version: PRESET_VERSION, theme: themeColors, components: schemas };

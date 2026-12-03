@@ -93,7 +93,7 @@ function compileSizes(part, source, where) {
 
 /**
  * @param {any} preset An exported preset file.
- * @param {{ version: number, components: Record<string, { parts: Record<string, any> }> }} schema
+ * @param {{ version: number, theme?: Record<string, string>, components: Record<string, { parts: Record<string, any> }> }} schema
  * @returns {{ frames: Record<string, any>, css: string, components: string[], unknown: string[] }}
  */
 export function compilePreset(preset, schema) {
@@ -112,6 +112,11 @@ export function compilePreset(preset, schema) {
     if (same) same.lines.push(...lines);
     else rules.push({ selector, lines });
   };
+
+  const theme = Object.entries(schema.theme ?? {}).flatMap(([key, name]) =>
+    preset.theme?.[key] === undefined ? [] : [`${name}: ${color(preset.theme[key], "the theme of this preset")};`],
+  );
+  rule(":root", theme);
 
   // In the schema's order, not the file's: a part that borrows Button's
   // variables has to come after Button to override them.

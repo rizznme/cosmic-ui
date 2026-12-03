@@ -19,7 +19,9 @@ function usePresence(open: MaybeRefOrGetter<boolean>) {
 
   return {
     present: computed(() => api.value.present),
-    setNode: (node: HTMLElement | null) => api.value.setNode(node),
+    // Vue types a template ref as anything it could hold. Here it is always an
+    // element, since it only ever goes on a plain tag.
+    setNode: (node: unknown) => api.value.setNode(node as HTMLElement | null),
   };
 }
 

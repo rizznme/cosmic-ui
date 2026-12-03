@@ -16,6 +16,8 @@ export type RegistryItem = {
   name: string;
   framework: "react" | "vue";
   description: string;
+  /** How to use it: the code of the demo on this site, so it is known to work. */
+  example?: string;
   files: RegistryFile[];
   /** npm packages to install. */
   dependencies: string[];
@@ -38,6 +40,21 @@ const vueFiles = import.meta.glob("../components/ui-vue/**/*.{ts,vue}", {
   query: "?raw",
   import: "default",
 }) as RawModules;
+
+const reactDemos = import.meta.glob("../components/demos/react/*.tsx", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as RawModules;
+
+const vueDemos = import.meta.glob("../components/demos/vue/*.vue", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as RawModules;
+
+/** Components whose demo goes by another name. */
+const DEMO_NAMES: Record<string, string> = { "date-picker": "datepicker" };
 
 const DESCRIPTIONS: Record<string, string> = {
   accordion: "A vertically stacked set of interactive headings.",
@@ -139,6 +156,7 @@ function build(
   root: string,
   framework: "react" | "vue",
   alias: string,
+  demos: RawModules,
 ): RegistryItem[] {
   const groups = groupByComponent(modules, root);
   const items: RegistryItem[] = [];
@@ -155,10 +173,15 @@ function build(
       })
       .sort((a, b) => a.path.localeCompare(b.path));
 
+    const demo = Object.entries(demos).find(
+      ([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === (DEMO_NAMES[name] ?? name),
+    )?.[1];
+
     items.push({
       name,
       framework,
       description: DESCRIPTIONS[name] ?? `The ${name} component.`,
+      ...(demo ? { example: rewriteImports(demo, alias) } : {}),
       files: outFiles,
       dependencies: [...deps].sort(),
       registryDependencies: [...regDeps].sort(),
@@ -170,8 +193,8 @@ function build(
 
 export function getRegistry(alias = "@/components"): RegistryItem[] {
   return [
-    ...build(reactFiles, "components/ui", "react", alias),
-    ...build(vueFiles, "components/ui-vue", "vue", alias),
+    ...build(reactFiles, "components/ui", "react", alias, reactDemos),
+    ...build(vueFiles, "components/ui-vue", "vue", alias, vueDemos),
   ];
 }
 
