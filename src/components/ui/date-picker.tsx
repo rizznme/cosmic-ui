@@ -1,5 +1,7 @@
 import { createContext, useContext, useId } from "react";
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, X } from "lucide-react";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as datePickerMachine from "@zag-js/date-picker";
@@ -34,11 +36,18 @@ function DatePickerControl({ className }: { className?: string }) {
   return (
     <div
       {...api.getControlProps()}
+      data-slot="date-picker-control"
       className={twMerge([
-        "flex items-center gap-2 border border-primary/30 bg-primary/10 px-3 py-2 w-fit",
+        "relative isolate flex items-center gap-2 px-3 py-2 w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
         className,
       ])}
     >
+      <Frame
+        className="-z-10"
+        paths={presetFrames["date-picker-control"] ?? parsePaths(
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+        )}
+      />
       <input
         {...api.getInputProps({ index: 0 })}
         placeholder="Pick a date"
@@ -85,8 +94,15 @@ function DatePickerContent({
       <div {...positionerProps} style={{ ...positionerProps.style, zIndex: 70 }}>
         <div
           {...api.getContentProps()}
-          className={twMerge(["border border-primary/30 bg-background outline-none", className])}
+          data-slot="date-picker-content"
+          className={twMerge(["relative isolate outline-none [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]", className])}
         >
+          <Frame
+            className="-z-10"
+            paths={presetFrames["date-picker-content"] ?? parsePaths(
+              '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+            )}
+          />
           {children}
         </div>
       </div>

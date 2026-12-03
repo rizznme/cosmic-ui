@@ -1,5 +1,7 @@
 import { createContext, useContext, useId } from "react";
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as avatarMachine from "@zag-js/avatar";
 
@@ -25,11 +27,18 @@ function AvatarRoot({
     <AvatarContext.Provider value={api}>
       <span
         {...api.getRootProps()}
+        data-slot="avatar"
         className={twMerge([
-          "relative inline-flex size-10 items-center justify-center overflow-hidden border border-primary/30 bg-primary/10",
+          "relative isolate inline-flex size-10 items-center justify-center overflow-hidden [--color-frame-1-stroke:var(--avatar-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--avatar-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
           className,
         ])}
       >
+        <Frame
+          className="-z-10"
+          paths={presetFrames["avatar"] ?? parsePaths(
+            '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+          )}
+        />
         {children}
       </span>
     </AvatarContext.Provider>

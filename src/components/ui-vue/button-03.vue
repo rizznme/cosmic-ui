@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import { twMerge } from "tailwind-merge";
+import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
+import { presetFrames } from "@/components/ui-vue/preset";
 
 defineOptions({ inheritAttrs: false });
 const { class: className } = defineProps<{ class?: string }>();
@@ -15,20 +17,25 @@ const forwardedAttrs = computed(() => {
   const { slot: _slot, ...rest } = attrs;
   return rest;
 });
+const framePaths = presetFrames["button-03"] ?? parsePaths(
+  '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+);
 </script>
 
 <template>
   <button
     v-bind="forwardedAttrs"
+    data-slot="button-03"
     :class="
       twMerge([
-        'px-6 py-2.5 font-medium cursor-pointer border border-primary bg-primary text-primary-foreground transition-colors',
-        'hover:bg-primary/90',
+        'relative isolate px-6 py-2.5 font-medium cursor-pointer text-primary-foreground [--color-frame-1-stroke:var(--button-03-frame-1-stroke,var(--color-primary))] [--color-frame-1-fill:var(--button-03-frame-1-fill,var(--color-primary))] hover:[--color-frame-1-fill:color-mix(in_oklab,var(--color-primary)_90%,transparent)] transition-colors',
+        '',
         'disabled:opacity-40 disabled:pointer-events-none',
         className,
       ])
     "
   >
+    <Frame class="-z-10" :paths="framePaths" />
     <slot />
   </button>
 </template>

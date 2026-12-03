@@ -1,5 +1,7 @@
 import { createContext, useContext, useId } from "react";
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { X } from "lucide-react";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as dialogMachine from "@zag-js/dialog";
@@ -47,11 +49,11 @@ type SheetSide = "top" | "right" | "bottom" | "left";
 // stay the same across all four.
 const sideClasses: Record<SheetSide, string> = {
   right:
-    "inset-y-0 right-0 h-full w-full max-w-sm border-l border-primary/30 data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
-  left: "inset-y-0 left-0 h-full w-full max-w-sm border-r border-primary/30 data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
-  top: "inset-x-0 top-0 w-full border-b border-primary/30 data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
+    "inset-y-0 right-0 h-full w-full max-w-sm data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+  left: "inset-y-0 left-0 h-full w-full max-w-sm data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
+  top: "inset-x-0 top-0 w-full data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
   bottom:
-    "inset-x-0 bottom-0 w-full border-t border-primary/30 data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+    "inset-x-0 bottom-0 w-full data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
 };
 
 function SheetContent({
@@ -74,16 +76,23 @@ function SheetContent({
       <div {...api.getPositionerProps()}>
         <div
           {...api.getContentProps()}
+          data-slot="sheet-content"
           ref={content.ref}
           hidden={!content.present}
           className={twMerge([
-            "outline-none fixed z-50 p-6 bg-background overflow-y-auto",
+            "outline-none fixed z-50 p-6 isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]",
             "[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300",
             "[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250",
             sideClasses[side],
             className,
           ])}
         >
+          <Frame
+            className="-z-10"
+            paths={presetFrames["sheet-content"] ?? parsePaths(
+              '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+            )}
+          />
           {children}
         </div>
       </div>

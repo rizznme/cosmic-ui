@@ -1,12 +1,24 @@
 import { ChevronRight } from "lucide-react";
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 
 function BreadcrumbRoot({
   children,
   className,
 }: React.PropsWithChildren<{ className?: string }>) {
   return (
-    <nav aria-label="breadcrumb" className={className}>
+    <nav
+      aria-label="breadcrumb"
+      data-slot="breadcrumb"
+      className={twMerge(["relative isolate inline-block px-4 py-2.5 [--color-frame-1-stroke:var(--breadcrumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--breadcrumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_5%,transparent))]", className])}
+    >
+      <Frame
+        className="-z-10"
+        paths={presetFrames["breadcrumb"] ?? parsePaths(
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+        )}
+      />
       {children}
     </nav>
   );

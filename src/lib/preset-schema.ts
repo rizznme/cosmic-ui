@@ -434,6 +434,34 @@ export const schemas: Record<string, ComponentSchema> = {
   },
 };
 
+
+// ---------------------------------------------------------------- square ones
+// Drawn as a plain box until a style gives them a shape of their own.
+
+const box = (slot: string, label: string, states?: PartSchema["states"]) => part(slot, label, { frames: 1, states });
+const selectedOrNot = (slot: string) => ({
+  default: { label: "Default", selector: `[data-slot="${slot}"]` },
+  selected: { label: "Selected", selector: `[data-slot="${slot}"][data-selected]` },
+});
+
+Object.assign(schemas, {
+  "alert-dialog": { label: "Alert Dialog", parts: box("alert-dialog-content", "Window") },
+  sheet: { label: "Sheet", parts: box("sheet-content", "Panel") },
+  "date-picker": {
+    label: "Date Picker",
+    parts: { ...box("date-picker-control", "Field"), ...box("date-picker-content", "Calendar") },
+  },
+  "number-input": { label: "Number Input", parts: box("number-input-control", "Field") },
+  pagination: { label: "Pagination", states: "State", parts: box("pagination-item", "Page", selectedOrNot("pagination-item")) },
+  "button-group": { label: "Button Group", parts: box("button-group", "Group") },
+  breadcrumb: { label: "Breadcrumb", parts: box("breadcrumb", "Trail") },
+  avatar: { label: "Avatar", parts: box("avatar", "Avatar") },
+  table: { label: "Table", parts: box("table", "Table") },
+  "button-01": { label: "Outline Button", parts: box("button-01", "Button") },
+  "button-02": { label: "Ghost Button", parts: box("button-02", "Button") },
+  "button-03": { label: "Solid Button", parts: box("button-03", "Button") },
+} satisfies Record<string, ComponentSchema>);
+
 export const PRESET_VERSION = 1;
 
 export const partSchemas: Record<string, PartSchema> = Object.assign(

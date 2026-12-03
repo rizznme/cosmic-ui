@@ -1,5 +1,7 @@
 import { createContext, useContext, useId } from "react";
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as dialogMachine from "@zag-js/dialog";
 import { Button } from "@/components/ui/button";
@@ -66,15 +68,22 @@ function AlertDialogContent({
       <div {...api.getPositionerProps()}>
         <div
           {...api.getContentProps()}
+          data-slot="alert-dialog-content"
           ref={content.ref}
           hidden={!content.present}
           className={twMerge([
-            "outline-none fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-lg p-6 border border-primary/30 bg-background",
+            "outline-none fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-lg p-6 isolate [--color-frame-1-stroke:var(--alert-dialog-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--alert-dialog-content-frame-1-fill,var(--color-background))]",
             "[&[data-state='open']]:animate-in [&[data-state='open']]:fade-in-0 [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:duration-250",
             "[&[data-state='closed']]:animate-out [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:duration-400",
             className,
           ])}
         >
+          <Frame
+            className="-z-10"
+            paths={presetFrames["alert-dialog-content"] ?? parsePaths(
+              '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+            )}
+          />
           {children}
         </div>
       </div>

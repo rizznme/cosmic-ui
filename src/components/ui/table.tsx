@@ -1,11 +1,19 @@
 import { twMerge } from "tailwind-merge";
+import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 
 function TableRoot({
   children,
   className,
 }: React.PropsWithChildren<{ className?: string }>) {
   return (
-    <div className="relative w-full overflow-x-auto">
+    <div data-slot="table" className="relative isolate w-full overflow-x-auto px-2 [--color-frame-1-stroke:var(--table-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--table-frame-1-fill,color-mix(in_oklab,var(--color-primary)_4%,transparent))]">
+      <Frame
+        className="-z-10"
+        paths={presetFrames["table"] ?? parsePaths(
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+        )}
+      />
       <table className={twMerge(["w-full border-collapse", className])}>
         {children}
       </table>

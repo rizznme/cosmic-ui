@@ -2,6 +2,8 @@
 import { inject } from "vue";
 import { Calendar as CalendarIcon, X } from "@lucide/vue";
 import { twMerge } from "tailwind-merge";
+import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
+import { presetFrames } from "@/components/ui-vue/preset";
 import { DatePickerApiKey } from "./context";
 
 const { class: className } = defineProps<{ class?: string }>();
@@ -9,15 +11,20 @@ const { class: className } = defineProps<{ class?: string }>();
 const injectedApi = inject(DatePickerApiKey);
 if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
 const api = injectedApi;
+const framePaths = presetFrames["date-picker-control"] ?? parsePaths(
+  '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+);
 </script>
 
 <template>
   <div
     v-bind="api.getControlProps()"
+    data-slot="date-picker-control"
     :class="
-      twMerge(['flex items-center gap-2 border border-primary/30 bg-primary/10 px-3 py-2 w-fit', className])
+      twMerge(['relative isolate flex items-center gap-2 px-3 py-2 w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
     "
   >
+    <Frame class="-z-10" :paths="framePaths" />
     <input
       v-bind="api.getInputProps({ index: 0 })"
       placeholder="Pick a date"

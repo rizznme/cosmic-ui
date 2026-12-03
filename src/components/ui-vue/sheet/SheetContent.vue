@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { inject } from "vue";
 import { twMerge } from "tailwind-merge";
+import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
+import { presetFrames } from "@/components/ui-vue/preset";
 import Portal from "@/components/ui-vue/portal.vue";
 import { usePresence } from "@/components/ui-vue/presence";
 import { SheetApiKey } from "./context";
@@ -24,12 +26,15 @@ const content = usePresence(() => api.value.open);
 // the same across all four.
 const sideClasses: Record<SheetSide, string> = {
   right:
-    "inset-y-0 right-0 h-full w-full max-w-sm border-l border-primary/30 data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
-  left: "inset-y-0 left-0 h-full w-full max-w-sm border-r border-primary/30 data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
-  top: "inset-x-0 top-0 w-full border-b border-primary/30 data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
+    "inset-y-0 right-0 h-full w-full max-w-sm data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+  left: "inset-y-0 left-0 h-full w-full max-w-sm data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
+  top: "inset-x-0 top-0 w-full data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
   bottom:
-    "inset-x-0 bottom-0 w-full border-t border-primary/30 data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+    "inset-x-0 bottom-0 w-full data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
 };
+const framePaths = presetFrames["sheet-content"] ?? parsePaths(
+  '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+);
 </script>
 
 <template>
@@ -43,11 +48,12 @@ const sideClasses: Record<SheetSide, string> = {
     <div v-bind="api.getPositionerProps()">
       <div
         v-bind="api.getContentProps()"
+        data-slot="sheet-content"
         :ref="content.setNode"
         :hidden="!content.present.value"
         :class="
           twMerge([
-            'outline-none fixed z-50 p-6 bg-background overflow-y-auto',
+            'outline-none fixed z-50 p-6 isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]',
             `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
             `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
             sideClasses[side],
@@ -55,6 +61,7 @@ const sideClasses: Record<SheetSide, string> = {
           ])
         "
       >
+        <Frame class="-z-10" :paths="framePaths" />
         <slot />
       </div>
     </div>
