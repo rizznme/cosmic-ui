@@ -45,3 +45,7 @@ npm run preview
 3. Add the route: `src/pages/docs/<name>.astro`, rendering
    `<DocsLayout><YourPage client:load /></DocsLayout>`.
 4. Add a nav link in `src/components/SiteChrome.tsx`'s `docLinks`.
+
+## License
+
+[MIT](LICENSE). Free for personal and commercial projects.
