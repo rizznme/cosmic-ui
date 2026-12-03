@@ -168,21 +168,22 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
           return evaluateArithmetic(replaced);
         }
 
-        function buildPathD(pathCmds, width, height) {
+        function buildPathD(pathCmds, width, height, precise) {
+          // Whole pixels, unless the path keeps fractions in its offsets.
+          function snap(value, axis) {
+            function at(w, h) {
+              return value.indexOf("%") !== -1 || /[+\-*/]/.test(value)
+                ? evalExpression(value.replace(/%/g, "* " + axis + " / 100"), w, h)
+                : parseFloat(value);
+            }
+            var exact = at(width, height);
+            if (!precise) return Math.trunc(exact);
+            var offset = at(0, 0);
+            return Math.round((Math.floor(exact - offset + 1e-6) + offset) * 100) / 100;
+          }
           return pathCmds
             .map(function (cmd) {
-              var c = cmd[0],
-                x = cmd[1],
-                y = cmd[2];
-              var px =
-                x.indexOf("%") !== -1 || /[+\-*/]/.test(x)
-                  ? evalExpression(x.replace(/%/g, "* width / 100"), width, height)
-                  : parseFloat(x);
-              var py =
-                y.indexOf("%") !== -1 || /[+\-*/]/.test(y)
-                  ? evalExpression(y.replace(/%/g, "* height / 100"), width, height)
-                  : parseFloat(y);
-              return c + " " + Math.trunc(px) + "," + Math.trunc(py);
+              return cmd[0] + " " + snap(cmd[1], "width") + "," + snap(cmd[2], "height");
             })
             .join(" ");
         }
@@ -237,7 +238,7 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
             var p = paths[i];
             inner +=
               '<path d="' +
-              buildPathD(p.path, width, height) +
+              buildPathD(p.path, width, height, p.precise) +
               '" fill="' +
               resolveColor(p.style.fill) +
               '" stroke="' +

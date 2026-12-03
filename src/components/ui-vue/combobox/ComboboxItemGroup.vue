@@ -14,8 +14,9 @@ const groupId = useId();
 
 <template>
   <div
-    v-bind="api.getItemGroupProps({ id: groupId })"
-    :class="twMerge(['relative flex flex-col gap-2.5 px-6 pt-4 pb-7', className])"
+    data-slot="combobox-list"
+      v-bind="api.getItemGroupProps({ id: groupId })"
+    :class="twMerge(['relative flex flex-col gap-[var(--combobox-content-item-gap,0.625rem)] px-[var(--combobox-content-padding-x,1.5rem)] py-[var(--combobox-content-padding-y,1rem_1.75rem)]', className])"
   >
     <slot />
   </div>

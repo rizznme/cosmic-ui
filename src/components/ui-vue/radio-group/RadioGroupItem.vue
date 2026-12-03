@@ -15,7 +15,7 @@ provide(RadioGroupItemValueKey, value);
 <template>
   <label
     v-bind="api.getItemProps({ value })"
-    :class="twMerge(['flex gap-3.5 items-center cursor-pointer', className])"
+    :class="twMerge(['flex gap-[var(--radio-label-gap,0.875rem)] items-center cursor-pointer', className])"
   >
     <slot />
     <input v-bind="api.getItemHiddenInputProps({ value })" />

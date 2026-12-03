@@ -16,10 +16,11 @@ if (value === undefined) throw new Error("AccordionTrigger must be used within <
 
 <template>
   <button
+    data-slot="accordion-trigger"
     v-bind="api.getItemTriggerProps({ value })"
     :class="
       twMerge([
-        'flex items-center data-[state=open]:text-shadow-lg text-shadow-primary font-bold cursor-pointer w-full group py-2 -my-2 data-[state=open]:pt-3.5 transition-[padding] duration-100',
+        'flex items-center font-bold text-[length:var(--accordion-trigger-text-size,inherit)] leading-[var(--accordion-trigger-line-height,inherit)] text-[color:var(--accordion-trigger-text-color,inherit)] data-[state=open]:[text-shadow:0_1px_2px_var(--accordion-trigger-glow-color,var(--color-primary)),0_3px_2px_var(--accordion-trigger-glow-color,var(--color-primary)),0_4px_8px_var(--accordion-trigger-glow-color,var(--color-primary))] cursor-pointer w-full group py-2 -my-2 data-[state=open]:pt-3.5 transition-[padding] duration-100',
         className,
       ])
     "

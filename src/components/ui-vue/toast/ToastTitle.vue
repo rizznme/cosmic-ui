@@ -12,10 +12,11 @@ const api = injectedApi;
 
 <template>
   <div
+      data-slot="toast-title"
     v-bind="api.getTitleProps()"
     :class="
       twMerge([
-        'flex items-center text-shadow-lg text-shadow-primary font-bold w-full relative text-nowrap',
+        'flex items-center font-bold w-full relative text-nowrap text-[length:var(--toast-title-text-size,inherit)] leading-[var(--toast-title-line-height,inherit)] text-[color:var(--toast-title-text-color,inherit)] [text-shadow:0_1px_2px_var(--toast-title-glow-color,var(--color-primary)),0_3px_2px_var(--toast-title-glow-color,var(--color-primary)),0_4px_8px_var(--toast-title-glow-color,var(--color-primary))]',
         className,
       ])
     "

@@ -17,8 +17,9 @@ const api = injectedApi;
 
 <template>
   <Button
+    part="select-trigger"
     v-bind="api.getTriggerProps()"
-    :class="twMerge(['w-full min-w-55 px-0 [&>span]:justify-start px-8', className])"
+    :class="twMerge(['w-full min-w-[var(--select-trigger-min-width,13.75rem)] [&>span]:justify-start', className])"
   >
     {{ api.valueAsString || placeholder }}
     <span

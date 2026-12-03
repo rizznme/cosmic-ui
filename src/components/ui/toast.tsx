@@ -4,6 +4,7 @@ import { useMachine, normalizeProps } from "@zag-js/react";
 import * as toast from "@zag-js/toast";
 import { Button } from "@/components/ui/button";
 import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { Portal } from "@/components/ui/portal";
 import { X } from "lucide-react";
 
@@ -73,22 +74,22 @@ function ToastRoot({
       ])}
     >
       <div {...api.getGhostBeforeProps()} />
-      <div
+      <div data-slot="toast"
         className={twMerge([
-          "relative me-1 px-10 py-6 font-orbitron",
-          "[--color-frame-1-stroke:var(--color-primary)]",
-          "[--color-frame-1-fill:var(--color-primary)]/20",
-          "[--color-frame-2-stroke:var(--color-primary)]",
-          "[--color-frame-2-fill:var(--color-primary)]/20",
-          "[--color-frame-3-stroke:var(--color-accent)]",
-          "[--color-frame-3-fill:var(--color-accent)]/35",
+          "relative me-1 px-[var(--toast-padding-x,2.5rem)] py-[var(--toast-padding-y,1.5rem)] font-orbitron",
+          "[--color-frame-1-stroke:var(--toast-frame-1-stroke,var(--color-primary))]",
+          "[--color-frame-1-fill:var(--toast-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
+          "[--color-frame-2-stroke:var(--toast-frame-2-stroke,var(--color-primary))]",
+          "[--color-frame-2-fill:var(--toast-frame-2-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
+          "[--color-frame-3-stroke:var(--toast-frame-3-stroke,var(--color-accent))]",
+          "[--color-frame-3-fill:var(--toast-frame-3-fill,color-mix(in_oklab,var(--color-accent)_35%,transparent))]",
           className,
         ])}
       >
         <Frame
           enableBackdropBlur
           enableViewBox
-          paths={parsePaths(
+          paths={presetFrames["toast"] ?? parsePaths(
             '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","35","0"],["L","0% + 70.5","0"],["L","0% + 87.5","7"],["L","0% + 81.5","0% + 0"],["L","100% - 96.5","0% + 0"],["L","100% - 91.5","0% + 3"],["L","100% - 86.5","0% + 0"],["L","100% - 32.5","0% + 0"],["L","100% - 18.5","0% + 10"],["L","100% + 0","100% - 16"],["L","100% - 9","100% - 6"],["L","0% + 12","100% - 6"],["L","0","100% - 17.5"],["L","16","0% + 14.5"],["L","35","0"]]},{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-2-stroke)","fill":"var(--color-frame-2-fill)"},"path":[["M","20","100% - 6"],["L","100% - 19.5","100% - 6"],["L","100% - 25.5","100% + 0"],["L","26","100% + 0"],["L","20","100% - 6"]]}]'
           )}
         />
@@ -107,9 +108,10 @@ function ToastTitle({
 
   return (
     <div
+      data-slot="toast-title"
       {...api.getTitleProps()}
       className={twMerge([
-        "flex items-center text-shadow-lg text-shadow-primary font-bold w-full relative text-nowrap",
+        "flex items-center font-bold w-full relative text-nowrap text-[length:var(--toast-title-text-size,inherit)] leading-[var(--toast-title-line-height,inherit)] text-[color:var(--toast-title-text-color,inherit)] [text-shadow:0_1px_2px_var(--toast-title-glow-color,var(--color-primary)),0_3px_2px_var(--toast-title-glow-color,var(--color-primary)),0_4px_8px_var(--toast-title-glow-color,var(--color-primary))]",
         className,
       ])}
     >
@@ -126,8 +128,9 @@ function ToastDescription({
 
   return (
     <div
+      data-slot="toast-description"
       {...api.getDescriptionProps()}
-      className={twMerge(["relative pt-2 opacity-80 text-nowrap", className])}
+      className={twMerge(["relative pt-[var(--toast-description-gap,0.5rem)] opacity-80 text-nowrap text-[length:var(--toast-description-text-size,inherit)] leading-[var(--toast-description-line-height,inherit)] text-[color:var(--toast-description-text-color,inherit)]", className])}
     >
       {children}
     </div>
@@ -139,13 +142,19 @@ function ToastCloseTrigger({ className }: { className?: string }) {
 
   return (
     <Button
+      data-slot="toast-close"
+      customPaths={[
+        presetFrames["toast-close"] ?? parsePaths(
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","100% - 17","0"],["L","7","0"],["L","0","0% + 9.5"],["L","18","100% - 1"],["L","100% - 4","100% - 1"],["L","100%","100% - 10"],["L","100% - 17","0"]]}]'
+        ),
+      ]}
       {...api.getCloseTriggerProps()}
       shape="flat"
       variant="accent"
       enableViewBox
       className={twMerge([
-        "absolute right-2 -top-1.5 px-4 py-1.5 transform scale-x-[-1]",
-        "[--color-frame-1-fill:var(--color-accent)]/70",
+        "absolute right-2 -top-1.5 px-[var(--toast-close-padding-x,1rem)] py-[var(--toast-close-padding-y,0.375rem_0.5625rem)]",
+        "[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_70%,transparent))]",
         className,
       ])}
     >

@@ -2,6 +2,7 @@
 import { computed, useAttrs } from "vue";
 import { twMerge } from "tailwind-merge";
 import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
+import { presetFrames } from "@/components/ui-vue/preset";
 
 defineOptions({ inheritAttrs: false });
 
@@ -15,29 +16,28 @@ const forwardedAttrs = computed(() => {
   return rest;
 });
 
-const framePaths = parsePaths(
-  '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","17","0"],["L","100% - 7","0"],["L","100% + 0","0% + 9.5"],["L","100% - 18","100% - 6"],["L","4","100% - 6"],["L","0","100% - 15"],["L","17","0"]]},{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-2-stroke)","fill":"var(--color-frame-2-fill)"},"path":[["M","9","100% - 6"],["L","100% - 22","100% - 6"],["L","100% - 25","100% + 0"],["L","12","100% + 0"],["L","9","100% - 6"]]}]'
+const framePaths = presetFrames["input"] ?? parsePaths(
+  '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","17","0"],["L","100% - 7","0"],["L","100% + 0","0% + 9.5"],["L","100% - 18","100% - 1"],["L","4","100% - 1"],["L","0","100% - 10"],["L","17","0"]]}]'
 );
 </script>
 
 <template>
   <div
+      data-slot="input"
     :class="
       twMerge([
-        'relative',
-        '[--color-frame-1-stroke:var(--color-primary)]/70',
-        '[--color-frame-1-fill:var(--color-primary)]/10',
-        '[--color-frame-2-stroke:transparent]',
-        '[--color-frame-2-fill:transparent]',
+        'relative -mb-[3px]',
+        '[--color-frame-1-stroke:var(--input-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_70%,transparent))]',
+        '[--color-frame-1-fill:var(--input-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]',
       ])
     "
   >
-    <div class="absolute inset-0 -mb-2 [&>svg]:drop-shadow-[0_0px_20px_var(--color-primary)]">
+    <div class="absolute inset-0 [&>svg]:drop-shadow-[0_0px_var(--input-glow-size,20px)_var(--input-glow-color,var(--color-primary))]">
       <Frame :paths="framePaths" />
     </div>
     <input
       v-bind="forwardedAttrs"
-      class="w-full outline-none px-8 py-2 relative placeholder:text-foreground/70"
+      class="w-full outline-none px-[var(--input-padding-x,2rem)] py-[var(--input-padding-y,0.5rem_0.6875rem)] text-[length:var(--input-text-size,inherit)] leading-[var(--input-line-height,inherit)] text-[color:var(--input-text-color,inherit)] relative placeholder:text-foreground/70"
     />
   </div>
 </template>

@@ -63,6 +63,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "number-input": "A control for entering a number, with increment/decrement buttons.",
   pagination: "Splits a long list of data into pages.",
   portal: "Renders children into a different part of the DOM tree.",
+  preset: "Holds the frame outlines from an exported preset. Written by the CLI.",
   presence: "Keeps an element mounted while it animates out.",
   "radio-group": "A set of controls where only one may be selected.",
   select: "A control for picking one option from a list.",

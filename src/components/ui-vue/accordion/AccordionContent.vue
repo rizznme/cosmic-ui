@@ -15,10 +15,11 @@ if (value === undefined) throw new Error("AccordionContent must be used within <
 
 <template>
   <div
+    data-slot="accordion-content"
     v-bind="api.getItemContentProps({ value })"
     :class="
       twMerge([
-        'py-2 mt-1 opacity-80 data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0',
+        'py-2 mt-[var(--accordion-content-gap,0.25rem)] opacity-80 text-[length:var(--accordion-content-text-size,inherit)] leading-[var(--accordion-content-line-height,inherit)] text-[color:var(--accordion-content-text-color,inherit)] data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0',
         className,
       ])
     "

@@ -128,7 +128,7 @@ export function SiteChrome() {
               <Button
                 shape="flat"
                 onClick={() => setSearchOpen(true)}
-                className="font-normal px-9 py-[0.45rem] text-xs text-foreground [--color-frame-1-stroke:var(--color-primary)]/50 [--color-frame-1-fill:var(--color-primary)]/8"
+                className="font-normal px-9 pt-[0.45rem] pb-[0.95rem] text-xs text-foreground [--color-frame-1-stroke:var(--color-primary)]/50 [--color-frame-1-fill:var(--color-primary)]/8"
               >
                 <div className="me-10">Search Docs…</div>
                 <div className="ms-auto">{shortcutLabel}</div>
@@ -136,7 +136,7 @@ export function SiteChrome() {
               <a target="_blank" href="https://github.com/rizznme/cosmic-ui">
                 <Button
                   shape="flat"
-                  className="py-[0.45rem] px-6 ms-1 text-foreground [--color-frame-1-stroke:var(--color-accent)]/50 [--color-frame-1-fill:var(--color-accent)]/20"
+                  className="pt-[0.45rem] pb-[0.95rem] px-6 ms-1 text-foreground [--color-frame-1-stroke:var(--color-accent)]/50 [--color-frame-1-fill:var(--color-accent)]/20"
                 >
                   <GithubIcon className="size-4" />
                 </Button>

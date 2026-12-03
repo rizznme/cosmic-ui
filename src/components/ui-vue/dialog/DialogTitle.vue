@@ -17,10 +17,11 @@ const api = injectedApi;
 
 <template>
   <div
+      data-slot="dialog-title"
     v-bind="{ ...api.getTitleProps(), ...attrsWithoutClass }"
     :class="
       twMerge([
-        'font-medium text-shadow-lg text-shadow-primary font-bold text-lg relative',
+        'font-bold text-[length:var(--dialog-title-text-size,var(--text-lg))] leading-[var(--dialog-title-line-height,var(--text-lg--line-height))] text-[color:var(--dialog-title-text-color,inherit)] [text-shadow:0_1px_2px_var(--dialog-title-glow-color,var(--color-primary)),0_3px_2px_var(--dialog-title-glow-color,var(--color-primary)),0_4px_8px_var(--dialog-title-glow-color,var(--color-primary))] relative',
         rawAttrs.class,
       ])
     "

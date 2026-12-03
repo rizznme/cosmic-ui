@@ -17,8 +17,9 @@ const api = injectedApi;
 
 <template>
   <div
+      data-slot="dialog-description"
     v-bind="{ ...api.getDescriptionProps(), ...attrsWithoutClass }"
-    :class="twMerge(['opacity-80 py-2 relative', rawAttrs.class])"
+    :class="twMerge(['opacity-80 pt-[var(--dialog-description-gap,0.5rem)] pb-2 relative text-[length:var(--dialog-description-text-size,inherit)] leading-[var(--dialog-description-line-height,inherit)] text-[color:var(--dialog-description-text-color,inherit)]', rawAttrs.class])"
   >
     <slot />
   </div>

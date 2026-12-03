@@ -20,7 +20,7 @@ provide(RadioGroupApiKey, api);
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" :class="twMerge(['flex flex-col gap-3', rawAttrs.class])">
+  <div v-bind="api.getRootProps()" :class="twMerge(['flex flex-col gap-[var(--radio-item-gap,0.75rem)]', rawAttrs.class])">
     <slot />
   </div>
 </template>

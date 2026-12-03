@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as checkbox from "@zag-js/checkbox";
 import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 import { Check } from "lucide-react";
 
 const CheckboxContext = createContext<ReturnType<typeof checkbox.connect> | null>(
@@ -27,7 +28,7 @@ function CheckboxRoot({
     <CheckboxContext.Provider value={api}>
       <label
         {...api.getRootProps()}
-        className={twMerge(["flex gap-3.5 items-center cursor-pointer", className])}
+        className={twMerge(["flex gap-[var(--checkbox-label-gap,0.875rem)] items-center cursor-pointer", className])}
       >
         {children}
         <input {...api.getHiddenInputProps()} />
@@ -54,20 +55,21 @@ function CheckboxControl({ className }: { className?: string }) {
 
   return (
     <div
-      {...api.getControlProps()}
+      data-slot="checkbox"
+        {...api.getControlProps()}
       className={twMerge([
-        "group relative size-5 flex items-center justify-center data-[state=checked]:drop-shadow-[0_0px_20px_var(--color-primary)]",
-        "[--color-frame-1-stroke:var(--color-primary)]/80",
-        "[--color-frame-1-fill:var(--color-primary)]/10",
+        "group relative size-[var(--checkbox-size,1.25rem)] flex items-center justify-center data-[state=checked]:drop-shadow-[0_0px_var(--checkbox-glow-size,20px)_var(--checkbox-glow-color,var(--color-primary))]",
+        "[--color-frame-1-stroke:var(--checkbox-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_80%,transparent))]",
+        "[--color-frame-1-fill:var(--checkbox-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
         className,
       ])}
     >
       <Frame
-        paths={parsePaths(
+        paths={presetFrames["checkbox"] ?? parsePaths(
           '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","50% - 28.125%","0"],["L","50% + 28.125%","0"],["L","100% + 0","50% - 28.125%"],["L","100% + 0","50% + 28.125%"],["L","50% + 28.125%","100% - 0"],["L","50% - 28.125%","100% + 0"],["L","0","50% + 28.125%"],["L","0","50% - 28.125%"],["L","50% - 28.125%","0"]]}]'
         )}
       />
-      <Check className="group-data-[state=checked]:opacity-100 opacity-0 size-6 -mt-1 -mr-2 stroke-(--color-primary)/80 drop-shadow-[0_0px_2px_var(--color-primary)] transition-all duration-100" />
+      <Check className="group-data-[state=checked]:opacity-100 opacity-0 size-[var(--checkbox-check-size,1.5rem)] -mt-1 -mr-2 stroke-[color:var(--checkbox-check-color,color-mix(in_oklab,var(--color-primary)_80%,transparent))] drop-shadow-[0_0px_2px_var(--color-primary)] transition-all duration-100" />
     </div>
   );
 }

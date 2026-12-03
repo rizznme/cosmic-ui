@@ -20,7 +20,7 @@ provide(TabsApiKey, api);
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" :class="twMerge(['flex flex-col gap-2', rawAttrs.class])">
+  <div v-bind="api.getRootProps()" :class="twMerge(['flex flex-col gap-[var(--tabs-content-gap,0.5rem)]', rawAttrs.class])">
     <slot />
   </div>
 </template>

@@ -19,10 +19,11 @@ provide(SelectItemKey, item);
 
 <template>
   <div
+    data-slot="select-item"
     v-bind="api.getItemProps({ item })"
     :class="
       twMerge([
-        'cursor-pointer flex items-center -mx-3 -my-0.5 px-3 py-0.5 border border-transparent hover:border-primary/30 hover:bg-primary/10 data-[highlighted]:border-primary/30 data-[highlighted]:bg-primary/10',
+        'cursor-pointer flex items-center mx-[calc(var(--select-item-padding-x,0.75rem)*-1)] my-[calc(var(--select-item-padding-y,0.125rem)*-1)] px-[var(--select-item-padding-x,0.75rem)] py-[var(--select-item-padding-y,0.125rem)] border border-transparent text-[length:var(--select-item-text-size,inherit)] leading-[var(--select-item-line-height,inherit)] text-[color:var(--select-item-text-color,inherit)] [--highlight-line:var(--select-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--select-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)',
         rawProps.class,
       ])
     "

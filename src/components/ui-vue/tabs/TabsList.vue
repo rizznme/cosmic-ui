@@ -11,7 +11,7 @@ const api = injectedApi;
 </script>
 
 <template>
-  <div v-bind="api.getListProps()" :class="twMerge(['px-6 flex', className])">
+  <div v-bind="api.getListProps()" :class="twMerge(['pe-6 flex', className])">
     <slot />
   </div>
 </template>

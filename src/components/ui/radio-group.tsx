@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as radioGroup from "@zag-js/radio-group";
 import { Frame, parsePaths } from "@/components/ui/frame";
+import { presetFrames } from "@/components/ui/preset";
 
 const RadioGroupContext = createContext<ReturnType<typeof radioGroup.connect> | null>(
   null
@@ -31,7 +32,7 @@ function RadioGroupRoot({
 
   return (
     <RadioGroupContext.Provider value={api}>
-      <div {...api.getRootProps()} className={twMerge(["flex flex-col gap-3", className])}>
+      <div {...api.getRootProps()} className={twMerge(["flex flex-col gap-[var(--radio-item-gap,0.75rem)]", className])}>
         {children}
       </div>
     </RadioGroupContext.Provider>
@@ -62,7 +63,7 @@ function RadioGroupItem({
     <RadioGroupItemContext.Provider value={{ value }}>
       <label
         {...api.getItemProps({ value })}
-        className={twMerge(["flex gap-3.5 items-center cursor-pointer", className])}
+        className={twMerge(["flex gap-[var(--radio-label-gap,0.875rem)] items-center cursor-pointer", className])}
       >
         {children}
         <input {...api.getItemHiddenInputProps({ value })} />
@@ -91,28 +92,29 @@ function RadioGroupItemControl({ className }: { className?: string }) {
 
   return (
     <div
-      {...api.getItemControlProps({ value })}
+      data-slot="radio"
+        {...api.getItemControlProps({ value })}
       className={twMerge([
-        "group relative size-5 flex items-center justify-center data-[state=checked]:drop-shadow-[0_0px_20px_var(--color-primary)]",
-        "[--color-frame-1-stroke:var(--color-primary)]/70",
-        "[--color-frame-1-fill:var(--color-primary)]/10",
+        "group relative size-[var(--radio-size,1.25rem)] flex items-center justify-center data-[state=checked]:drop-shadow-[0_0px_var(--radio-glow-size,20px)_var(--radio-glow-color,var(--color-primary))]",
+        "[--color-frame-1-stroke:var(--radio-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_70%,transparent))]",
+        "[--color-frame-1-fill:var(--radio-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
         className,
       ])}
     >
       <Frame
-        paths={parsePaths(
+        paths={presetFrames["radio"] ?? parsePaths(
           '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","50% - 28.125%","0"],["L","50% + 28.125%","0"],["L","100% + 0","50% - 28.125%"],["L","100% + 0","50% + 28.125%"],["L","50% + 28.125%","100% - 0"],["L","50% - 28.125%","100% + 0"],["L","0","50% + 28.125%"],["L","0","50% - 28.125%"],["L","50% - 28.125%","0"]]}]'
         )}
       />
-      <div
+      <div data-slot="radio-dot"
         className={twMerge([
-          "group-data-[state=checked]:opacity-100 opacity-0 relative size-3 transition-all duration-100",
-          "[--color-frame-1-stroke:var(--color-primary)]",
-          "[--color-frame-1-fill:var(--color-primary)]/30",
+          "group-data-[state=checked]:opacity-100 opacity-0 relative size-[var(--radio-dot-size,0.75rem)] transition-all duration-100",
+          "[--color-frame-1-stroke:var(--radio-dot-frame-1-stroke,var(--color-primary))]",
+          "[--color-frame-1-fill:var(--radio-dot-frame-1-fill,color-mix(in_oklab,var(--color-primary)_30%,transparent))]",
         ])}
       >
         <Frame
-          paths={parsePaths(
+          paths={presetFrames["radio-dot"] ?? parsePaths(
             '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","50% - 28.125%","0"],["L","50% + 28.125%","0"],["L","100% + 0","50% - 28.125%"],["L","100% + 0","50% + 28.125%"],["L","50% + 28.125%","100% - 0"],["L","50% - 28.125%","100% + 0"],["L","0","50% + 28.125%"],["L","0","50% - 28.125%"],["L","50% - 28.125%","0"]]}]'
           )}
         />

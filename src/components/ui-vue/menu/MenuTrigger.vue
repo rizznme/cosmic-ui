@@ -14,6 +14,7 @@ const api = injectedApi;
 
 <template>
   <Button
+    part="menu-trigger"
     v-bind="api.getTriggerProps()"
     :class="
       twMerge(['data-[state=open]:drop-shadow-[0_0px_20px_var(--color-primary)]', className])
