@@ -68,6 +68,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "button-02": "A variant of Button - no border, just a background tint on hover.",
   "button-03": "A variant of Button - filled block, no border, high contrast.",
   "button-group": "Groups a set of related buttons together with a shared border.",
+  card: "A box that groups content, with an optional title and description.",
   chart: "Renders a Chart.js chart themed to match Cosmic UI.",
   checkbox: "A control that toggles between checked and unchecked.",
   combobox: "An input with an autocomplete list of options.",

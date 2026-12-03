@@ -76,7 +76,7 @@ function ToastRoot({
       <div {...api.getGhostBeforeProps()} />
       <div data-slot="toast"
         className={twMerge([
-          "relative me-1 px-[var(--toast-padding-x,2.5rem)] py-[var(--toast-padding-y,1.5rem)] font-orbitron",
+          "relative me-1 px-[var(--toast-padding-x,2.5rem)] py-[var(--toast-padding-y,1.5rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]",
           "[--color-frame-1-stroke:var(--toast-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--toast-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "[--color-frame-2-stroke:var(--toast-frame-2-stroke,var(--color-primary))]",

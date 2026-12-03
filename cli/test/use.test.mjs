@@ -1,10 +1,11 @@
 // Runs `use` in small stand-ins for real projects. It needs a registry to talk to:
 // npm run dev, then npm run test:cli
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFile, execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createServer } from "node:http";
 import { test } from "node:test";
 
 const CLI = new URL("../src/index.js", import.meta.url).pathname;
@@ -17,11 +18,13 @@ function project(files) {
     writeFileSync(join(dir, path), typeof content === "string" ? content : JSON.stringify(content, null, 2));
   }
   return {
+    dir,
     read: (path) => readFileSync(join(dir, path), "utf8"),
     has: (path) => existsSync(join(dir, path)),
     write: (path, content) => writeFileSync(join(dir, path), content),
     use: (...args) => {
-      const r = spawnSync("node", [CLI, "use", ...args, "--no-install"], { cwd: dir, env, encoding: "utf8" });
+      const extra = typeof args[0] === "object" ? args.shift() : {};
+      const r = spawnSync("node", [CLI, "use", ...args, "--no-install"], { cwd: dir, env: { ...env, ...extra }, encoding: "utf8" });
       return { ok: r.status === 0, out: r.stdout + r.stderr };
     },
   };
@@ -111,6 +114,57 @@ test("a preset file sets the look, and default takes it off again", () => {
   assert.match(p.read("src/cosmic-preset.css"), /--color-primary: #ff0000;[\s\S]*--select-item-padding-x: 2rem;/);
   assert.ok(p.use("default").ok);
   assert.doesNotMatch(p.read("src/cosmic-preset.css"), /--/);
+});
+
+test("a preset's own colors follow the token, and its font comes along", () => {
+  const p = project({
+    "package.json": deps("react", "tailwindcss"),
+    "src/app.css": '@import "tailwindcss";',
+    "mine.json": {
+      version: 1,
+      name: "Mine",
+      font: "rajdhani",
+      theme: { primary: "#FF0000" },
+      parts: { "select-item": { colors: { default: { text: "#ff0000", fill: "#ff000066", line: "#00ff00" } } } },
+    },
+  });
+  const r = p.use("mine.json");
+  assert.ok(r.ok, r.out);
+  const css = p.read("src/cosmic-preset.css");
+  assert.match(css, /@import "@fontsource\/rajdhani\/500\.css";[\s\S]*--font-cosmic: "Rajdhani"/);
+  assert.match(css, /--select-item-text-color: var\(--color-primary\);/);
+  assert.match(css, /--select-item-fill-color: color-mix\(in srgb, var\(--color-primary\) 40%, transparent\);/);
+  assert.match(css, /--select-item-line-color: #00ff00;/);
+  assert.match(r.out, /@fontsource\/rajdhani/);
+  // With a page design of its own, the font isn't ours to choose.
+  const own = project({ "package.json": deps("react", "tailwindcss"), "src/app.css": '@import "tailwindcss";', "mine.json": p.read("mine.json") });
+  assert.ok(own.use("mine.json", "--no-page").ok);
+  assert.doesNotMatch(own.read("src/cosmic-preset.css"), /@import/);
+});
+
+test("a code from the site, or a style published after it was built", async () => {
+  const shared = { code: "k3x9pq", name: "Mine", preset: { version: 1, name: "Mine", theme: { primary: "#00ff00" }, parts: {} } };
+  const server = createServer((req, res) => {
+    const found = req.url === "/api/shares/k3x9pq" ? shared : null;
+    res.writeHead(found ? 200 : 404, { "Content-Type": "application/json" }).end(JSON.stringify(found ?? {}));
+  });
+  await new Promise((done) => server.listen(0, done));
+  const api = { COSMIC_UI_API: `http://localhost:${server.address().port}/api` };
+  const p = project({ "package.json": deps("react", "tailwindcss"), "src/app.css": '@import "tailwindcss";' });
+  // spawnSync would hold up this process, and the server with it.
+  const run = (...args) =>
+    new Promise((done) => {
+      const child = execFile("node", [CLI, "use", ...args, "--no-install"], { cwd: p.dir, env: { ...env, ...api } }, (error, stdout, stderr) =>
+        done({ ok: !error, out: stdout + stderr }),
+      );
+      return child;
+    });
+  const r = await run("k3x9pq");
+  assert.ok(r.ok, r.out);
+  assert.match(p.read("src/cosmic-preset.css"), /--color-primary: #00ff00;/);
+  assert.match(r.out, /look: Mine/);
+  assert.match((await run("nothing")).out, /no style called "nothing"/);
+  server.close();
 });
 
 test("when it can't go on, it says why and has written nothing", () => {

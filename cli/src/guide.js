@@ -43,7 +43,7 @@ interface. It is generated: run \`${CLI} guide\` to write it again.
   \`bg-background\`, \`text-foreground\`, \`text-foreground/70\` for quieter text,
   \`border-primary/30\` for lines, \`bg-primary/10\` for surfaces. No rounded corners, no
   white cards, no gradients, no drop shadows.
-- Keep the text short. The font is wide.
+- Keep the text short.
 - Icons come from \`${framework === "vue" ? "@lucide/vue" : "lucide-react"}\`, at \`size-4\` with \`me-2.5\` in front of text.
 
 ## Commands

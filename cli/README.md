@@ -4,19 +4,30 @@ Add [Cosmic UI](https://cosmic-ui.com) sci-fi components to a React or Vue
 project. Zero dependencies.
 
 ```bash
+npx @left4code/cosmic-ui-cli@latest use reactor
+```
+
+That is all of it, in a React (Vite, Next.js) or Vue project: Tailwind CSS if there
+is none yet, every component, the style, and `COSMIC.md`, which tells whoever builds
+on it next (an AI, most likely) how to use them. It asks nothing, and running it
+again with another style changes the look and leaves the components alone.
+
+Rather choose yourself? `init` once, then add what you need:
+
+```bash
 npx @left4code/cosmic-ui-cli@latest init
 npx @left4code/cosmic-ui-cli@latest add dialog
 ```
 
 `add dialog` writes `dialog` **and** the components it imports (`button`,
 `frame`, `portal`, `presence`), then installs the npm packages they need.
-Resolving that by hand is the main thing people get wrong when copying
-components out of the docs.
 
 ## Commands
 
 | | |
 |---|---|
+| `use <style>` | Set everything up in a style: one from cosmic-ui.com, a code it gave you, a preset file, or `default` |
+| `guide` | Write `COSMIC.md` again |
 | `init` | Create `cosmic.json` and write the design tokens to `cosmic-ui.css` |
 | `add <component...>` | Add components plus their dependencies |
 | `add --all` | Add every component for the configured framework |
@@ -30,6 +41,8 @@ components out of the docs.
 | `--framework <react\|vue>` | Override the framework (`init` detects it from your `package.json`) |
 | `--dir <path>` | Components directory. Default `src/components` |
 | `--alias <path>` | Import alias written into the files. Default `@/components` |
+| `--only <a,b>` | `use` only: just these components |
+| `--no-page` | `use` only: leave the page's background and font alone |
 | `--preset <file>` | With `add`: apply a preset too. Adds the preset's components if you name none |
 | `--overwrite` | Replace files that already exist. Without it they are skipped |
 | `--no-install` | Print the install command instead of running it |
@@ -50,7 +63,7 @@ components out of the docs.
 ## Presets
 
 A preset is the JSON file the editor on cosmic-ui.com exports: the frames,
-sizes, and colors of the components you edited. Parts you left alone keep their
+sizes, and colors of the components you edited, and the font. Parts you left alone keep their
 stock look.
 
 ```bash

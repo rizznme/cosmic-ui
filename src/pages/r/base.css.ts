@@ -15,8 +15,8 @@ const body = `/* The page around Cosmic UI. Written by \`cosmic-ui use\`.
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-orbitron);
-  font-size: var(--text-sm);
+  font-family: var(--font-cosmic, var(--font-orbitron));
+  font-size: var(--font-cosmic-size, var(--text-sm));
   line-height: var(--text-sm--line-height);
   letter-spacing: 0.05em;
   -webkit-font-smoothing: antialiased;

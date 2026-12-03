@@ -19,9 +19,28 @@ function bad(where, what) {
   throw new Error(`${where} has ${what}`);
 }
 
-function color(value, where) {
-  if (typeof value === "string" && HEX.test(value)) return value;
+function hex(value, where) {
+  if (typeof value === "string" && HEX.test(value)) return value.toLowerCase();
   bad(where, `a color that can't be read: ${value}`);
+}
+
+/**
+ * A color that is the preset's own primary or accent, at any opacity, is written
+ * as that token. Someone who changes the token in their project then changes
+ * everything, the way they would expect.
+ */
+function colorReader(theme, schemaTheme) {
+  const tokens = ["primary", "accent"].flatMap((key) =>
+    theme[key] && schemaTheme[key] ? [[hex(theme[key], "the theme of this preset").slice(0, 7), schemaTheme[key]]] : [],
+  );
+  return (value, where) => {
+    const read = hex(value, where);
+    const token = tokens.find(([rgb]) => read.startsWith(rgb))?.[1];
+    if (!token) return read;
+    const opacity = read.length > 7 ? Math.round(parseInt(read.slice(7), 16) / 2.55) : 100;
+    if (opacity === 100) return `var(${token})`;
+    return opacity === 0 ? "transparent" : `color-mix(in srgb, var(${token}) ${opacity}%, transparent)`;
+  };
 }
 
 /**
@@ -39,7 +58,7 @@ export function frameStyle({ id, base, strokeWidth, closed }, { prefix, stockFra
   return { strokeWidth: `${strokeWidth}`, stroke: from("stroke"), fill: closed ? from("fill") : "none" };
 }
 
-function compileFrames(frames, part, where, states) {
+function compileFrames(frames, part, where, states, color) {
   if (!Array.isArray(frames) || frames.length === 0) bad(where, "no frames");
   return frames.map((frame) => {
     const { id, path } = frame ?? {};
@@ -93,8 +112,8 @@ function compileSizes(part, source, where) {
 
 /**
  * @param {any} preset An exported preset file.
- * @param {{ version: number, theme?: Record<string, string>, components: Record<string, { parts: Record<string, any> }> }} schema
- * @returns {{ frames: Record<string, any>, css: string, components: string[], unknown: string[] }}
+ * @param {{ version: number, theme?: Record<string, string>, fonts?: Record<string, any>, components: Record<string, { parts: Record<string, any> }> }} schema
+ * @returns {{ frames: Record<string, any>, css: string, font: { name: string, package: string, imports: string[] } | null, components: string[], unknown: string[] }}
  */
 export function compilePreset(preset, schema) {
   if (!isObject(preset) || !isObject(preset.parts)) throw new Error("This is not a Cosmic UI preset");
@@ -113,9 +132,15 @@ export function compilePreset(preset, schema) {
     else rules.push({ selector, lines });
   };
 
+  const own = isObject(preset.theme) ? preset.theme : {};
+  const color = colorReader(own, schema.theme ?? {});
   const theme = Object.entries(schema.theme ?? {}).flatMap(([key, name]) =>
-    preset.theme?.[key] === undefined ? [] : [`${name}: ${color(preset.theme[key], "the theme of this preset")};`],
+    own[key] === undefined ? [] : [`${name}: ${hex(own[key], "the theme of this preset")};`],
   );
+  // Only by name. One this version doesn't know stays the library's own.
+  const fontName = Object.hasOwn(schema.fonts ?? {}, preset.font) ? preset.font : null;
+  const font = fontName && schema.fonts[fontName];
+  if (font) theme.push(`--font-cosmic: ${font.family};`, `--font-cosmic-size: ${rem(font.textSize)};`);
   rule(":root", theme);
 
   // In the schema's order, not the file's: a part that borrows Button's
@@ -135,7 +160,7 @@ export function compilePreset(preset, schema) {
           if (value !== undefined) states[state].push(`${name}: ${color(value, where)};`);
         }
       }
-      if (part.stockFrames) frames[slot] = compileFrames(source.frames, part, where, states);
+      if (part.stockFrames) frames[slot] = compileFrames(source.frames, part, where, states, color);
       rule(part.scope, compileSizes(part, source, where));
       for (const [state, lines] of Object.entries(states)) rule(part.states[state].selector, lines);
     }
@@ -144,6 +169,13 @@ export function compilePreset(preset, schema) {
   return {
     frames,
     css: rules.map((r) => `${r.selector} {\n${r.lines.map((l) => `  ${l}`).join("\n")}\n}`).join("\n\n"),
+    font: font
+      ? {
+          name: font.label,
+          package: `@fontsource/${fontName}`,
+          imports: font.weights.map((weight) => `@fontsource/${fontName}/${weight}.css`),
+        }
+      : null,
     components,
     unknown: Object.keys(preset.parts).filter((slot) => !seen.has(slot)),
   };

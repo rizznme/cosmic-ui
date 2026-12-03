@@ -108,8 +108,8 @@ const text = (prefix: string, value = 11.5, ratio = 1.74): Fields => ({
 
 const textGlow = (prefix: string) => color(`${prefix}-glow-color`, "glow", "Text glow", "Glow", "var(--color-primary)");
 
-const glow = (prefix: string, group = "Glow"): Fields => ({
-  slots: [{ key: "glow", group, label: "Glow", var: `${prefix}-glow-color`, stock: "var(--color-primary)" }],
+const glow = (prefix: string, group = "Glow", stock = "var(--color-primary)"): Fields => ({
+  slots: [{ key: "glow", group, label: "Glow", var: `${prefix}-glow-color`, stock }],
   settings: [{ key: "glowSize", group, label: "Glow size", short: "Size", default: 20, min: 0, max: 64 }],
   vars: { [`${prefix}-glow-size`]: ["glowSize"] },
 });
@@ -219,6 +219,14 @@ export const schemas: Record<string, ComponentSchema> = {
       },
       ...buttonFields(),
     ),
+  },
+  card: {
+    label: "Card",
+    parts: {
+      ...part("card", "Box", { frames: 2 }, padding("--card", 24, 28, 24, 28), glow("--card", "Glow", tint("primary", 25))),
+      ...title("card-title"),
+      ...description("card-description"),
+    },
   },
   input: {
     label: "Input",
@@ -443,5 +451,24 @@ export const themeColors = {
   foreground: "--color-foreground",
 };
 
+export type Font = {
+  label: string;
+  family: string;
+  /** On npm as @fontsource/<key>. */
+  weights: number[];
+  /** For the text around the components, in px. Narrow fonts need more to read as well. */
+  textSize: number;
+};
+
+/** Fonts a preset can ask for by name. Orbitron is the one the library is drawn with. */
+export const fonts: Record<string, Font> = {
+  orbitron: { label: "Orbitron", family: '"Orbitron", sans-serif', weights: [400, 600, 700], textSize: 11.5 },
+  "chakra-petch": { label: "Chakra Petch", family: '"Chakra Petch", sans-serif', weights: [400, 600, 700], textSize: 13.5 },
+  rajdhani: { label: "Rajdhani", family: '"Rajdhani", sans-serif', weights: [500, 600, 700], textSize: 15.5 },
+  oxanium: { label: "Oxanium", family: '"Oxanium", sans-serif', weights: [400, 600, 700], textSize: 13.5 },
+  "exo-2": { label: "Exo 2", family: '"Exo 2", sans-serif', weights: [400, 600, 700], textSize: 13.5 },
+  "share-tech-mono": { label: "Share Tech Mono", family: '"Share Tech Mono", monospace', weights: [400], textSize: 13.5 },
+};
+
 /** What /r/presets.json serves, and what compilePreset expects. */
-export const presetSchema = { version: PRESET_VERSION, theme: themeColors, components: schemas };
+export const presetSchema = { version: PRESET_VERSION, theme: themeColors, fonts, components: schemas };
