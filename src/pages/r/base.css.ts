@@ -21,6 +21,10 @@ body {
   letter-spacing: 0.05em;
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, h4, h5, h6 {
+  color: inherit;
+  font-family: inherit;
+}
 `;
 
 export const GET: APIRoute = () =>

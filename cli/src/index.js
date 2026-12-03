@@ -40,16 +40,29 @@ function fail(message, hint) {
   process.exit(1);
 }
 
-async function getJson(url) {
-  let res;
-  try {
-    res = await fetch(url);
-  } catch (cause) {
-    fail(`could not reach ${url}`, cause?.message);
+/** Null when there is nothing there. Anything else is tried again before giving up. */
+async function get(url) {
+  for (let attempt = 1; ; attempt++) {
+    let problem;
+    try {
+      const res = await fetch(url);
+      if (res.ok) return res;
+      if (res.status === 404) return null;
+      problem = `${url} responded ${res.status}`;
+    } catch (cause) {
+      problem = `could not reach ${url} (${cause?.cause?.code ?? cause?.message})`;
+    }
+    if (attempt === 4) fail(problem, "Check the connection and run this again.");
+    await new Promise((done) => setTimeout(done, 400 * attempt));
   }
-  if (res.status === 404) return null;
-  if (!res.ok) fail(`${url} responded ${res.status}`);
-  return res.json();
+}
+
+const getJson = async (url) => (await get(url))?.json() ?? null;
+
+async function getText(name) {
+  const res = await get(`${REGISTRY}/${name}`);
+  if (!res) fail(`this registry has no ${name}`);
+  return res.text();
 }
 
 // ---------------------------------------------------------------- config
@@ -307,8 +320,8 @@ async function cmdInit(cwd, flags) {
   // The tokens are what make components look like Cosmic UI rather than
   // unstyled boxes, so write them out as part of init instead of leaving it
   // to a docs step people skip.
-  const themeRes = await fetch(`${REGISTRY}/theme.css`);
-  if (themeRes.ok) {
+  const themeRes = await get(`${REGISTRY}/theme.css`);
+  if (themeRes) {
     const themePath = join(cwd, config.componentsDir, "..", THEME_CSS);
     await mkdir(dirname(themePath), { recursive: true });
     await writeFile(themePath, await themeRes.text());
@@ -503,6 +516,8 @@ async function cmdUse(cwd, names, flags) {
   const schema = await getJson(`${REGISTRY}/presets.json`);
   const wanted = flags.only ? flags.only.split(",").map((n) => n.trim()).filter(Boolean) : Object.keys(schema.components);
   const items = await resolve_(framework, wanted);
+  const themeCss = await getText("theme.css");
+  const baseCss = flags.noPage ? null : await getText("base.css");
 
   // Someone who set this up before has their reasons for where things are.
   const existing = await readConfig(cwd);
@@ -528,16 +543,10 @@ async function cmdUse(cwd, names, flags) {
 
   const cssDir = join(resolve(cwd, config.componentsDir), "..");
   const themePath = join(cssDir, THEME_CSS);
-  const download = async (name, path) => {
-    const res = await fetch(`${REGISTRY}/${name}`);
-    if (!res.ok) fail(`${REGISTRY}/${name} responded ${res.status}`);
-    await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, await res.text());
-  };
   // Its colors are the project's to change, so it is only ever written once.
-  if (!existsSync(themePath)) await download("theme.css", themePath);
-  if (!flags.noPage) {
-    await download("base.css", join(cssDir, BASE_CSS));
+  if (!existsSync(themePath)) await writeFile(themePath, themeCss);
+  if (baseCss) {
+    await writeFile(join(cssDir, BASE_CSS), baseCss);
     await linkCss(themePath, BASE_CSS);
     PAGE_PACKAGES.forEach((p) => packages.add(p));
   }
@@ -555,6 +564,11 @@ async function cmdUse(cwd, names, flags) {
   await installPackages(cwd, missing, { ...flags, yes: true });
 
   await writeGuide(cwd, config, style.label);
+  if (setup) {
+    console.log(
+      `${c.bold("to do")} ${config.css} still has the styles of the demo page this project came with. They center text and limit the width, so delete them along with that page.`,
+    );
+  }
   console.log(`${c.green("ok")} ${GUIDE_FILE} ${c.dim("(how to use all of it)")}`);
   console.log(`\n${c.bold("Cosmic UI is ready.")} Read ${GUIDE_FILE} before building any interface.`);
 }
