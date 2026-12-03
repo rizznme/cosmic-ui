@@ -20,6 +20,7 @@ components out of the docs.
 | `init` | Create `cosmic.json` and write the design tokens to `cosmic-ui.css` |
 | `add <component...>` | Add components plus their dependencies |
 | `add --all` | Add every component for the configured framework |
+| `apply <preset.json>` | Restyle installed components from a preset exported at cosmic-ui.com |
 | `list` | Show every available component |
 
 ## Options
@@ -29,6 +30,7 @@ components out of the docs.
 | `--framework <react\|vue>` | Override the framework (`init` detects it from your `package.json`) |
 | `--dir <path>` | Components directory. Default `src/components` |
 | `--alias <path>` | Import alias written into the files. Default `@/components` |
+| `--preset <file>` | With `add`: apply a preset too. Adds the preset's components if you name none |
 | `--overwrite` | Replace files that already exist. Without it they are skipped |
 | `--no-install` | Print the install command instead of running it |
 | `-y, --yes` | Never prompt |
@@ -44,6 +46,24 @@ components out of the docs.
   "alias": "@/components"
 }
 ```
+
+## Presets
+
+A preset is the JSON file the editor on cosmic-ui.com exports: the frames,
+sizes, and colors of the components you edited. Parts you left alone keep their
+stock look.
+
+```bash
+npx @left4code/cosmic-ui-cli@latest add --preset cosmic-preset.json          # the edited ones
+npx @left4code/cosmic-ui-cli@latest add select dialog --preset cosmic-preset.json
+npx @left4code/cosmic-ui-cli@latest apply cosmic-preset.json   # after changing it
+```
+
+Applying one writes two generated files and no others, so edits you made to the
+components stay:
+
+- `components/ui/preset.ts` - the frames
+- `cosmic-preset.css` - the sizes and colors, imported from `cosmic-ui.css`
 
 ## For AI agents
 
