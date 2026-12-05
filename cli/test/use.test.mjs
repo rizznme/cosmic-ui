@@ -142,7 +142,29 @@ test("a preset's own colors follow the token, and its font comes along", () => {
   assert.doesNotMatch(own.read("src/cosmic-preset.css"), /@import/);
 });
 
-test("a code from the site, or a style published after it was built", async () => {
+test("a design brings only its components, and adding one keeps the others", () => {
+  const frame = (x) => [{ id: 1, path: [["M", `${x}`, "0"], ["L", "100%", "0"], ["L", "100%", "100%"], ["L", "0", "100%"], ["M", `${x}`, "0"]] }];
+  const p = project({
+    "package.json": deps("react", "tailwindcss"),
+    "src/app.css": '@import "tailwindcss";',
+    "a.json": { version: 1, name: "A", parts: { button: { frames: frame(7) }, input: { frames: frame(8) } } },
+    "b.json": { version: 1, name: "B", font: "rajdhani", parts: { input: { frames: frame(9) }, checkbox: { frames: frame(10) } } },
+  });
+  assert.ok(p.use("a.json").ok);
+  assert.ok(p.has("src/components/ui/input.tsx") && !p.has("src/components/ui/dialog.tsx"));
+  const b = p.use("b.json");
+  assert.ok(b.ok, b.out);
+  assert.ok(p.has("src/components/ui/checkbox.tsx") && !p.has("src/components/ui/dialog.tsx"));
+  const frames = p.read("src/components/ui/preset.ts");
+  // Button kept A's, Input took B's.
+  assert.match(frames, /"button": \[[\s\S]*?"7"/);
+  assert.match(frames, /"input": \[[\s\S]*?"9"/);
+  assert.match(frames, /"checkbox": \[[\s\S]*?"10"/);
+  assert.deepEqual(Object.keys(JSON.parse(p.read("src/components/ui/designs.json")).parts).sort(), ["button", "checkbox", "input"]);
+  assert.match(p.read("src/cosmic-preset.css"), /Rajdhani/);
+});
+
+test("a code from the site", async () => {
   const shared = { code: "k3x9pq", name: "Mine", preset: { version: 1, name: "Mine", theme: { primary: "#00ff00" }, parts: {} } };
   const server = createServer((req, res) => {
     const found = req.url === "/api/shares/k3x9pq" ? shared : null;
@@ -163,7 +185,7 @@ test("a code from the site, or a style published after it was built", async () =
   assert.ok(r.ok, r.out);
   assert.match(p.read("src/cosmic-preset.css"), /--color-primary: #00ff00;/);
   assert.match(r.out, /look: Mine/);
-  assert.match((await run("nothing")).out, /no style called "nothing"/);
+  assert.match((await run("nothing")).out, /no design called "nothing"/);
   server.close();
 });
 
@@ -183,7 +205,7 @@ test("when it can't go on, it says why and has written nothing", () => {
     assert.ok(!p.has("cosmic.json") && !p.has("COSMIC.md") && !p.has("src/components"));
   }
   const p = project({ "package.json": deps("react", "tailwindcss"), "src/a.css": '@import "tailwindcss";' });
-  assert.match(p.use("no-such-style").out, /no style called "no-such-style"[\s\S]*Available: default/);
+  assert.match(p.use("no-such-design").out, /no design called "no-such-design"/);
   assert.ok(!p.has("cosmic.json"));
 });
 

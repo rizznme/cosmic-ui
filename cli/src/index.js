@@ -474,27 +474,49 @@ async function cmdAdd(cwd, names, flags) {
 
 // -------------------------------------------------------------------- use
 
-/** A style by name, or a preset file. "default" is the look the components ship with. */
-async function loadStyle(cwd, name) {
+/**
+ * A design by name, a code from the site, or a preset file. "default" is no
+ * design at all: the plain look the components ship with.
+ */
+async function loadDesign(cwd, name) {
   if (name === "default") return { label: null, preset: { version: 1, name, parts: {} } };
   if (name.endsWith(".json")) {
     const preset = await readPreset(cwd, name);
     return { label: preset.name ?? null, preset };
   }
-  // Built in, then published later, then a code from "Make it yours". A server
-  // that is down is no reason to fail when a file has it.
-  const style = /^[\w-]+$/.test(name)
-    ? ((await getJson(`${REGISTRY}/styles/${name}.json`)) ??
-      (await maybeJson(`${API}/styles/${name}`)) ??
+  // Built in, then published later, then a code for a set picked on the site. A
+  // server that is down is no reason to fail when a file has it.
+  const found = /^[\w-]+$/.test(name)
+    ? ((await maybeJson(`${REGISTRY}/designs/${name}.json`)) ??
+      (await maybeJson(`${API}/designs/${name}`)) ??
       (await maybeJson(`${API}/shares/${name}`)))
     : null;
-  if (style?.preset) return { label: style.name ?? name, preset: style.preset };
+  if (found?.preset) return { label: found.name ?? name, preset: found.preset };
+  fail(`there is no design called "${name}"`, "Pick one at https://cosmic-ui.com and copy its prompt again.");
+}
 
-  const list = (await getJson(`${REGISTRY}/styles/index.json`))?.items ?? [];
-  fail(
-    `there is no style called "${name}"`,
-    `Available: ${["default", ...list.map((s) => s.slug)].join(", ")}`,
+/** The designs this project has, kept next to what is generated from them. */
+const DESIGNS_FILE = "ui/designs.json";
+
+/**
+ * What a project ends up with after adding a design: a component in the new one
+ * takes all of its look from there, every other one keeps what it had.
+ */
+function mergeDesigns(had, added, schema) {
+  if (!had) return added;
+  const owner = Object.fromEntries(
+    Object.entries(schema.components).flatMap(([component, { parts }]) => Object.keys(parts).map((slot) => [slot, component])),
   );
+  const replaced = new Set(Object.keys(added.parts).map((slot) => owner[slot]));
+  const parts = Object.fromEntries(Object.entries(had.parts ?? {}).filter(([slot]) => !replaced.has(owner[slot])));
+  const theme = { ...had.theme, ...added.theme };
+  return {
+    version: added.version,
+    name: added.parts && Object.keys(added.parts).length ? added.name : had.name,
+    ...(Object.keys(theme).length ? { theme } : {}),
+    ...(added.font ?? had.font ? { font: added.font ?? had.font } : {}),
+    parts: { ...parts, ...added.parts },
+  };
 }
 
 /**
@@ -512,8 +534,8 @@ async function linkTheme(mainCss, themePath) {
 
 /**
  * Everything at once: set the project up, install the components, give them a
- * style. Doesn't ask, so it works the same typed by a person or run by an AI,
- * and can be run again to switch styles. Checks first and writes after.
+ * design. Doesn't ask, so it works the same typed by a person or run by an AI,
+ * and can be run again to add designs. Checks first and writes after.
  */
 async function cmdUse(cwd, names, flags) {
   const deps = await readDependencies(cwd);
@@ -539,10 +561,15 @@ async function cmdUse(cwd, names, flags) {
     );
   }
 
-  const style = await loadStyle(cwd, names[0] ?? "default");
-  const preset = await loadPreset(style.preset);
+  const design = await loadDesign(cwd, names[0] ?? "default");
+  const added = await loadPreset(design.preset);
   const schema = await getJson(`${REGISTRY}/presets.json`);
-  const wanted = flags.only ? flags.only.split(",").map((n) => n.trim()).filter(Boolean) : Object.keys(schema.components);
+  // A design is for some components. Without one, it is all of them, plain.
+  const wanted = flags.only
+    ? flags.only.split(",").map((n) => n.trim()).filter(Boolean)
+    : added.components.length
+      ? added.components
+      : Object.keys(schema.components);
   const items = await resolve_(framework, wanted);
   const themeCss = await getText("theme.css");
   const baseCss = flags.noPage ? null : await getText("base.css");
@@ -555,8 +582,12 @@ async function cmdUse(cwd, names, flags) {
     alias: flags.alias ?? (existing ? existing.alias : found.alias),
     ...(found.client ? { client: true } : {}),
     css: relative(cwd, tailwind.css),
-    style: names[0] ?? "default",
   };
+  const designsPath = join(resolve(cwd, config.componentsDir), DESIGNS_FILE);
+  // "default" is no design at all, so it takes off what there was.
+  const had = names[0] && names[0] !== "default" && existsSync(designsPath) ? JSON.parse(await readFile(designsPath, "utf8")) : null;
+  const designs = mergeDesigns(had, design.preset, schema);
+  const preset = await loadPreset(designs);
   if (setup) {
     await writeFile(setup.config, setup.configText);
     await writeFile(setup.css, setup.cssText);
@@ -584,7 +615,9 @@ async function cmdUse(cwd, names, flags) {
   console.log(`${c.green("ok")} ${wanted.length} components in ${config.componentsDir}/ui ${c.dim(`(${written} files written)`)}`);
   console.log(`${c.green("ok")} styles connected to ${config.css}`);
   await applyPreset(cwd, config, framework, preset, true);
-  console.log(`${c.green("ok")} look: ${style.label ?? "the default one"}`);
+  await mkdir(dirname(designsPath), { recursive: true });
+  await writeFile(designsPath, JSON.stringify(designs, null, 2) + "\n");
+  console.log(`${c.green("ok")} look: ${design.label ?? "plain, until you add a design"}`);
 
   if (setup) ["tailwindcss", "@tailwindcss/vite"].forEach((p) => packages.add(p));
   // The examples in the guide use icons, whether or not a component does.
@@ -592,7 +625,7 @@ async function cmdUse(cwd, names, flags) {
   const missing = [...packages].filter((p) => !deps[p]);
   await installPackages(cwd, missing, { ...flags, yes: true });
 
-  await writeGuide(cwd, config, style.label);
+  await writeGuide(cwd, config);
   if (setup) {
     console.log(
       `${c.bold("to do")} ${config.css} still has the styles of the demo page this project came with. They center text and limit the width, so delete them along with that page.`,
@@ -603,7 +636,7 @@ async function cmdUse(cwd, names, flags) {
 }
 
 /** COSMIC.md, for the components that are in the project right now. */
-async function writeGuide(cwd, config, label) {
+async function writeGuide(cwd, config) {
   const framework = config.framework ?? "react";
   const componentsDir = resolve(cwd, config.componentsDir);
   const index = (await getJson(`${REGISTRY}/index.json`)).items.filter(
@@ -624,7 +657,6 @@ async function writeGuide(cwd, config, label) {
   await writeFile(
     join(cwd, GUIDE_FILE),
     renderGuide({
-      style: label ?? (config.style && config.style !== "default" ? config.style : null),
       framework,
       uiDir,
       importFrom: `${from}/ui`,
@@ -742,7 +774,7 @@ function parseArgs(argv) {
 const HELP = `
 ${c.bold("cosmic-ui")} - sci-fi components for React and Vue
 
-  ${c.bold("use")} <style>          Set everything up in that style, or switch to it. Never asks anything
+  ${c.bold("use")} <design>         Set up the components in a design, or add one. Never asks anything
   ${c.bold("guide")}                Write COSMIC.md again, which tells an AI how to use the components
   ${c.bold("init")}                 Create cosmic.json and write the design tokens
   ${c.bold("add")} <component...>   Add components, with their dependencies

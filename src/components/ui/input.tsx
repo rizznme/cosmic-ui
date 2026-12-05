@@ -23,7 +23,7 @@ function Input({
       <div className="absolute inset-0 [&>svg]:drop-shadow-[0_0px_var(--input-glow-size,20px)_var(--input-glow-color,var(--color-primary))]">
         <Frame
           paths={presetFrames["input"] ?? parsePaths(
-            '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","17","0"],["L","100% - 7","0"],["L","100% + 0","0% + 9.5"],["L","100% - 18","100% - 1"],["L","4","100% - 1"],["L","0","100% - 10"],["L","17","0"]]}]'
+            '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
           )}
         />
       </div>

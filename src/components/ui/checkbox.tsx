@@ -66,7 +66,7 @@ function CheckboxControl({ className }: { className?: string }) {
     >
       <Frame
         paths={presetFrames["checkbox"] ?? parsePaths(
-          '[{"show":true,"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","50% - 28.125%","0"],["L","50% + 28.125%","0"],["L","100% + 0","50% - 28.125%"],["L","100% + 0","50% + 28.125%"],["L","50% + 28.125%","100% - 0"],["L","50% - 28.125%","100% + 0"],["L","0","50% + 28.125%"],["L","0","50% - 28.125%"],["L","50% - 28.125%","0"]]}]'
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
         )}
       />
       <Check className="group-data-[state=checked]:opacity-100 opacity-0 size-[var(--checkbox-check-size,1.5rem)] mt-[min(0px,var(--checkbox-size,1.25rem)-var(--checkbox-check-size,1.5rem))] mr-[min(0px,(var(--checkbox-size,1.25rem)-var(--checkbox-check-size,1.5rem))*2)] stroke-[color:var(--checkbox-check-color,color-mix(in_oklab,var(--color-primary)_80%,transparent))] drop-shadow-[0_0px_2px_var(--color-primary)] transition-all duration-100" />

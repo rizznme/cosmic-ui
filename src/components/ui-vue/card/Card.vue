@@ -12,7 +12,7 @@ const attrsWithoutClass = computed(() => {
 });
 
 const framePaths = presetFrames["card"] ?? parsePaths(
-  '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","20","1"],["L","100% - 1","1"],["L","100% - 1","100% - 20"],["L","100% - 20","100% - 1"],["L","1","100% - 1"],["L","1","20"],["L","20","1"]]},{"style":{"strokeWidth":"1","stroke":"var(--color-frame-2-stroke)","fill":"var(--color-frame-2-fill)"},"path":[["M","28","1"],["L","76","1"],["L","72","5"],["L","32","5"],["L","28","1"]]}]'
+  '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
 );
 </script>
 

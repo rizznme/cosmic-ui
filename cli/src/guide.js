@@ -8,7 +8,6 @@ const CLI = "npx @left4code/cosmic-ui-cli@latest";
 
 /**
  * @param {{
- *   style: string | null,
  *   framework: "react" | "vue",
  *   uiDir: string,
  *   importFrom: string,
@@ -18,12 +17,12 @@ const CLI = "npx @left4code/cosmic-ui-cli@latest";
  *   others: { name: string, description: string }[],
  * }} project
  */
-export function renderGuide({ style, framework, uiDir, importFrom, relativeImports, cssFile, items, others }) {
+export function renderGuide({ framework, uiDir, importFrom, relativeImports, cssFile, items, others }) {
   const language = framework === "vue" ? "vue" : "tsx";
   const shown = items.filter((item) => item.example);
   return `# Cosmic UI
 
-This project is built with Cosmic UI${style ? `, in the "${style}" style` : ""}. Read this before adding or changing any
+This project is built with Cosmic UI. Read this before adding or changing any
 interface. It is generated: run \`${CLI} guide\` to write it again.
 
 ## Rules
@@ -39,7 +38,7 @@ interface. It is generated: run \`${CLI} guide\` to write it again.
   adjust a single one, pass it classes: \`${framework === "vue" ? 'class="w-full"' : 'className="w-full"'}\`.
 - To change the colors everywhere, set \`--color-primary\` or \`--color-accent\` at the very
   end of \`${cssFile}\`: \`:root { --color-primary: #14a0e6; }\`
-- The look is dark, angular and glowing. Around the components, use the same colors:
+- The look is dark and sci-fi. Around the components, use the same colors:
   \`bg-background\`, \`text-foreground\`, \`text-foreground/70\` for quieter text,
   \`border-primary/30\` for lines, \`bg-primary/10\` for surfaces. No rounded corners, no
   white cards, no gradients, no drop shadows.
@@ -49,8 +48,8 @@ interface. It is generated: run \`${CLI} guide\` to write it again.
 ## Commands
 
 \`\`\`bash
-${CLI} use <style>   # change the look of everything
-${CLI} add <name>    # add a component
+${CLI} use <code>    # add a design picked at https://cosmic-ui.com
+${CLI} add <name>    # add a component, in the plain look
 \`\`\`
 ${
   others.length
