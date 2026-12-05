@@ -561,9 +561,16 @@ async function cmdUse(cwd, names, flags) {
     );
   }
 
-  const design = await loadDesign(cwd, names[0] ?? "default");
-  const added = await loadPreset(design.preset);
+  // Several at once come together as one, the later ones winning.
   const schema = await getJson(`${REGISTRY}/presets.json`);
+  const picked = names.length ? names : ["default"];
+  const loaded = [];
+  for (const name of picked) loaded.push(await loadDesign(cwd, name));
+  const design = {
+    label: loaded.map((d) => d.label).filter(Boolean).join(", ") || null,
+    preset: loaded.reduce((had, d) => mergeDesigns(had, d.preset, schema), null),
+  };
+  const added = await loadPreset(design.preset);
   // A design is for some components. Without one, it is all of them, plain.
   const wanted = flags.only
     ? flags.only.split(",").map((n) => n.trim()).filter(Boolean)
@@ -585,7 +592,7 @@ async function cmdUse(cwd, names, flags) {
   };
   const designsPath = join(resolve(cwd, config.componentsDir), DESIGNS_FILE);
   // "default" is no design at all, so it takes off what there was.
-  const had = names[0] && names[0] !== "default" && existsSync(designsPath) ? JSON.parse(await readFile(designsPath, "utf8")) : null;
+  const had = picked[0] !== "default" && existsSync(designsPath) ? JSON.parse(await readFile(designsPath, "utf8")) : null;
   const designs = mergeDesigns(had, design.preset, schema);
   const preset = await loadPreset(designs);
   if (setup) {
@@ -774,7 +781,7 @@ function parseArgs(argv) {
 const HELP = `
 ${c.bold("cosmic-ui")} - sci-fi components for React and Vue
 
-  ${c.bold("use")} <design>         Set up the components in a design, or add one. Never asks anything
+  ${c.bold("use")} <design...>      Set up components in designs, or add some. Never asks anything
   ${c.bold("guide")}                Write COSMIC.md again, which tells an AI how to use the components
   ${c.bold("init")}                 Create cosmic.json and write the design tokens
   ${c.bold("add")} <component...>   Add components, with their dependencies

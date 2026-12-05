@@ -162,6 +162,10 @@ test("a design brings only its components, and adding one keeps the others", () 
   assert.match(frames, /"checkbox": \[[\s\S]*?"10"/);
   assert.deepEqual(Object.keys(JSON.parse(p.read("src/components/ui/designs.json")).parts).sort(), ["button", "checkbox", "input"]);
   assert.match(p.read("src/cosmic-preset.css"), /Rajdhani/);
+  // Both in one go come out the same.
+  const q = project({ "package.json": deps("react", "tailwindcss"), "src/app.css": '@import "tailwindcss";', "a.json": p.read("a.json"), "b.json": p.read("b.json") });
+  assert.ok(q.use("a.json", "b.json").ok);
+  assert.equal(q.read("src/components/ui/preset.ts"), frames);
 });
 
 test("a code from the site", async () => {
