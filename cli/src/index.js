@@ -491,7 +491,7 @@ async function loadDesign(cwd, name) {
       (await maybeJson(`${API}/designs/${name}`)) ??
       (await maybeJson(`${API}/shares/${name}`)))
     : null;
-  if (found?.preset) return { label: found.name ?? name, preset: found.preset };
+  if (found?.preset) return { label: found.component ? `${found.name} ${found.component}` : (found.name ?? name), preset: found.preset };
   fail(`there is no design called "${name}"`, "Pick one at https://cosmic-ui.com and copy its prompt again.");
 }
 
