@@ -160,7 +160,14 @@ const buttonFields = (): Fields[] => [
 const buttonVariant = (label: string, key: string) => ({ label, selector: `[data-button="${key}"]` });
 
 const closeButton = (slot: string, side: number) =>
-  part(slot, "Close", { frames: 1, prefix: "--button" }, padding(`--${slot}`, 6, side, 6, side, 48));
+  part(
+    slot,
+    "Close",
+    { frames: 1, prefix: "--button" },
+    padding(`--${slot}`, 6, side, 6, side, 48),
+    size(`--${slot}-top`, "top", "Position", "Distance from the top", 8, [-64, 128], "From top"),
+    size(`--${slot}-right`, "right", "Position", "Distance from the right", 8, [-64, 128], "From right"),
+  );
 
 const listItem = (slot: string) =>
   part(

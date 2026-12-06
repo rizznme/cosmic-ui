@@ -107,7 +107,7 @@ function AlertCloseTrigger({
       shape="flat"
       variant="accent"
       className={twMerge([
-        "absolute -right-1 top-2 px-[var(--alert-close-padding-x,0.75rem)] py-[var(--alert-close-padding-y,0.375rem)]",
+        "absolute right-[var(--alert-close-right,0.5rem)] top-[var(--alert-close-top,0.5rem)] px-[var(--alert-close-padding-x,0.75rem)] py-[var(--alert-close-padding-y,0.375rem)]",
         "[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_70%,transparent))]",
       ])}
       {...props}
