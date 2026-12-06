@@ -480,7 +480,7 @@ Object.assign(schemas, {
       "pagination-item",
       "Page",
       { frames: 1, states: selectedOrNot("pagination-item") },
-      size("--pagination-item-size", "size", "Size", "Size", 32, [16, 96]),
+      size("--pagination-item-size", "size", "Size", "Page size", 32, [16, 96], "Page"),
       textSize("--pagination-item"),
     ),
   },
@@ -491,7 +491,7 @@ Object.assign(schemas, {
   breadcrumb: { label: "Breadcrumb", parts: part("breadcrumb", "Trail", { frames: 1 }, padding("--breadcrumb", 10, 16, 10, 16), textSize("--breadcrumb")) },
   avatar: {
     label: "Avatar",
-    parts: part("avatar", "Avatar", { frames: 1 }, size("--avatar-size", "size", "Size", "Size", 40, [16, 160]), textSize("--avatar")),
+    parts: part("avatar", "Avatar", { frames: 1 }, size("--avatar-size", "size", "Size", "Avatar size", 40, [16, 160], "Avatar"), textSize("--avatar")),
   },
   table: {
     label: "Table",
