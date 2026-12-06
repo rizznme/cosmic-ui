@@ -37,7 +37,7 @@ export type PartSchema = {
   scope: string;
   /** Looks like that other part until it is edited. */
   inherits?: string;
-  /** How many frames it ships with, each with a color of its own. 0: it has none. */
+  /** How many frames the component has colors for, each its own: as many as its designs draw on. Without a design it draws one, a plain box. 0: it has no frames. */
   stockFrames: number;
   /** Looks with colors of their own, and the selector that matches each. */
   states: Record<string, { label: string; selector: string }>;
