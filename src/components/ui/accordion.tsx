@@ -57,7 +57,7 @@ function AccordionItem({
         data-slot="accordion-item"
         {...api.getItemProps({ value })}
         className={twMerge([
-          "relative px-[var(--accordion-item-padding-x,1.5rem)] py-[var(--accordion-item-padding-y,0.75rem_1.25rem)] data-[state=open]:drop-shadow-[0_0px_var(--accordion-item-glow-size,20px)_var(--accordion-item-glow-color,var(--color-primary))]",
+          "relative px-[var(--accordion-item-padding-x,1.25rem)] py-[var(--accordion-item-padding-y,0.75rem)] data-[state=open]:drop-shadow-[0_0px_var(--accordion-item-glow-size,20px)_var(--accordion-item-glow-color,var(--color-primary))]",
           "[--color-frame-1-stroke:var(--accordion-item-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--accordion-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "[--color-frame-2-stroke:var(--accordion-item-frame-2-stroke,var(--color-primary))]",

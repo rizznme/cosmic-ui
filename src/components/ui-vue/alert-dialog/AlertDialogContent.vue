@@ -37,7 +37,7 @@ const framePaths = presetFrames["alert-dialog-content"] ?? parsePaths(
         :hidden="!content.present.value"
         :class="
           twMerge([
-            `outline-none fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-lg p-6 isolate [--color-frame-1-stroke:var(--alert-dialog-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--alert-dialog-content-frame-1-fill,var(--color-background))]`,
+            `outline-none fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-[var(--alert-dialog-content-max-width,32rem)] px-[var(--alert-dialog-content-padding-x,1.5rem)] py-[var(--alert-dialog-content-padding-y,1.5rem)] isolate [--color-frame-1-stroke:var(--alert-dialog-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--alert-dialog-content-frame-1-fill,var(--color-background))]`,
             `[&[data-state='open']]:animate-in [&[data-state='open']]:fade-in-0 [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:duration-250`,
             `[&[data-state='closed']]:animate-out [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:duration-400`,
             className,

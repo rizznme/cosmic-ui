@@ -141,7 +141,7 @@ function part(
 }
 
 const buttonFields = (): Fields[] => [
-  padding("--button", 8, 32, 16, 32),
+  padding("--button", 10, 24, 10, 24),
   size("--button-min-height", "minHeight", "Size", "Min height", 0, [0, 160]),
   // Starts at 0 because icons are spaced with a margin of their own, as in the
   // docs. Anything else would widen that in code that is already there.
@@ -151,7 +151,7 @@ const buttonFields = (): Fields[] => [
     slots: [{ key: "glow", group: "Hover glow", label: "Glow", var: "--button-glow-color", stock: "var(--color-glow)" }],
     settings: [
       { key: "glowSize", group: "Hover glow", label: "Glow size", short: "Size", default: 7, min: 0, max: 48 },
-      { key: "glowOffset", group: "Hover glow", label: "Glow offset", short: "Offset", default: 9, min: -32, max: 32 },
+      { key: "glowOffset", group: "Hover glow", label: "Glow offset", short: "Offset", default: 0, min: -32, max: 32 },
     ],
     vars: { "--button-glow": ["glowOffset", "glowSize"] },
   },
@@ -160,7 +160,7 @@ const buttonFields = (): Fields[] => [
 const buttonVariant = (label: string, key: string) => ({ label, selector: `[data-button="${key}"]` });
 
 const closeButton = (slot: string, side: number) =>
-  part(slot, "Close", { frames: 1, prefix: "--button" }, padding(`--${slot}`, 6, side, 9, side, 48));
+  part(slot, "Close", { frames: 1, prefix: "--button" }, padding(`--${slot}`, 6, side, 6, side, 48));
 
 const listItem = (slot: string) =>
   part(
@@ -168,7 +168,7 @@ const listItem = (slot: string) =>
     "Item",
     {},
     size(`--${slot}-padding-x`, "paddingX", "Padding", "Padding sides", 12, [0, 48], "Sides"),
-    size(`--${slot}-padding-y`, "paddingY", "Padding", "Padding top and bottom", 2, [0, 32], "Top, bottom"),
+    size(`--${slot}-padding-y`, "paddingY", "Padding", "Padding top and bottom", 6, [0, 32], "Top, bottom"),
     text(`--${slot}`),
     color(`--${slot}-fill-color`, "fill", "Highlight", "Highlight fill", tint("primary", 10)),
     color(`--${slot}-line-color`, "line", "Highlight", "Highlight border", tint("primary", 30)),
@@ -180,7 +180,7 @@ const dropdown = (slot: string, gap: number, ...pad: [number, number, number, nu
     "Dropdown",
     { frames: 4 },
     size(`--${slot}-gap`, "gap", "Spacing", "Gap to trigger", gap, [0, 64], "To trigger"),
-    size(`--${slot}-item-gap`, "itemGap", "Spacing", "Gap between items", 10, [0, 48], "Items"),
+    size(`--${slot}-item-gap`, "itemGap", "Spacing", "Gap between items", 2, [0, 48], "Items"),
     padding(`--${slot}`, ...pad),
     size(`--${slot}-min-width`, "minWidth", "Size", "Min width", 0, [0, 640]),
   );
@@ -223,14 +223,14 @@ export const schemas: Record<string, ComponentSchema> = {
   card: {
     label: "Card",
     parts: {
-      ...part("card", "Box", { frames: 2 }, padding("--card", 24, 28, 24, 28), glow("--card", "Glow", tint("primary", 25))),
+      ...part("card", "Box", { frames: 2 }, padding("--card", 24, 24, 24, 24), glow("--card", "Glow", tint("primary", 25))),
       ...title("card-title"),
       ...description("card-description"),
     },
   },
   input: {
     label: "Input",
-    parts: part("input", "Input", { frames: 1 }, padding("--input", 8, 32, 11, 32), text("--input"), glow("--input")),
+    parts: part("input", "Input", { frames: 1 }, padding("--input", 10, 16, 10, 16), text("--input"), glow("--input")),
   },
   textarea: {
     label: "Textarea",
@@ -238,7 +238,7 @@ export const schemas: Record<string, ComponentSchema> = {
       "textarea",
       "Textarea",
       { frames: 1 },
-      padding("--textarea", 8, 32, 11, 32),
+      padding("--textarea", 10, 16, 10, 16),
       size("--textarea-min-height", "minHeight", "Size", "Min height", 67, [32, 480]),
       text("--textarea"),
       glow("--textarea"),
@@ -254,7 +254,7 @@ export const schemas: Record<string, ComponentSchema> = {
         ...buttonFields(),
         size("--select-trigger-min-width", "minWidth", "Size", "Min width", 220, [0, 640]),
       ),
-      ...dropdown("select-content", 6, 28, 24, 28, 24),
+      ...dropdown("select-content", 6, 8, 8, 8, 8),
       ...listItem("select-item"),
     },
   },
@@ -268,13 +268,13 @@ export const schemas: Record<string, ComponentSchema> = {
         ...buttonFields(),
         size("--combobox-trigger-min-width", "minWidth", "Size", "Min width", 220, [0, 640]),
       ),
-      ...dropdown("combobox-content", 8, 16, 24, 28, 24),
+      ...dropdown("combobox-content", 8, 8, 8, 8, 8),
       ...part(
         "combobox-input",
         "Search",
         {},
-        padding("--combobox-input", 10, 24, 12, 44),
-        size("--combobox-input-icon-offset", "iconOffset", "Size", "Icon from left", 20, [0, 96]),
+        padding("--combobox-input", 8, 12, 8, 36),
+        size("--combobox-input-icon-offset", "iconOffset", "Size", "Icon from left", 12, [0, 96]),
         text("--combobox-input"),
         color("--combobox-input-line-color", "line", "Divider", "Divider", tint("primary", 30)),
       ),
@@ -285,7 +285,7 @@ export const schemas: Record<string, ComponentSchema> = {
     label: "Menu",
     parts: {
       ...part("menu-trigger", "Trigger", { frames: 2, prefix: "--button", inherits: "button" }, ...buttonFields()),
-      ...dropdown("menu-content", 6, 28, 24, 28, 24),
+      ...dropdown("menu-content", 6, 8, 8, 8, 8),
       ...listItem("menu-item"),
     },
   },
@@ -296,31 +296,31 @@ export const schemas: Record<string, ComponentSchema> = {
         "dialog-content",
         "Window",
         { frames: 5 },
-        padding("--dialog-content", 44, 56, 56, 56),
+        padding("--dialog-content", 32, 32, 32, 32),
         size("--dialog-content-max-width", "maxWidth", "Size", "Max width", 512, [160, 1200]),
         color("--dialog-content-glow-color", "glow", "Glow", "Glow", tint("primary", 50)),
       ),
       ...title("dialog-title", 15.5, 1.677),
       ...description("dialog-description"),
-      ...closeButton("dialog-close", 20),
+      ...closeButton("dialog-close", 12),
     },
   },
   alert: {
     label: "Alert",
     parts: {
-      ...part("alert", "Box", { frames: 3 }, padding("--alert", 32, 40, 26, 40), glow("--alert")),
+      ...part("alert", "Box", { frames: 3 }, padding("--alert", 20, 24, 20, 24), glow("--alert")),
       ...title("alert-title"),
       ...description("alert-description"),
-      ...closeButton("alert-close", 20),
+      ...closeButton("alert-close", 12),
     },
   },
   toast: {
     label: "Toast",
     parts: {
-      ...part("toast", "Box", { frames: 2 }, padding("--toast", 24, 40, 24, 40)),
+      ...part("toast", "Box", { frames: 2 }, padding("--toast", 20, 24, 20, 24)),
       ...title("toast-title"),
       ...description("toast-description"),
-      ...closeButton("toast-close", 16),
+      ...closeButton("toast-close", 12),
     },
   },
   tabs: {
@@ -330,9 +330,9 @@ export const schemas: Record<string, ComponentSchema> = {
         "tabs-trigger",
         "All tabs",
         { prefix: "--button" },
-        padding("--button", 8, 32, 16, 32),
-        size("--tabs-trigger-overlap", "overlap", "Spacing", "Overlap between tabs", 16, [-32, 64], "Overlap"),
-        size("--tabs-trigger-inset", "inset", "Spacing", "Space before the first tab", 24, [0, 128], "Before first"),
+        padding("--button", 10, 24, 10, 24),
+        size("--tabs-trigger-overlap", "overlap", "Spacing", "Overlap between tabs", 0, [-32, 64], "Overlap"),
+        size("--tabs-trigger-inset", "inset", "Spacing", "Space before the first tab", 0, [0, 128], "Before first"),
         text("--button"),
         glow("--tabs-trigger", "Selected glow"),
       ),
@@ -355,7 +355,7 @@ export const schemas: Record<string, ComponentSchema> = {
         "tabs-content",
         "Panel",
         { frames: 2 },
-        padding("--tabs-content", 20, 40, 40, 40),
+        padding("--tabs-content", 24, 24, 24, 24),
         size("--tabs-content-gap", "gap", "Spacing", "Gap to tabs", 8, [0, 64], "To tabs"),
         size("--tabs-content-min-height", "minHeight", "Size", "Min height", 200, [0, 800]),
       ),
@@ -368,7 +368,7 @@ export const schemas: Record<string, ComponentSchema> = {
         "accordion-item",
         "Item",
         { frames: 2 },
-        padding("--accordion-item", 12, 24, 20, 24),
+        padding("--accordion-item", 12, 20, 12, 20),
         size("--accordion-item-gap", "gap", "Spacing", "Gap between items", 12, [0, 64], "Items"),
         glow("--accordion-item", "Open glow"),
       ),
@@ -436,30 +436,79 @@ export const schemas: Record<string, ComponentSchema> = {
 
 
 // ---------------------------------------------------------------- square ones
-// Drawn as a plain box until a style gives them a shape of their own.
+// Components without a design yet. Everything about their look can still be set.
 
-const box = (slot: string, label: string, states?: PartSchema["states"]) => part(slot, label, { frames: 1, states });
+/** Text size alone, for parts whose text keeps colors of its own. */
+const textSize = (prefix: string, value = 11.5, ratio = 1.74): Fields => ({
+  settings: [{ key: "textSize", group: "Text", label: "Text size", short: "Size", default: value, min: 8, max: 48 }],
+  vars: { [`${prefix}-text-size`]: ["textSize"] },
+  lineHeights: { [`${prefix}-line-height`]: ["textSize", ratio] },
+});
 const selectedOrNot = (slot: string) => ({
   default: { label: "Default", selector: `[data-slot="${slot}"]` },
   selected: { label: "Selected", selector: `[data-slot="${slot}"][data-selected]` },
 });
+const plainButton = (slot: string, label: string) => ({
+  label,
+  parts: part(slot, "Button", { frames: 1 }, padding(`--${slot}`, 10, 24, 10, 24), textSize(`--${slot}`)),
+});
 
 Object.assign(schemas, {
-  "alert-dialog": { label: "Alert Dialog", parts: box("alert-dialog-content", "Window") },
-  sheet: { label: "Sheet", parts: box("sheet-content", "Panel") },
+  "alert-dialog": {
+    label: "Alert Dialog",
+    parts: part(
+      "alert-dialog-content",
+      "Window",
+      { frames: 1 },
+      padding("--alert-dialog-content", 24, 24, 24, 24),
+      size("--alert-dialog-content-max-width", "maxWidth", "Size", "Max width", 512, [160, 1200]),
+    ),
+  },
+  sheet: { label: "Sheet", parts: part("sheet-content", "Panel", { frames: 1 }, padding("--sheet-content", 24, 24, 24, 24)) },
   "date-picker": {
     label: "Date Picker",
-    parts: { ...box("date-picker-control", "Field"), ...box("date-picker-content", "Calendar") },
+    parts: {
+      ...part("date-picker-control", "Field", { frames: 1 }, padding("--date-picker-control", 8, 12, 8, 12), textSize("--date-picker-control")),
+      ...part("date-picker-content", "Calendar", { frames: 1 }, padding("--date-picker-content", 0, 0, 0, 0)),
+    },
   },
-  "number-input": { label: "Number Input", parts: box("number-input-control", "Field") },
-  pagination: { label: "Pagination", states: "State", parts: box("pagination-item", "Page", selectedOrNot("pagination-item")) },
-  "button-group": { label: "Button Group", parts: box("button-group", "Group") },
-  breadcrumb: { label: "Breadcrumb", parts: box("breadcrumb", "Trail") },
-  avatar: { label: "Avatar", parts: box("avatar", "Avatar") },
-  table: { label: "Table", parts: box("table", "Table") },
-  "button-01": { label: "Outline Button", parts: box("button-01", "Button") },
-  "button-02": { label: "Ghost Button", parts: box("button-02", "Button") },
-  "button-03": { label: "Solid Button", parts: box("button-03", "Button") },
+  "number-input": { label: "Number Input", parts: part("number-input-control", "Field", { frames: 1 }, textSize("--number-input-control")) },
+  pagination: {
+    label: "Pagination",
+    states: "State",
+    parts: part(
+      "pagination-item",
+      "Page",
+      { frames: 1, states: selectedOrNot("pagination-item") },
+      size("--pagination-item-size", "size", "Size", "Size", 32, [16, 96]),
+      textSize("--pagination-item"),
+    ),
+  },
+  "button-group": {
+    label: "Button Group",
+    parts: part("button-group", "Group", { frames: 1 }, padding("--button-group", 8, 16, 8, 16), textSize("--button-group")),
+  },
+  breadcrumb: { label: "Breadcrumb", parts: part("breadcrumb", "Trail", { frames: 1 }, padding("--breadcrumb", 10, 16, 10, 16), textSize("--breadcrumb")) },
+  avatar: {
+    label: "Avatar",
+    parts: part("avatar", "Avatar", { frames: 1 }, size("--avatar-size", "size", "Size", "Size", 40, [16, 160]), textSize("--avatar")),
+  },
+  table: {
+    label: "Table",
+    parts: part(
+      "table",
+      "Table",
+      { frames: 1 },
+      padding("--table", 0, 8, 0, 8),
+      size("--table-cell-padding-x", "cellPaddingX", "Cells", "Cell padding sides", 16, [0, 64], "Sides"),
+      size("--table-cell-padding-y", "cellPaddingY", "Cells", "Cell padding top and bottom", 16, [0, 64], "Top, bottom"),
+      size("--table-head-height", "headHeight", "Cells", "Header height", 40, [16, 120], "Header"),
+      textSize("--table"),
+    ),
+  },
+  "button-01": plainButton("button-01", "Outline Button"),
+  "button-02": plainButton("button-02", "Ghost Button"),
+  "button-03": plainButton("button-03", "Solid Button"),
 } satisfies Record<string, ComponentSchema>);
 
 export const PRESET_VERSION = 1;

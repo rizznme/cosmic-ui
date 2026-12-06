@@ -8,10 +8,10 @@ const buttonVariants = cva(
     // stock value. One utility per axis (the variable may hold two values, e.g.
     // "2rem 1.5rem") so a px-*/py-* passed in className still replaces it.
     // The stock outline leaves room under the text, hence the taller bottom.
-    "px-[var(--button-padding-x,2rem)] py-[var(--button-padding-y,0.5rem_1rem)] min-h-[var(--button-min-height,auto)] text-[length:var(--button-text-size,inherit)] leading-[var(--button-line-height,inherit)] [&>span]:gap-[var(--button-gap,0px)]",
+    "px-[var(--button-padding-x,1.5rem)] py-[var(--button-padding-y,0.625rem)] min-h-[var(--button-min-height,auto)] text-[length:var(--button-text-size,inherit)] leading-[var(--button-line-height,inherit)] [&>span]:gap-[var(--button-gap,0px)]",
     "[&>span]:relative [&>span]:flex [&>span]:items-center [&>span]:justify-center",
     // Hover glow, around the frames and the text alike.
-    "[&:hover_svg]:[filter:drop-shadow(0_var(--button-glow,9px_7px)_var(--color-glow))] [&>span]:group-hover:[text-shadow:0_1px_2px_var(--color-glow),0_3px_2px_var(--color-glow),0_4px_8px_var(--color-glow)]",
+    "[&:hover_svg]:[filter:drop-shadow(0_var(--button-glow,0px_7px)_var(--color-glow))] [&>span]:group-hover:[text-shadow:0_1px_2px_var(--color-glow),0_3px_2px_var(--color-glow),0_4px_8px_var(--color-glow)]",
   ],
   {
     variants: {

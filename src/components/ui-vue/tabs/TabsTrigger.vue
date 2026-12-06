@@ -31,7 +31,7 @@ const customPaths = [
     v-bind="api.getTriggerProps({ value })"
     :class="
       twMerge([
-        'text-nowrap opacity-80 [&>div>svg]:hidden mr-[calc(var(--tabs-trigger-overlap,1rem)*-1)] first-of-type:ms-[var(--tabs-trigger-inset,1.5rem)]',
+        'text-nowrap opacity-80 [&>div>svg]:hidden mr-[calc(var(--tabs-trigger-overlap,0rem)*-1)] first-of-type:ms-[var(--tabs-trigger-inset,0rem)]',
         'data-[selected]:[text-shadow:0_1px_2px_var(--tabs-trigger-glow-color,var(--color-primary)),0_3px_2px_var(--tabs-trigger-glow-color,var(--color-primary)),0_4px_8px_var(--tabs-trigger-glow-color,var(--color-primary))]',
         'data-[selected]:opacity-100 data-[selected]:drop-shadow-[0_0px_var(--tabs-trigger-glow-size,20px)_var(--tabs-trigger-glow-color,var(--color-primary))]',
         '[&:first-of-type>div>svg:nth-child(1)]:block',

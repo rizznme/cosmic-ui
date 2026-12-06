@@ -63,7 +63,7 @@ function DialogContent({
           ref={content.ref}
           hidden={!content.present}
           className={twMerge([
-            "outline-none backdrop-blur-sm fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-[var(--dialog-content-max-width,32rem)] px-[var(--dialog-content-padding-x,3.5rem)] py-[var(--dialog-content-padding-y,2.75rem_3.5rem)]",
+            "outline-none backdrop-blur-sm fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-[var(--dialog-content-max-width,32rem)] px-[var(--dialog-content-padding-x,2rem)] py-[var(--dialog-content-padding-y,2rem)]",
             "[&[data-state='open']]:animate-in [&[data-state='open']]:fade-in-0 [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:duration-250",
             "[&[data-state='closed']]:animate-out [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:duration-400",
             "[--color-frame-1-stroke:var(--dialog-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_50%,transparent))]",
@@ -163,7 +163,7 @@ function DialogCloseTrigger({
       shape="flat"
       {...triggerProps}
       className={twMerge([
-        "absolute right-0 top-0 px-[var(--dialog-close-padding-x,1.25rem)] py-[var(--dialog-close-padding-y,0.375rem_0.5625rem)] drop-shadow-[0_0px_20px_var(--color-accent)]",
+        "absolute right-0 top-0 px-[var(--dialog-close-padding-x,0.75rem)] py-[var(--dialog-close-padding-y,0.375rem)] drop-shadow-[0_0px_20px_var(--color-accent)]",
         "[--color-frame-1-stroke:var(--button-frame-1-stroke,var(--color-accent))]",
         "[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_50%,transparent))]",
         className,

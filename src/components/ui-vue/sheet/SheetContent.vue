@@ -53,7 +53,7 @@ const framePaths = presetFrames["sheet-content"] ?? parsePaths(
         :hidden="!content.present.value"
         :class="
           twMerge([
-            'outline-none fixed z-50 p-6 isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]',
+            'outline-none fixed z-50 px-[var(--sheet-content-padding-x,1.5rem)] py-[var(--sheet-content-padding-y,1.5rem)] isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]',
             `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
             `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
             sideClasses[side],

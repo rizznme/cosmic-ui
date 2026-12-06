@@ -28,7 +28,7 @@ const framePaths = presetFrames["button-03"] ?? parsePaths(
     data-slot="button-03"
     :class="
       twMerge([
-        'relative isolate px-6 py-2.5 font-medium cursor-pointer text-primary-foreground [--color-frame-1-stroke:var(--button-03-frame-1-stroke,var(--color-primary))] [--color-frame-1-fill:var(--button-03-frame-1-fill,var(--color-primary))] hover:[--color-frame-1-fill:color-mix(in_oklab,var(--color-primary)_90%,transparent)] transition-colors',
+        'relative isolate px-[var(--button-03-padding-x,1.5rem)] py-[var(--button-03-padding-y,0.625rem)] text-[length:var(--button-03-text-size,inherit)] leading-[var(--button-03-line-height,inherit)] font-medium cursor-pointer text-primary-foreground [--color-frame-1-stroke:var(--button-03-frame-1-stroke,var(--color-primary))] [--color-frame-1-fill:var(--button-03-frame-1-fill,var(--color-primary))] hover:[--color-frame-1-fill:color-mix(in_oklab,var(--color-primary)_90%,transparent)] transition-colors',
         '',
         'disabled:opacity-40 disabled:pointer-events-none',
         className,

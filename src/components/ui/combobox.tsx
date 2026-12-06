@@ -115,12 +115,12 @@ function ComboboxInput() {
 
   return (
     <div data-slot="combobox-input" className="relative border-b border-[color:var(--combobox-input-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))]">
-      <div className="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,1.25rem)]">
+      <div className="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,0.75rem)]">
         <Search className="size-full mt-0.5 opacity-70" />
       </div>
       <input
         {...api.getInputProps()}
-        className="outline-none px-[var(--combobox-input-padding-x,2.75rem_1.5rem)] py-[var(--combobox-input-padding-y,0.625rem_0.75rem)] mt-2 w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
+        className="outline-none px-[var(--combobox-input-padding-x,2.25rem_0.75rem)] py-[var(--combobox-input-padding-y,0.5rem)] mt-2 w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
         placeholder="Search..."
       />
     </div>
@@ -138,7 +138,7 @@ function ComboboxItemGroup({
     <div
       data-slot="combobox-list"
       {...api.getItemGroupProps({ id: groupId })}
-      className={twMerge(["relative flex flex-col gap-[var(--combobox-content-item-gap,0.625rem)] px-[var(--combobox-content-padding-x,1.5rem)] py-[var(--combobox-content-padding-y,1rem_1.75rem)]", className])}
+      className={twMerge(["relative flex flex-col gap-[var(--combobox-content-item-gap,0.125rem)] px-[var(--combobox-content-padding-x,0.5rem)] py-[var(--combobox-content-padding-y,0.5rem)]", className])}
     >
       {children}
     </div>
@@ -158,7 +158,7 @@ function ComboboxItem({
         data-slot="combobox-item"
         {...api.getItemProps({ item })}
         className={twMerge([
-          "cursor-pointer flex items-center mx-[calc(var(--combobox-item-padding-x,0.75rem)*-1)] my-[calc(var(--combobox-item-padding-y,0.125rem)*-1)] px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.125rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
+          "cursor-pointer flex items-center mx-[calc(var(--combobox-item-padding-x,0.75rem)*-1)] my-[calc(var(--combobox-item-padding-y,0.375rem)*-1)] px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.375rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
           className,
         ])}
       >

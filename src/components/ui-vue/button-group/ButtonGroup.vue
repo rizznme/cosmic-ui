@@ -18,7 +18,7 @@ const framePaths = presetFrames["button-group"] ?? parsePaths(
   <div
     role="group"
     data-slot="button-group"
-    :class="twMerge(['relative isolate inline-flex divide-x divide-primary/30 [--color-frame-1-stroke:var(--button-group-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--button-group-frame-1-fill,transparent)]', className])"
+    :class="twMerge(['relative isolate inline-flex text-[length:var(--button-group-text-size,inherit)] leading-[var(--button-group-line-height,inherit)] divide-x divide-primary/30 [--color-frame-1-stroke:var(--button-group-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--button-group-frame-1-fill,transparent)]', className])"
   >
     <Frame class="-z-10" :paths="framePaths" />
     <slot />

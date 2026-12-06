@@ -29,7 +29,7 @@ function Pagination({
       <button
         {...api.getPrevTriggerProps()}
         data-slot="pagination-item"
-        className="relative isolate size-8 flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] disabled:opacity-30 disabled:pointer-events-none"
+        className="relative isolate size-[var(--pagination-item-size,2rem)] text-[length:var(--pagination-item-text-size,inherit)] leading-[var(--pagination-item-line-height,inherit)] flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] disabled:opacity-30 disabled:pointer-events-none"
       >
         <ItemFrame />
         <ChevronLeft className="size-4" />
@@ -40,7 +40,7 @@ function Pagination({
             key={i}
             {...api.getItemProps(page)}
             data-slot="pagination-item"
-            className="relative isolate size-8 flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]"
+            className="relative isolate size-[var(--pagination-item-size,2rem)] text-[length:var(--pagination-item-text-size,inherit)] leading-[var(--pagination-item-line-height,inherit)] flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]"
           >
             <ItemFrame />
             {page.value}
@@ -49,7 +49,7 @@ function Pagination({
           <span
             key={i}
             {...api.getEllipsisProps({ index: i })}
-            className="size-8 flex items-center justify-center"
+            className="size-[var(--pagination-item-size,2rem)] flex items-center justify-center"
           >
             &#8230;
           </span>
@@ -58,7 +58,7 @@ function Pagination({
       <button
         {...api.getNextTriggerProps()}
         data-slot="pagination-item"
-        className="relative isolate size-8 flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] disabled:opacity-30 disabled:pointer-events-none"
+        className="relative isolate size-[var(--pagination-item-size,2rem)] text-[length:var(--pagination-item-text-size,inherit)] leading-[var(--pagination-item-line-height,inherit)] flex items-center justify-center hover:bg-primary/10 [--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--pagination-item-frame-1-fill,transparent)] data-[selected]:[--color-frame-1-stroke:var(--pagination-item-frame-1-stroke,var(--color-primary))] data-[selected]:[--color-frame-1-fill:var(--pagination-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] disabled:opacity-30 disabled:pointer-events-none"
       >
         <ItemFrame />
         <ChevronRight className="size-4" />

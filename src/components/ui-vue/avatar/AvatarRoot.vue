@@ -30,7 +30,7 @@ const framePaths = presetFrames["avatar"] ?? parsePaths(
     data-slot="avatar"
     :class="
       twMerge([
-        'relative isolate inline-flex size-10 items-center justify-center overflow-hidden [--color-frame-1-stroke:var(--avatar-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--avatar-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]',
+        'relative isolate inline-flex size-[var(--avatar-size,2.5rem)] text-[length:var(--avatar-text-size,inherit)] leading-[var(--avatar-line-height,inherit)] items-center justify-center overflow-hidden [--color-frame-1-stroke:var(--avatar-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--avatar-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]',
         rawAttrs.class,
       ])
     "

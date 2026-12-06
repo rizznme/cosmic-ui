@@ -7,7 +7,7 @@ function Card({ className, children, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={twMerge([
-        "relative w-full px-[var(--card-padding-x,1.75rem)] py-[var(--card-padding-y,1.5rem)] [&>svg]:drop-shadow-[0_0_var(--card-glow-size,20px)_var(--card-glow-color,color-mix(in_oklab,var(--color-primary)_25%,transparent))]",
+        "relative w-full px-[var(--card-padding-x,1.5rem)] py-[var(--card-padding-y,1.5rem)] [&>svg]:drop-shadow-[0_0_var(--card-glow-size,20px)_var(--card-glow-color,color-mix(in_oklab,var(--color-primary)_25%,transparent))]",
         "[--color-frame-1-stroke:var(--card-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_60%,transparent))]",
         "[--color-frame-1-fill:var(--card-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
         "[--color-frame-2-stroke:var(--card-frame-2-stroke,var(--color-primary))]",

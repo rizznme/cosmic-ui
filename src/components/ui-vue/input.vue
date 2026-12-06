@@ -37,7 +37,7 @@ const framePaths = presetFrames["input"] ?? parsePaths(
     </div>
     <input
       v-bind="forwardedAttrs"
-      class="w-full outline-none px-[var(--input-padding-x,2rem)] py-[var(--input-padding-y,0.5rem_0.6875rem)] text-[length:var(--input-text-size,inherit)] leading-[var(--input-line-height,inherit)] text-[color:var(--input-text-color,inherit)] relative placeholder:text-foreground/70"
+      class="w-full outline-none px-[var(--input-padding-x,1rem)] py-[var(--input-padding-y,0.625rem)] text-[length:var(--input-text-size,inherit)] leading-[var(--input-line-height,inherit)] text-[color:var(--input-text-color,inherit)] relative placeholder:text-foreground/70"
     />
   </div>
 </template>

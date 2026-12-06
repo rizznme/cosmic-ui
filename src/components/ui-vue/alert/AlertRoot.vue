@@ -36,7 +36,7 @@ const framePaths = presetFrames["alert"] ?? parsePaths(
     :data-state="present ? 'open' : 'closed'"
     :class="
       twMerge([
-        'relative px-[var(--alert-padding-x,2.5rem)] py-[var(--alert-padding-y,2rem_1.625rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]',
+        'relative px-[var(--alert-padding-x,1.5rem)] py-[var(--alert-padding-y,1.25rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]',
         'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200',
         '[--color-frame-1-stroke:var(--alert-frame-1-stroke,var(--color-primary))]',
         '[--color-frame-1-fill:var(--alert-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]',

@@ -25,7 +25,7 @@ const framePaths = presetFrames["date-picker-content"] ?? parsePaths(
       <div
         v-bind="api.getContentProps()"
         data-slot="date-picker-content"
-        :class="twMerge(['relative isolate outline-none [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]', className])"
+        :class="twMerge(['relative isolate outline-none px-[var(--date-picker-content-padding-x,0px)] py-[var(--date-picker-content-padding-y,0px)] [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]', className])"
       >
         <Frame class="-z-10" :paths="framePaths" />
         <slot />

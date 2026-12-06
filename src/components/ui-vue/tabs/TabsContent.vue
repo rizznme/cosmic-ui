@@ -22,7 +22,7 @@ const framePaths = presetFrames["tabs-content"] ?? parsePaths(
     v-bind="api.getContentProps({ value })"
     :class="
       twMerge([
-        'relative px-[var(--tabs-content-padding-x,2.5rem)] py-[var(--tabs-content-padding-y,1.25rem_2.5rem)] min-h-[var(--tabs-content-min-height,12.5rem)] w-full data-[selected]:animate-in data-[selected]:fade-in-0 data-[selected]:zoom-in-80 data-[selected]:duration-500',
+        'relative px-[var(--tabs-content-padding-x,1.5rem)] py-[var(--tabs-content-padding-y,1.5rem)] min-h-[var(--tabs-content-min-height,12.5rem)] w-full data-[selected]:animate-in data-[selected]:fade-in-0 data-[selected]:zoom-in-80 data-[selected]:duration-500',
         '[--color-frame-1-stroke:var(--tabs-content-frame-1-stroke,var(--color-primary))]',
         '[--color-frame-1-fill:var(--tabs-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]',
         '[--color-frame-2-stroke:var(--tabs-content-frame-2-stroke,var(--color-primary))]',

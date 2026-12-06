@@ -11,7 +11,7 @@ function BreadcrumbRoot({
     <nav
       aria-label="breadcrumb"
       data-slot="breadcrumb"
-      className={twMerge(["relative isolate inline-block px-4 py-2.5 [--color-frame-1-stroke:var(--breadcrumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--breadcrumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_5%,transparent))]", className])}
+      className={twMerge(["relative isolate inline-block px-[var(--breadcrumb-padding-x,1rem)] py-[var(--breadcrumb-padding-y,0.625rem)] text-[length:var(--breadcrumb-text-size,inherit)] leading-[var(--breadcrumb-line-height,inherit)] [--color-frame-1-stroke:var(--breadcrumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--breadcrumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_5%,transparent))]", className])}
     >
       <Frame
         className="-z-10"

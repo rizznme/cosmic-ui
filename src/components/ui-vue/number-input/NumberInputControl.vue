@@ -22,7 +22,7 @@ const framePaths = presetFrames["number-input-control"] ?? parsePaths(
     v-bind="api.getControlProps()"
     data-slot="number-input-control"
     :class="
-      twMerge(['relative isolate flex items-center w-fit [--color-frame-1-stroke:var(--number-input-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--number-input-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
+      twMerge(['relative isolate flex items-center w-fit text-[length:var(--number-input-control-text-size,inherit)] leading-[var(--number-input-control-line-height,inherit)] [--color-frame-1-stroke:var(--number-input-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--number-input-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
     "
   >
     <Frame class="-z-10" :paths="framePaths" />

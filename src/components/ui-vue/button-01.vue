@@ -28,7 +28,7 @@ const framePaths = presetFrames["button-01"] ?? parsePaths(
     data-slot="button-01"
     :class="
       twMerge([
-        'relative isolate px-6 py-2.5 font-medium cursor-pointer text-primary [--color-frame-1-stroke:var(--button-01-frame-1-stroke,var(--color-primary))] [--color-frame-1-fill:var(--button-01-frame-1-fill,transparent)] hover:[--color-frame-1-fill:var(--color-primary)] transition-colors',
+        'relative isolate px-[var(--button-01-padding-x,1.5rem)] py-[var(--button-01-padding-y,0.625rem)] text-[length:var(--button-01-text-size,inherit)] leading-[var(--button-01-line-height,inherit)] font-medium cursor-pointer text-primary [--color-frame-1-stroke:var(--button-01-frame-1-stroke,var(--color-primary))] [--color-frame-1-fill:var(--button-01-frame-1-fill,transparent)] hover:[--color-frame-1-fill:var(--color-primary)] transition-colors',
         'hover:text-primary-foreground',
         'disabled:opacity-40 disabled:pointer-events-none',
         className,

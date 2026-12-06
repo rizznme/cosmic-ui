@@ -10,7 +10,7 @@ function ButtonGroup({
     <div
       role="group"
       data-slot="button-group"
-      className={twMerge(["relative isolate inline-flex divide-x divide-primary/30 [--color-frame-1-stroke:var(--button-group-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--button-group-frame-1-fill,transparent)]", className])}
+      className={twMerge(["relative isolate inline-flex text-[length:var(--button-group-text-size,inherit)] leading-[var(--button-group-line-height,inherit)] divide-x divide-primary/30 [--color-frame-1-stroke:var(--button-group-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--button-group-frame-1-fill,transparent)]", className])}
     >
       <Frame
         className="-z-10"
@@ -32,7 +32,7 @@ function ButtonGroupItem({
     <button
       {...rest}
       className={twMerge([
-        "px-4 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none",
+        "px-[var(--button-group-padding-x,1rem)] py-[var(--button-group-padding-y,0.5rem)] hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none",
         className,
       ])}
     >

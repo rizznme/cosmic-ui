@@ -35,7 +35,7 @@ const framePaths = presetFrames["select-content"] ?? parsePaths(
         :hidden="!presence.present.value"
         :class="
           twMerge([
-            'group relative min-w-[max(var(--reference-width),var(--select-content-min-width,0px))] px-[var(--select-content-padding-x,1.5rem)] py-[var(--select-content-padding-y,1.75rem)] outline-none data-[placement^=bottom]:mt-[calc(var(--select-content-gap,6px)-8px)] data-[placement^=top]:mb-[calc(var(--select-content-gap,6px)-8px)]',
+            'group relative min-w-[max(var(--reference-width),var(--select-content-min-width,0px))] px-[var(--select-content-padding-x,0.5rem)] py-[var(--select-content-padding-y,0.5rem)] outline-none data-[placement^=bottom]:mt-[calc(var(--select-content-gap,6px)-8px)] data-[placement^=top]:mb-[calc(var(--select-content-gap,6px)-8px)]',
             `[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2`,
             `[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200`,
             '[--color-frame-1-stroke:var(--select-content-frame-1-stroke,var(--color-primary))]',
@@ -53,7 +53,7 @@ const framePaths = presetFrames["select-content"] ?? parsePaths(
         <div class="absolute inset-0 group-data-[placement=top-start]:scale-y-[-1]">
           <Frame :paths="framePaths" enable-backdrop-blur />
         </div>
-        <div class="relative flex flex-col gap-[var(--select-content-item-gap,0.625rem)]">
+        <div class="relative flex flex-col gap-[var(--select-content-item-gap,0.125rem)]">
           <slot />
         </div>
       </div>

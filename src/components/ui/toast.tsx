@@ -76,7 +76,7 @@ function ToastRoot({
       <div {...api.getGhostBeforeProps()} />
       <div data-slot="toast"
         className={twMerge([
-          "relative me-1 px-[var(--toast-padding-x,2.5rem)] py-[var(--toast-padding-y,1.5rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]",
+          "relative me-1 px-[var(--toast-padding-x,1.5rem)] py-[var(--toast-padding-y,1.25rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]",
           "[--color-frame-1-stroke:var(--toast-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--toast-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "[--color-frame-2-stroke:var(--toast-frame-2-stroke,var(--color-primary))]",
@@ -153,7 +153,7 @@ function ToastCloseTrigger({ className }: { className?: string }) {
       variant="accent"
       enableViewBox
       className={twMerge([
-        "absolute right-2 -top-1.5 px-[var(--toast-close-padding-x,1rem)] py-[var(--toast-close-padding-y,0.375rem_0.5625rem)]",
+        "absolute right-2 -top-1.5 px-[var(--toast-close-padding-x,0.75rem)] py-[var(--toast-close-padding-y,0.375rem)]",
         "[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_70%,transparent))]",
         className,
       ])}

@@ -71,7 +71,7 @@ function MenuContent({
           ref={ref}
           hidden={!present}
           className={twMerge([
-            "group relative min-w-[max(var(--reference-width),var(--menu-content-min-width,0px))] px-[var(--menu-content-padding-x,1.5rem)] py-[var(--menu-content-padding-y,1.75rem)] outline-none data-[placement^=bottom]:mt-[calc(var(--menu-content-gap,6px)-8px)] data-[placement^=top]:mb-[calc(var(--menu-content-gap,6px)-8px)]",
+            "group relative min-w-[max(var(--reference-width),var(--menu-content-min-width,0px))] px-[var(--menu-content-padding-x,0.5rem)] py-[var(--menu-content-padding-y,0.5rem)] outline-none data-[placement^=bottom]:mt-[calc(var(--menu-content-gap,6px)-8px)] data-[placement^=top]:mb-[calc(var(--menu-content-gap,6px)-8px)]",
             "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
             "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
             "[--color-frame-1-stroke:var(--menu-content-frame-1-stroke,var(--color-primary))]",
@@ -93,7 +93,7 @@ function MenuContent({
               enableBackdropBlur={true}
             />
           </div>
-          <div className="relative flex flex-col gap-[var(--menu-content-item-gap,0.625rem)]">{children}</div>
+          <div className="relative flex flex-col gap-[var(--menu-content-item-gap,0.125rem)]">{children}</div>
         </div>
       </div>
     </Portal>
@@ -112,7 +112,7 @@ function MenuItem({
       data-slot="menu-item"
         {...api.getItemProps({ value })}
       className={twMerge([
-        "cursor-pointer flex items-center mx-[calc(var(--menu-item-padding-x,0.75rem)*-1)] my-[calc(var(--menu-item-padding-y,0.125rem)*-1)] px-[var(--menu-item-padding-x,0.75rem)] py-[var(--menu-item-padding-y,0.125rem)] border border-transparent text-[length:var(--menu-item-text-size,inherit)] leading-[var(--menu-item-line-height,inherit)] text-[color:var(--menu-item-text-color,inherit)] [--highlight-line:var(--menu-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--menu-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
+        "cursor-pointer flex items-center mx-[calc(var(--menu-item-padding-x,0.75rem)*-1)] my-[calc(var(--menu-item-padding-y,0.375rem)*-1)] px-[var(--menu-item-padding-x,0.75rem)] py-[var(--menu-item-padding-y,0.375rem)] border border-transparent text-[length:var(--menu-item-text-size,inherit)] leading-[var(--menu-item-line-height,inherit)] text-[color:var(--menu-item-text-color,inherit)] [--highlight-line:var(--menu-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--menu-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
         className,
       ])}
     >

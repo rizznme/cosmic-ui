@@ -11,7 +11,7 @@ const rawAttrs = useAttrs() as { class?: string };
     v-bind="rawAttrs"
     :class="
       twMerge([
-        'px-4 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none',
+        'px-[var(--button-group-padding-x,1rem)] py-[var(--button-group-padding-y,0.5rem)] hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none',
         rawAttrs.class,
       ])
     "

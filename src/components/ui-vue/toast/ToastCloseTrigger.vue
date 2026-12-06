@@ -30,7 +30,7 @@ const framePaths = [
     enable-view-box
     :class="
       twMerge([
-        'absolute right-2 -top-1.5 px-[var(--toast-close-padding-x,1rem)] py-[var(--toast-close-padding-y,0.375rem_0.5625rem)]',
+        'absolute right-2 -top-1.5 px-[var(--toast-close-padding-x,0.75rem)] py-[var(--toast-close-padding-y,0.375rem)]',
         '[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_70%,transparent))]',
         className,
       ])

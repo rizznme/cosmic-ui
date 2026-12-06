@@ -56,7 +56,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
         {...api.getTriggerProps({ value })}
       className={twMerge([
-        "text-nowrap opacity-80 [&>div>svg]:hidden mr-[calc(var(--tabs-trigger-overlap,1rem)*-1)] first-of-type:ms-[var(--tabs-trigger-inset,1.5rem)]",
+        "text-nowrap opacity-80 [&>div>svg]:hidden mr-[calc(var(--tabs-trigger-overlap,0rem)*-1)] first-of-type:ms-[var(--tabs-trigger-inset,0rem)]",
         "data-[selected]:[text-shadow:0_1px_2px_var(--tabs-trigger-glow-color,var(--color-primary)),0_3px_2px_var(--tabs-trigger-glow-color,var(--color-primary)),0_4px_8px_var(--tabs-trigger-glow-color,var(--color-primary))]",
         "data-[selected]:opacity-100 data-[selected]:drop-shadow-[0_0px_var(--tabs-trigger-glow-size,20px)_var(--tabs-trigger-glow-color,var(--color-primary))]",
         "[&:first-of-type>div>svg:nth-child(1)]:block",
@@ -93,7 +93,7 @@ function TabsContent({
       data-slot="tabs-content"
         {...api.getContentProps({ value })}
       className={twMerge([
-        "relative px-[var(--tabs-content-padding-x,2.5rem)] py-[var(--tabs-content-padding-y,1.25rem_2.5rem)] min-h-[var(--tabs-content-min-height,12.5rem)] w-full data-[selected]:animate-in data-[selected]:fade-in-0 data-[selected]:zoom-in-80 data-[selected]:duration-500",
+        "relative px-[var(--tabs-content-padding-x,1.5rem)] py-[var(--tabs-content-padding-y,1.5rem)] min-h-[var(--tabs-content-min-height,12.5rem)] w-full data-[selected]:animate-in data-[selected]:fade-in-0 data-[selected]:zoom-in-80 data-[selected]:duration-500",
         "[--color-frame-1-stroke:var(--tabs-content-frame-1-stroke,var(--color-primary))]",
         "[--color-frame-1-fill:var(--tabs-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
         "[--color-frame-2-stroke:var(--tabs-content-frame-2-stroke,var(--color-primary))]",

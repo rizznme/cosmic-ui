@@ -23,7 +23,7 @@ provide(SelectItemKey, item);
     v-bind="api.getItemProps({ item })"
     :class="
       twMerge([
-        'cursor-pointer flex items-center mx-[calc(var(--select-item-padding-x,0.75rem)*-1)] my-[calc(var(--select-item-padding-y,0.125rem)*-1)] px-[var(--select-item-padding-x,0.75rem)] py-[var(--select-item-padding-y,0.125rem)] border border-transparent text-[length:var(--select-item-text-size,inherit)] leading-[var(--select-item-line-height,inherit)] text-[color:var(--select-item-text-color,inherit)] [--highlight-line:var(--select-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--select-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)',
+        'cursor-pointer flex items-center mx-[calc(var(--select-item-padding-x,0.75rem)*-1)] my-[calc(var(--select-item-padding-y,0.375rem)*-1)] px-[var(--select-item-padding-x,0.75rem)] py-[var(--select-item-padding-y,0.375rem)] border border-transparent text-[length:var(--select-item-text-size,inherit)] leading-[var(--select-item-line-height,inherit)] text-[color:var(--select-item-text-color,inherit)] [--highlight-line:var(--select-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--select-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)',
         rawProps.class,
       ])
     "
