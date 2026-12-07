@@ -12,12 +12,12 @@ const {
   placeholder,
   hint,
   months = 2,
-} = defineProps<{ class?: string; presets?: DateRangePreset[]; placeholder?: string; hint?: string | false; months?: number }>();
+} = defineProps<{ class?: string; presets?: DateRangePreset[] | false; placeholder?: string; hint?: string | false; months?: number }>();
 </script>
 
 <template>
   <DateRangePickerRoot :months="months" v-bind="$attrs">
-    <DateRangePickerTrigger :presets="presets" :placeholder="placeholder" :class="className" />
+    <DateRangePickerTrigger :presets="presets || []" :placeholder="placeholder" :class="className" />
     <DateRangePickerContent :presets="presets" :hint="hint" />
   </DateRangePickerRoot>
 </template>

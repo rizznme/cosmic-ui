@@ -194,14 +194,15 @@ function DateRangePicker({
   ...rest
 }: Partial<datePickerMachine.Props> & {
   months?: number;
-  presets?: DateRangePreset[];
+  /** The named ranges, or false for the calendar alone (for dates ahead, which the named ranges don't cover). */
+  presets?: DateRangePreset[] | false;
   placeholder?: string;
   hint?: string | false;
   className?: string;
 }) {
   return (
     <DateRangePickerRoot {...rest}>
-      <DateRangePickerTrigger presets={presets} placeholder={placeholder} className={className} />
+      <DateRangePickerTrigger presets={presets || []} placeholder={placeholder} className={className} />
       <DateRangePickerContent presets={presets} hint={hint} />
     </DateRangePickerRoot>
   );
