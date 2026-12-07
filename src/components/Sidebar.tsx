@@ -49,15 +49,7 @@ export const docLinks: { group: string; items: DocLink[] }[] = [
       { slug: "dialog", label: "Dialog" },
       { slug: "tabs", label: "Tabs" },
       { slug: "toast", label: "Toast" },
-      {
-        slug: "button",
-        label: "Button",
-        children: [
-          { slug: "button-01", label: "Outline" },
-          { slug: "button-02", label: "Ghost" },
-          { slug: "button-03", label: "Solid" },
-        ],
-      },
+      { slug: "button", label: "Button" },
       { slug: "input", label: "Input" },
       { slug: "switch", label: "Switch" },
       { slug: "textarea", label: "Textarea" },

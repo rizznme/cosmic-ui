@@ -455,10 +455,6 @@ const selectedOrNot = (slot: string) => ({
   default: { label: "Default", selector: `[data-slot="${slot}"]` },
   selected: { label: "Selected", selector: `[data-slot="${slot}"][data-selected]` },
 });
-const plainButton = (slot: string, label: string) => ({
-  label,
-  parts: part(slot, "Button", { frames: 1 }, padding(`--${slot}`, 10, 24, 10, 24), textSize(`--${slot}`)),
-});
 
 Object.assign(schemas, {
   "alert-dialog": {
@@ -513,9 +509,6 @@ Object.assign(schemas, {
       textSize("--table"),
     ),
   },
-  "button-01": plainButton("button-01", "Outline Button"),
-  "button-02": plainButton("button-02", "Ghost Button"),
-  "button-03": plainButton("button-03", "Solid Button"),
 } satisfies Record<string, ComponentSchema>);
 
 export const PRESET_VERSION = 1;
