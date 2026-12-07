@@ -22,11 +22,11 @@ import { Save, FileUp, Unplug } from "@lucide/vue";
       <DialogDescription>
         Make changes to your profile here. Click save when you're done.
       </DialogDescription>
-      <div class="py-5 flex flex-col gap-4">
+      <div class="pt-6 flex flex-col gap-4">
         <Input type="text" placeholder="Email" />
         <Input type="password" placeholder="Password" />
       </div>
-      <div class="flex flex-col sm:flex-row gap-y-3 justify-end mt-3 pb-2">
+      <div class="flex flex-col sm:flex-row gap-3 justify-end pt-6">
         <DialogCloseTrigger v-slot="{ triggerProps }">
           <Button v-bind="triggerProps" variant="secondary" class="min-w-30">
             <Unplug class="size-4 me-2.5" />
