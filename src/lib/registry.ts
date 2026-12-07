@@ -70,7 +70,7 @@ const DESCRIPTIONS: Record<string, string> = {
   checkbox: "A control that toggles between checked and unchecked.",
   combobox: "An input with an autocomplete list of options.",
   "date-picker":
-    "A day grid for picking a date, single or range, inline or in a popover - powers the Calendar, Datepicker, and Daterangepicker pages.",
+    "Pick a day or a range: inline, or from a field or a button in a popover, with named ranges and two months side by side.",
   dialog: "A window overlaid on the page, rendering content beneath it inert.",
   frame: "The primitive every other component draws its sci-fi border with.",
   input: "A single-line text field.",
