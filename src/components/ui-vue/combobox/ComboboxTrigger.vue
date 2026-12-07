@@ -12,7 +12,7 @@ const api = injectedApi;
 <template>
   <div v-bind="api.getControlProps()" class="relative">
     <Button part="combobox-trigger"
-    v-bind="api.getTriggerProps()" class="w-full min-w-[var(--combobox-trigger-min-width,13.75rem)] [&>span]:justify-start">
+    v-bind="api.getTriggerProps()" class="w-full min-w-[var(--combobox-trigger-min-width,13.75rem)] px-[var(--button-padding-x,1rem)] [&>span]:justify-start">
       {{ api.value.length && api.value[0].length ? api.value.join(", ") : "Select option..." }}
       <ChevronsUpDown class="size-4 ms-auto opacity-70" />
     </Button>

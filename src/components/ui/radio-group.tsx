@@ -63,7 +63,7 @@ function RadioGroupItem({
     <RadioGroupItemContext.Provider value={{ value }}>
       <label
         {...api.getItemProps({ value })}
-        className={twMerge(["flex gap-[var(--radio-label-gap,0.875rem)] items-center cursor-pointer", className])}
+        className={twMerge(["flex gap-[var(--radio-label-gap,0.75rem)] items-center cursor-pointer", className])}
       >
         {children}
         <input {...api.getItemHiddenInputProps({ value })} />

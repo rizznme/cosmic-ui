@@ -32,7 +32,7 @@ function AlertRoot({
         hidden={!mounted}
         data-state={present ? "open" : "closed"}
         className={twMerge([
-          "relative px-[var(--alert-padding-x,1.5rem)] py-[var(--alert-padding-y,1.25rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]",
+          "relative px-[var(--alert-padding-x,1rem)] py-[var(--alert-padding-y,1rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]",
           "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200",
           "[--color-frame-1-stroke:var(--alert-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--alert-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
@@ -107,7 +107,7 @@ function AlertCloseTrigger({
       shape="flat"
       variant="accent"
       className={twMerge([
-        "absolute right-[var(--alert-close-right,0.5rem)] top-[var(--alert-close-top,0.5rem)] px-[var(--alert-close-padding-x,0.75rem)] py-[var(--alert-close-padding-y,0.375rem)]",
+        "absolute right-[var(--alert-close-right,0.5rem)] top-[var(--alert-close-top,0.5rem)] px-[var(--alert-close-padding-x,0.375rem)] py-[var(--alert-close-padding-y,0.375rem)]",
         "[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_70%,transparent))]",
       ])}
       {...props}

@@ -37,7 +37,7 @@ const framePaths = [
     v-bind="api.getCloseTriggerProps()"
     :class="
       twMerge([
-        'absolute right-[var(--dialog-close-right,0.5rem)] top-[var(--dialog-close-top,0.5rem)] px-[var(--dialog-close-padding-x,0.75rem)] py-[var(--dialog-close-padding-y,0.375rem)] drop-shadow-[0_0px_20px_var(--color-accent)]',
+        'absolute right-[var(--dialog-close-right,0.5rem)] top-[var(--dialog-close-top,0.5rem)] px-[var(--dialog-close-padding-x,0.375rem)] py-[var(--dialog-close-padding-y,0.375rem)] drop-shadow-[0_0px_20px_var(--color-accent)]',
         '[--color-frame-1-stroke:var(--button-frame-1-stroke,var(--color-accent))]',
         '[--color-frame-1-fill:var(--button-frame-1-fill,color-mix(in_oklab,var(--color-accent)_50%,transparent))]',
         className,

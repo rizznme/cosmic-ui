@@ -28,7 +28,7 @@ function CheckboxRoot({
     <CheckboxContext.Provider value={api}>
       <label
         {...api.getRootProps()}
-        className={twMerge(["flex gap-[var(--checkbox-label-gap,0.875rem)] items-center cursor-pointer", className])}
+        className={twMerge(["flex gap-[var(--checkbox-label-gap,0.75rem)] items-center cursor-pointer", className])}
       >
         {children}
         <input {...api.getHiddenInputProps()} />

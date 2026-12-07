@@ -32,7 +32,7 @@ function ButtonGroupItem({
     <button
       {...rest}
       className={twMerge([
-        "px-[var(--button-group-padding-x,1rem)] py-[var(--button-group-padding-y,0.5rem)] hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none",
+        "px-[var(--button-group-padding-x,1rem)] py-[var(--button-group-padding-y,0.625rem)] hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none",
         className,
       ])}
     >

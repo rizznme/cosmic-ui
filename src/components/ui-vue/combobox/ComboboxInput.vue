@@ -10,12 +10,12 @@ const api = injectedApi;
 
 <template>
   <div data-slot="combobox-input" class="relative border-b border-[color:var(--combobox-input-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))]">
-    <div class="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,0.75rem)]">
+    <div class="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,1rem)]">
       <Search class="size-full mt-0.5 opacity-70" />
     </div>
     <input
       v-bind="api.getInputProps()"
-      class="outline-none px-[var(--combobox-input-padding-x,2.25rem_0.75rem)] py-[var(--combobox-input-padding-y,0.5rem)] mt-2 w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
+      class="outline-none px-[var(--combobox-input-padding-x,2.5rem_1rem)] py-[var(--combobox-input-padding-y,0.625rem)] w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
       placeholder="Search..."
     />
   </div>

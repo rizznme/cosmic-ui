@@ -7,7 +7,7 @@ function TableRoot({
   className,
 }: React.PropsWithChildren<{ className?: string }>) {
   return (
-    <div data-slot="table" className="relative isolate w-full overflow-x-auto px-[var(--table-padding-x,0.5rem)] py-[var(--table-padding-y,0px)] text-[length:var(--table-text-size,inherit)] leading-[var(--table-line-height,inherit)] [--color-frame-1-stroke:var(--table-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--table-frame-1-fill,color-mix(in_oklab,var(--color-primary)_4%,transparent))]">
+    <div data-slot="table" className="relative isolate w-full overflow-x-auto px-[var(--table-padding-x,0px)] py-[var(--table-padding-y,0px)] text-[length:var(--table-text-size,inherit)] leading-[var(--table-line-height,inherit)] [--color-frame-1-stroke:var(--table-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--table-frame-1-fill,color-mix(in_oklab,var(--color-primary)_4%,transparent))]">
       <Frame
         className="-z-10"
         paths={presetFrames["table"] ?? parsePaths(
@@ -81,7 +81,7 @@ function TableCell({
   colSpan,
 }: React.PropsWithChildren<{ className?: string; colSpan?: number }>) {
   return (
-    <td colSpan={colSpan} className={twMerge(["px-[var(--table-cell-padding-x,1rem)] py-[var(--table-cell-padding-y,1rem)] align-middle", className])}>
+    <td colSpan={colSpan} className={twMerge(["px-[var(--table-cell-padding-x,1rem)] py-[var(--table-cell-padding-y,0.625rem)] align-middle", className])}>
       {children}
     </td>
   );

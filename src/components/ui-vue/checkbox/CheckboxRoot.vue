@@ -22,7 +22,7 @@ provide(CheckboxApiKey, api);
 <template>
   <label
     v-bind="api.getRootProps()"
-    :class="twMerge(['flex gap-[var(--checkbox-label-gap,0.875rem)] items-center cursor-pointer', rawAttrs.class])"
+    :class="twMerge(['flex gap-[var(--checkbox-label-gap,0.75rem)] items-center cursor-pointer', rawAttrs.class])"
   >
     <slot />
     <input v-bind="api.getHiddenInputProps()" />

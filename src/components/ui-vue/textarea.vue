@@ -38,7 +38,7 @@ const framePaths = presetFrames["textarea"] ?? parsePaths(
     </div>
     <textarea
       v-bind="forwardedAttrs"
-      class="outline-none px-[var(--textarea-padding-x,1rem)] py-[var(--textarea-padding-y,0.625rem)] text-[length:var(--textarea-text-size,inherit)] leading-[var(--textarea-line-height,inherit)] text-[color:var(--textarea-text-color,inherit)] relative field-sizing-content min-h-[var(--textarea-min-height,4.1875rem)] w-full placeholder:text-foreground/70"
+      class="outline-none px-[var(--textarea-padding-x,1rem)] py-[var(--textarea-padding-y,0.625rem)] text-[length:var(--textarea-text-size,inherit)] leading-[var(--textarea-line-height,inherit)] text-[color:var(--textarea-text-color,inherit)] relative field-sizing-content min-h-[var(--textarea-min-height,5rem)] w-full placeholder:text-foreground/70"
     />
   </div>
 </template>

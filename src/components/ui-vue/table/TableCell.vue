@@ -5,7 +5,7 @@ const { class: className, colspan } = defineProps<{ class?: string; colspan?: nu
 </script>
 
 <template>
-  <td :colspan="colspan" :class="twMerge(['px-[var(--table-cell-padding-x,1rem)] py-[var(--table-cell-padding-y,1rem)] align-middle', className])">
+  <td :colspan="colspan" :class="twMerge(['px-[var(--table-cell-padding-x,1rem)] py-[var(--table-cell-padding-y,0.625rem)] align-middle', className])">
     <slot />
   </td>
 </template>

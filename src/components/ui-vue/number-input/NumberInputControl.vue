@@ -28,14 +28,14 @@ const framePaths = presetFrames["number-input-control"] ?? parsePaths(
     <Frame class="-z-10" :paths="framePaths" />
     <button
       v-bind="api.getDecrementTriggerProps()"
-      class="px-2.5 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
+      class="px-3 py-2.5 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
     >
       <Minus class="size-3.5" />
     </button>
-    <input v-bind="api.getInputProps()" class="w-16 text-center outline-none bg-transparent py-2" />
+    <input v-bind="api.getInputProps()" class="w-16 text-center outline-none bg-transparent py-2.5" />
     <button
       v-bind="api.getIncrementTriggerProps()"
-      class="px-2.5 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
+      class="px-3 py-2.5 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
     >
       <Plus class="size-3.5" />
     </button>

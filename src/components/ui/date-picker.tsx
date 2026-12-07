@@ -38,7 +38,7 @@ function DatePickerControl({ className }: { className?: string }) {
       {...api.getControlProps()}
       data-slot="date-picker-control"
       className={twMerge([
-        "relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,0.75rem)] py-[var(--date-picker-control-padding-y,0.5rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
+        "relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,1rem)] py-[var(--date-picker-control-padding-y,0.625rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
         className,
       ])}
     >
@@ -95,7 +95,7 @@ function DatePickerContent({
         <div
           {...api.getContentProps()}
           data-slot="date-picker-content"
-          className={twMerge(["relative isolate outline-none px-[var(--date-picker-content-padding-x,0px)] py-[var(--date-picker-content-padding-y,0px)] [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]", className])}
+          className={twMerge(["relative isolate outline-none px-[var(--date-picker-content-padding-x,0.5rem)] py-[var(--date-picker-content-padding-y,0.5rem)] [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]", className])}
         >
           <Frame
             className="-z-10"

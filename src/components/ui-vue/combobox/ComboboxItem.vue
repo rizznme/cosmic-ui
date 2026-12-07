@@ -23,7 +23,7 @@ provide(ComboboxItemKey, item);
     v-bind="api.getItemProps({ item })"
     :class="
       twMerge([
-        'cursor-pointer flex items-center mx-[calc(var(--combobox-item-padding-x,0.75rem)*-1)] my-[calc(var(--combobox-item-padding-y,0.375rem)*-1)] px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.375rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)',
+        'cursor-pointer flex items-center px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.375rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)',
         rawProps.class,
       ])
     "

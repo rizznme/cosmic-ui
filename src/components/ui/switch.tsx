@@ -25,7 +25,7 @@ function SwitchRoot({
 
   return (
     <SwitchContext.Provider value={api}>
-      <label {...api.getRootProps()} className={twMerge(["flex items-center gap-[var(--switch-label-gap,1rem)]", className])}>
+      <label {...api.getRootProps()} className={twMerge(["flex items-center gap-[var(--switch-label-gap,0.75rem)]", className])}>
         {children}
         <input {...api.getHiddenInputProps()} />
       </label>

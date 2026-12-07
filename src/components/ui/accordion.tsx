@@ -57,7 +57,7 @@ function AccordionItem({
         data-slot="accordion-item"
         {...api.getItemProps({ value })}
         className={twMerge([
-          "relative px-[var(--accordion-item-padding-x,1.25rem)] py-[var(--accordion-item-padding-y,0.75rem)] data-[state=open]:drop-shadow-[0_0px_var(--accordion-item-glow-size,20px)_var(--accordion-item-glow-color,var(--color-primary))]",
+          "relative px-[var(--accordion-item-padding-x,1rem)] py-[var(--accordion-item-padding-y,0.625rem)] data-[state=open]:drop-shadow-[0_0px_var(--accordion-item-glow-size,20px)_var(--accordion-item-glow-color,var(--color-primary))]",
           "[--color-frame-1-stroke:var(--accordion-item-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--accordion-item-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "[--color-frame-2-stroke:var(--accordion-item-frame-2-stroke,var(--color-primary))]",
@@ -110,7 +110,7 @@ function AccordionContent({
       data-slot="accordion-content"
         {...api.getItemContentProps({ value })}
       className={twMerge([
-        "py-2 mt-[var(--accordion-content-gap,0.25rem)] opacity-80 text-[length:var(--accordion-content-text-size,inherit)] leading-[var(--accordion-content-line-height,inherit)] text-[color:var(--accordion-content-text-color,inherit)] data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0",
+        "py-2 mt-[var(--accordion-content-gap,0.5rem)] opacity-80 text-[length:var(--accordion-content-text-size,inherit)] leading-[var(--accordion-content-line-height,inherit)] text-[color:var(--accordion-content-text-color,inherit)] data-[state=open]:animate-in data-[state=open]:zoom-in-95 data-[state=open]:fade-in-0",
         className,
       ])}
     >

@@ -21,7 +21,7 @@ const framePaths = presetFrames["date-picker-control"] ?? parsePaths(
     v-bind="api.getControlProps()"
     data-slot="date-picker-control"
     :class="
-      twMerge(['relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,0.75rem)] py-[var(--date-picker-control-padding-y,0.5rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
+      twMerge(['relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,1rem)] py-[var(--date-picker-control-padding-y,0.625rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
     "
   >
     <Frame class="-z-10" :paths="framePaths" />

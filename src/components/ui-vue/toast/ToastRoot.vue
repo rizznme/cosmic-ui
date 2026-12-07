@@ -25,7 +25,7 @@ const framePaths = presetFrames["toast"] ?? parsePaths(
     <div data-slot="toast"
       :class="
         twMerge([
-          'relative me-1 px-[var(--toast-padding-x,1.5rem)] py-[var(--toast-padding-y,1.25rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]',
+          'relative me-1 px-[var(--toast-padding-x,1rem)] py-[var(--toast-padding-y,1rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]',
           '[--color-frame-1-stroke:var(--toast-frame-1-stroke,var(--color-primary))]',
           '[--color-frame-1-fill:var(--toast-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]',
           '[--color-frame-2-stroke:var(--toast-frame-2-stroke,var(--color-primary))]',

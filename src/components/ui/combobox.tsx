@@ -54,7 +54,7 @@ function ComboboxTrigger() {
       <Button
         part="combobox-trigger"
         {...api.getTriggerProps()}
-        className="w-full min-w-[var(--combobox-trigger-min-width,13.75rem)] [&>span]:justify-start"
+        className="w-full min-w-[var(--combobox-trigger-min-width,13.75rem)] px-[var(--button-padding-x,1rem)] [&>span]:justify-start"
       >
         {api.value.length && api.value[0].length ? api.value : "Select option..."}{" "}
         <ChevronsUpDown className="size-4 ms-auto opacity-70" />
@@ -81,7 +81,7 @@ function ComboboxContent({
           ref={ref}
           hidden={!present}
           className={twMerge([
-            "group relative min-w-[max(var(--reference-width),var(--combobox-content-min-width,0px))] outline-none data-[placement^=bottom]:mt-[calc(var(--combobox-content-gap,8px)-8px)] data-[placement^=top]:mb-[calc(var(--combobox-content-gap,8px)-8px)]",
+            "group relative min-w-[max(var(--reference-width),var(--combobox-content-min-width,0px))] outline-none data-[placement^=bottom]:mt-[calc(var(--combobox-content-gap,4px)-8px)] data-[placement^=top]:mb-[calc(var(--combobox-content-gap,4px)-8px)]",
             "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
             "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
             "[--color-frame-1-stroke:var(--combobox-content-frame-1-stroke,var(--color-primary))]",
@@ -115,12 +115,12 @@ function ComboboxInput() {
 
   return (
     <div data-slot="combobox-input" className="relative border-b border-[color:var(--combobox-input-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))]">
-      <div className="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,0.75rem)]">
+      <div className="absolute size-3.5 inset-y-0 my-auto ml-[var(--combobox-input-icon-offset,1rem)]">
         <Search className="size-full mt-0.5 opacity-70" />
       </div>
       <input
         {...api.getInputProps()}
-        className="outline-none px-[var(--combobox-input-padding-x,2.25rem_0.75rem)] py-[var(--combobox-input-padding-y,0.5rem)] mt-2 w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
+        className="outline-none px-[var(--combobox-input-padding-x,2.5rem_1rem)] py-[var(--combobox-input-padding-y,0.625rem)] w-full text-[length:var(--combobox-input-text-size,inherit)] leading-[var(--combobox-input-line-height,inherit)] text-[color:var(--combobox-input-text-color,inherit)]"
         placeholder="Search..."
       />
     </div>
@@ -138,7 +138,7 @@ function ComboboxItemGroup({
     <div
       data-slot="combobox-list"
       {...api.getItemGroupProps({ id: groupId })}
-      className={twMerge(["relative flex flex-col gap-[var(--combobox-content-item-gap,0.125rem)] px-[var(--combobox-content-padding-x,0.5rem)] py-[var(--combobox-content-padding-y,0.5rem)]", className])}
+      className={twMerge(["relative flex flex-col gap-[var(--combobox-content-item-gap,0.125rem)] px-[var(--combobox-content-padding-x,0.25rem)] py-[var(--combobox-content-padding-y,0.25rem)]", className])}
     >
       {children}
     </div>
@@ -158,7 +158,7 @@ function ComboboxItem({
         data-slot="combobox-item"
         {...api.getItemProps({ item })}
         className={twMerge([
-          "cursor-pointer flex items-center mx-[calc(var(--combobox-item-padding-x,0.75rem)*-1)] my-[calc(var(--combobox-item-padding-y,0.375rem)*-1)] px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.375rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
+          "cursor-pointer flex items-center px-[var(--combobox-item-padding-x,0.75rem)] py-[var(--combobox-item-padding-y,0.375rem)] border border-transparent text-[length:var(--combobox-item-text-size,inherit)] leading-[var(--combobox-item-line-height,inherit)] text-[color:var(--combobox-item-text-color,inherit)] [--highlight-line:var(--combobox-item-line-color,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--highlight-fill:var(--combobox-item-fill-color,color-mix(in_oklab,var(--color-primary)_10%,transparent))] hover:border-(color:--highlight-line) hover:bg-(color:--highlight-fill) data-[highlighted]:border-(color:--highlight-line) data-[highlighted]:bg-(color:--highlight-fill)",
           className,
         ])}
       >

@@ -15,7 +15,7 @@ const framePaths = presetFrames["table"] ?? parsePaths(
 </script>
 
 <template>
-  <div data-slot="table" class="relative isolate w-full overflow-x-auto px-[var(--table-padding-x,0.5rem)] py-[var(--table-padding-y,0px)] text-[length:var(--table-text-size,inherit)] leading-[var(--table-line-height,inherit)] [--color-frame-1-stroke:var(--table-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--table-frame-1-fill,color-mix(in_oklab,var(--color-primary)_4%,transparent))]">
+  <div data-slot="table" class="relative isolate w-full overflow-x-auto px-[var(--table-padding-x,0px)] py-[var(--table-padding-y,0px)] text-[length:var(--table-text-size,inherit)] leading-[var(--table-line-height,inherit)] [--color-frame-1-stroke:var(--table-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--table-frame-1-fill,color-mix(in_oklab,var(--color-primary)_4%,transparent))]">
     <Frame class="-z-10" :paths="framePaths" />
     <table :class="twMerge(['w-full border-collapse', className])">
       <slot />

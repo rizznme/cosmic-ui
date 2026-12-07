@@ -20,7 +20,7 @@ provide(SwitchApiKey, api);
 </script>
 
 <template>
-  <label v-bind="api.getRootProps()" :class="twMerge(['flex items-center gap-[var(--switch-label-gap,1rem)]', rawAttrs.class])">
+  <label v-bind="api.getRootProps()" :class="twMerge(['flex items-center gap-[var(--switch-label-gap,0.75rem)]', rawAttrs.class])">
     <slot />
     <input v-bind="api.getHiddenInputProps()" />
   </label>

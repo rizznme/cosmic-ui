@@ -68,17 +68,17 @@ function NumberInputControl({ className }: { className?: string }) {
       />
       <button
         {...api.getDecrementTriggerProps()}
-        className="px-2.5 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
+        className="px-3 py-2.5 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
       >
         <Minus className="size-3.5" />
       </button>
       <input
         {...api.getInputProps()}
-        className="w-16 text-center outline-none bg-transparent py-2"
+        className="w-16 text-center outline-none bg-transparent py-2.5"
       />
       <button
         {...api.getIncrementTriggerProps()}
-        className="px-2.5 py-2 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
+        className="px-3 py-2.5 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none"
       >
         <Plus className="size-3.5" />
       </button>
