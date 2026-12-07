@@ -26,7 +26,7 @@ const shown = computed(() =>
       return {
         weeks: api.value.weeks,
         visibleRange: api.value.visibleRange,
-        title: months > 1 ? api.value.visibleRangeText.start : api.value.visibleRangeText.formatted,
+        title: api.value.visibleRangeText.start,
       };
     }
     const offset = api.value.getOffset({ months: i });

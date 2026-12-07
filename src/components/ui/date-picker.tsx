@@ -128,7 +128,7 @@ function DatePickerCalendar({ className, months = 1 }: { className?: string; mon
   const api = useDatePickerContext();
   const shown = Array.from({ length: months }, (_, i) =>
     i === 0
-      ? { weeks: api.weeks, visibleRange: api.visibleRange, title: months > 1 ? api.visibleRangeText.start : api.visibleRangeText.formatted }
+      ? { weeks: api.weeks, visibleRange: api.visibleRange, title: api.visibleRangeText.start }
       : (() => {
           const offset = api.getOffset({ months: i });
           return { weeks: offset.weeks, visibleRange: offset.visibleRange, title: offset.visibleRangeText.start };
