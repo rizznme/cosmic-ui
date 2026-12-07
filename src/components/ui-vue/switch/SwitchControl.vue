@@ -40,7 +40,7 @@ const thumbPaths = presetFrames["switch-thumb"] ?? parsePaths(
     <div
       data-slot="switch-thumb"
     v-bind="api.getThumbProps()"
-      class="relative w-1/2 h-[var(--switch-thumb-height,0.875rem)] z-[-1] -mb-px transition-all ms-0.5 [--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_80%,transparent))] [--color-frame-1-fill:var(--switch-thumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] group-data-[state=checked]:[--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,var(--color-primary))] group-data-[state=checked]:[--color-frame-1-fill:var(--switch-thumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_30%,transparent))] group-data-[state=checked]:ms-[47%] group-data-[state=checked]:drop-shadow-[0_0px_var(--switch-thumb-glow-size,20px)_var(--switch-thumb-glow-color,var(--color-primary))]"
+      class="relative w-1/2 h-[var(--switch-thumb-height,1rem)] z-[-1] -mb-px transition-all ms-0.5 [--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_80%,transparent))] [--color-frame-1-fill:var(--switch-thumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))] group-data-[state=checked]:[--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,var(--color-primary))] group-data-[state=checked]:[--color-frame-1-fill:var(--switch-thumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_30%,transparent))] group-data-[state=checked]:ms-[47%] group-data-[state=checked]:drop-shadow-[0_0px_var(--switch-thumb-glow-size,20px)_var(--switch-thumb-glow-color,var(--color-primary))]"
     >
       <Frame :paths="thumbPaths" />
     </div>

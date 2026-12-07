@@ -125,7 +125,7 @@ function DialogDescription({
     <div
       data-slot="dialog-description"
       {...api.getDescriptionProps()}
-      className={twMerge(["opacity-80 pt-[var(--dialog-description-gap,0.5rem)] pb-2 relative text-[length:var(--dialog-description-text-size,inherit)] leading-[var(--dialog-description-line-height,inherit)] text-[color:var(--dialog-description-text-color,inherit)]", className])}
+      className={twMerge(["opacity-80 pt-[var(--dialog-description-gap,0.5rem)] relative text-[length:var(--dialog-description-text-size,inherit)] leading-[var(--dialog-description-line-height,inherit)] text-[color:var(--dialog-description-text-color,inherit)]", className])}
       {...props}
     >
       {children}

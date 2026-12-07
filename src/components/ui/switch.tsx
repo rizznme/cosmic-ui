@@ -60,7 +60,7 @@ function SwitchControl({ className }: { className?: string }) {
         data-slot="switch-thumb"
         {...api.getThumbProps()}
         className={twMerge([
-          "relative w-1/2 h-[var(--switch-thumb-height,0.875rem)] z-[-1] -mb-px transition-all ms-0.5",
+          "relative w-1/2 h-[var(--switch-thumb-height,1rem)] z-[-1] -mb-px transition-all ms-0.5",
           "[--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_80%,transparent))]",
           "[--color-frame-1-fill:var(--switch-thumb-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "group-data-[state=checked]:[--color-frame-1-stroke:var(--switch-thumb-frame-1-stroke,var(--color-primary))]",

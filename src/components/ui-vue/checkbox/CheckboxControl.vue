@@ -32,7 +32,7 @@ const framePaths = presetFrames["checkbox"] ?? parsePaths(
   >
     <Frame :paths="framePaths" />
     <Check
-      class="group-data-[state=checked]:opacity-100 opacity-0 size-[var(--checkbox-check-size,1.5rem)] mt-[min(0px,var(--checkbox-size,1.25rem)-var(--checkbox-check-size,1.5rem))] mr-[min(0px,(var(--checkbox-size,1.25rem)-var(--checkbox-check-size,1.5rem))*2)] stroke-[color:var(--checkbox-check-color,color-mix(in_oklab,var(--color-primary)_80%,transparent))] drop-shadow-[0_0px_2px_var(--color-primary)] transition-all duration-100"
+      class="group-data-[state=checked]:opacity-100 opacity-0 size-[var(--checkbox-check-size,0.875rem)] mt-[min(0px,var(--checkbox-size,1.25rem)-var(--checkbox-check-size,0.875rem))] mr-[min(0px,(var(--checkbox-size,1.25rem)-var(--checkbox-check-size,0.875rem))*2)] stroke-[color:var(--checkbox-check-color,color-mix(in_oklab,var(--color-primary)_80%,transparent))] drop-shadow-[0_0px_2px_var(--color-primary)] transition-all duration-100"
     />
   </div>
 </template>
