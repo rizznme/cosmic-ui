@@ -8,9 +8,14 @@ defineOptions({ inheritAttrs: false });
 const rawAttrs = useAttrs() as Partial<datePickerMachine.Props>;
 const id = useId();
 
+// Zag counts days in UTC unless told otherwise, so east of UTC "today" (and the
+// presets built on it) stays yesterday until UTC midnight: 07:00 in Jakarta.
+// The days are the viewer's, unless a timeZone is passed.
+const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
 const service = useMachine(
   datePickerMachine.machine,
-  computed(() => ({ id, ...rawAttrs }))
+  computed(() => ({ id, timeZone, ...rawAttrs }))
 );
 const api = computed(() => datePickerMachine.connect(service, normalizeProps));
 

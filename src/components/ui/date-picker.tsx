@@ -17,11 +17,16 @@ function useDatePickerContext() {
   return api;
 }
 
+// Zag counts days in UTC unless told otherwise, so east of UTC "today" (and the
+// presets built on it) stays yesterday until UTC midnight: 07:00 in Jakarta.
+// The days are the viewer's, unless a timeZone is passed.
+const localTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
 function DatePickerRoot({
   children,
   ...rest
 }: React.PropsWithChildren<Partial<datePickerMachine.Props>>) {
-  const service = useMachine(datePickerMachine.machine, { id: useId(), ...rest });
+  const service = useMachine(datePickerMachine.machine, { id: useId(), timeZone: localTimeZone(), ...rest });
   const api = datePickerMachine.connect(service, normalizeProps);
 
   return <DatePickerContext.Provider value={api}>{children}</DatePickerContext.Provider>;
