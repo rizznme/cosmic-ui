@@ -22,7 +22,7 @@ function Textarea({
       <div className="absolute inset-0 [&>svg]:drop-shadow-[0_0px_var(--textarea-glow-size,20px)_var(--textarea-glow-color,var(--color-primary))]">
         <Frame
           paths={presetFrames["textarea"] ?? parsePaths(
-            '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+            '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
           )}
         />
       </div>

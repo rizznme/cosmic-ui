@@ -96,10 +96,13 @@ function Frame({
     }
   }, [resolvedPaths]);
 
+  // Drawn half a line in from each edge, and not clipped: a point at 0 puts the
+  // outside of a 1px line on the edge of the box, whole and sharp, instead of
+  // half of it cut off.
   return (
     <svg
       {...props}
-      className={twMerge(["absolute inset-0 size-full pointer-events-none", className])}
+      className={twMerge(["absolute inset-[0.5px] size-[calc(100%-1px)] overflow-visible pointer-events-none", className])}
       xmlns="http://www.w3.org/2000/svg"
       ref={svgRef}
       // Everything inside this element is drawn imperatively through the ref

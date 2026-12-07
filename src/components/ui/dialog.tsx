@@ -82,7 +82,7 @@ function DialogContent({
           <Frame
             className="[filter:drop-shadow(0_25px_25px_var(--dialog-content-glow-color,color-mix(in_oklab,var(--color-primary)_50%,transparent)))]"
             paths={presetFrames["dialog-content"] ?? parsePaths(
-              '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+              '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
             )}
           />
           {children}
@@ -157,7 +157,7 @@ function DialogCloseTrigger({
       data-slot="dialog-close"
       customPaths={[
         presetFrames["dialog-close"] ?? parsePaths(
-          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","1","1"],["L","100% - 1","1"],["L","100% - 1","100% - 1"],["L","1","100% - 1"],["L","1","1"]]}]'
+          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
         ),
       ]}
       shape="flat"
