@@ -13,216 +13,30 @@ import InstallPackage from "@/components/docs/InstallPackage.astro";
 import PreviewCode from "@/components/docs/PreviewCode.astro";
 import DaterangepickerDemo from "@/components/demos/vue/daterangepicker.vue";
 
-const previewCode = `
-<DatePickerRoot selectionMode="range">
-  <DatePickerControl />
-  <DatePickerContent>
-    <DatePickerCalendar />
-  </DatePickerContent>
-</DatePickerRoot>
-`;
+// Read from the files themselves, so this page can't fall behind them.
+import src0 from "@/components/ui-vue/date-range-picker/DateRangePicker.vue?raw";
+import src1 from "@/components/ui-vue/date-range-picker/DateRangePickerRoot.vue?raw";
+import src2 from "@/components/ui-vue/date-range-picker/DateRangePickerTrigger.vue?raw";
+import src3 from "@/components/ui-vue/date-range-picker/DateRangePickerContent.vue?raw";
+import src4 from "@/components/ui-vue/date-range-picker/DateRangePickerPresets.vue?raw";
+import src5 from "@/components/ui-vue/date-range-picker/presets.ts?raw";
+import src6 from "@/components/ui-vue/date-range-picker/index.ts?raw";
 
-const contextSource = `
-import type { InjectionKey, ComputedRef } from "vue";
-import type * as datePickerMachine from "@zag-js/date-picker";
+const sources = [["DateRangePicker.vue", src0], ["DateRangePickerRoot.vue", src1], ["DateRangePickerTrigger.vue", src2], ["DateRangePickerContent.vue", src3], ["DateRangePickerPresets.vue", src4], ["presets.ts", src5], ["index.ts", src6]];
 
-type DatePickerApi = ComputedRef<ReturnType<typeof datePickerMachine.connect>>;
+const previewCode = `<DateRangePicker />`;
 
-const DatePickerApiKey: InjectionKey<DatePickerApi> = Symbol("date-picker-api");
-
-export { DatePickerApiKey };
-export type { DatePickerApi };
-`;
-
-const rootSource = `
-<script setup lang="ts">
-import { computed, provide, useAttrs, useId } from "vue";
-import { useMachine, normalizeProps } from "@zag-js/vue";
-import * as datePickerMachine from "@zag-js/date-picker";
-import { DatePickerApiKey } from "./context";
-
-defineOptions({ inheritAttrs: false });
-const rawAttrs = useAttrs() as Partial<datePickerMachine.Props>;
-const id = useId();
-
-const service = useMachine(
-  datePickerMachine.machine,
-  computed(() => ({ id, ...rawAttrs }))
-);
-const api = computed(() => datePickerMachine.connect(service, normalizeProps));
-
-provide(DatePickerApiKey, api);
-</script>
-
-<template>
-  <slot />
-</template>
-`;
-
-const controlSource = `
-<script setup lang="ts">
-import { inject } from "vue";
-import { Calendar as CalendarIcon, X } from "@lucide/vue";
-import { twMerge } from "tailwind-merge";
-import { DatePickerApiKey } from "./context";
-
-const { class: className } = defineProps<{ class?: string }>();
-
-const injectedApi = inject(DatePickerApiKey);
-if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
-const api = injectedApi;
-</script>
-
-<template>
-  <div
-    v-bind="api.getControlProps()"
-    :class="
-      twMerge(['flex items-center gap-2 border border-primary/30 bg-primary/10 px-3 py-2 w-fit', className])
-    "
-  >
-    <input
-      v-bind="api.getInputProps({ index: 0 })"
-      placeholder="Pick a date"
-      class="outline-none bg-transparent w-28"
-    />
-    <template v-if="api.selectionMode === 'range'">
-      <span class="opacity-50">-</span>
-      <input
-        v-bind="api.getInputProps({ index: 1 })"
-        placeholder="Pick a date"
-        class="outline-none bg-transparent w-28"
-      />
-    </template>
-    <button v-bind="api.getClearTriggerProps()" class="opacity-70 hover:opacity-100 cursor-pointer">
-      <X class="size-3.5" />
-    </button>
-    <button v-bind="api.getTriggerProps()" class="opacity-70 hover:opacity-100 cursor-pointer">
-      <CalendarIcon class="size-4" />
-    </button>
-  </div>
-</template>
-`;
-
-const contentSource = `
-<script setup lang="ts">
-import { inject } from "vue";
-import { twMerge } from "tailwind-merge";
-import Portal from "@/components/ui/portal.vue";
-import { DatePickerApiKey } from "./context";
-
-const { class: className } = defineProps<{ class?: string }>();
-
-const injectedApi = inject(DatePickerApiKey);
-if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
-const api = injectedApi;
-</script>
-
-<template>
-  <Portal>
-    <div
-      v-bind="api.getPositionerProps()"
-      :style="{ ...api.getPositionerProps().style, zIndex: 70 }"
-    >
-      <div
-        v-bind="api.getContentProps()"
-        :class="twMerge(['border border-primary/30 bg-background outline-none', className])"
-      >
-        <slot />
-      </div>
-    </div>
-  </Portal>
-</template>
-`;
-
-const calendarSource = `
-<script setup lang="ts">
-import { inject } from "vue";
-import { ChevronLeft, ChevronRight } from "@lucide/vue";
-import { twMerge } from "tailwind-merge";
-import { DatePickerApiKey } from "./context";
-
-const { class: className } = defineProps<{ class?: string }>();
-
-const injectedApi = inject(DatePickerApiKey);
-if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
-const api = injectedApi;
-</script>
-
-<template>
-  <div :class="twMerge(['p-3', className])">
-    <div class="flex items-center justify-between mb-3">
-      <button
-        v-bind="api.getPrevTriggerProps()"
-        class="p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-      >
-        <ChevronLeft class="size-4" />
-      </button>
-      <span class="font-medium">{{ api.visibleRangeText.formatted }}</span>
-      <button
-        v-bind="api.getNextTriggerProps()"
-        class="p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-      >
-        <ChevronRight class="size-4" />
-      </button>
-    </div>
-    <table v-bind="api.getTableProps({ view: 'day' })" class="border-collapse">
-      <thead v-bind="api.getTableHeadProps()">
-        <tr v-bind="api.getTableRowProps()">
-          <th
-            v-for="(day, i) in api.weekDays"
-            :key="i"
-            scope="col"
-            class="text-xs opacity-50 font-normal pb-2 size-8"
-          >
-            {{ day.narrow }}
-          </th>
-        </tr>
-      </thead>
-      <tbody v-bind="api.getTableBodyProps()">
-        <tr v-for="(week, i) in api.weeks" :key="i" v-bind="api.getTableRowProps()">
-          <td
-            v-for="(value, j) in week"
-            :key="j"
-            v-bind="api.getDayTableCellProps({ value })"
-            class="text-center p-0.5"
-          >
-            <div
-              v-bind="api.getDayTableCellTriggerProps({ value })"
-              class="size-8 flex items-center justify-center cursor-pointer border border-transparent hover:border-primary/30 data-[selected]:bg-primary/20 data-[selected]:border-primary data-[today]:border-primary/50 data-[in-range]:bg-primary/10 data-[outside-range]:opacity-30 data-[unavailable]:opacity-20 data-[unavailable]:pointer-events-none data-[disabled]:opacity-20 data-[disabled]:pointer-events-none"
-            >
-              {{ value.day }}
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</template>
-`;
-
-const indexSource = `
-export { default as DatePickerRoot } from "./DatePickerRoot.vue";
-export { default as DatePickerControl } from "./DatePickerControl.vue";
-export { default as DatePickerContent } from "./DatePickerContent.vue";
-export { default as DatePickerCalendar } from "./DatePickerCalendar.vue";
-`;
-
-const usageImports = `
-import {
-  DatePickerRoot,
-  DatePickerControl,
-  DatePickerContent,
-  DatePickerCalendar,
-} from "@/components/ui/date-picker";
-`;
+const usageImports = `import { DateRangePicker } from "@/components/ui/date-range-picker";`;
 
 const usageExample = `
-<DatePickerRoot selectionMode="range">
-  <DatePickerControl />
-  <DatePickerContent>
-    <DatePickerCalendar />
-  </DatePickerContent>
-</DatePickerRoot>
+<!-- All in one: a button, and the panel it opens. -->
+<DateRangePicker @value-change="(details) => console.log(details.value)" />
+
+<!-- Or by its parts, to lay the panel out your own way. -->
+<DateRangePickerRoot :months="2">
+  <DateRangePickerTrigger />
+  <DateRangePickerContent :hint="false" />
+</DateRangePickerRoot>
 `;
 ---
 
@@ -230,8 +44,8 @@ const usageExample = `
   <Wrapper>
     <div>
       <Title>Daterangepicker</Title>
-      <Subtitle>An input that opens a calendar popover for picking a date range.</Subtitle>
-      <DocsLinks component="date-picker" framework="vue" />
+      <Subtitle>A button that opens named ranges and two months side by side, for picking a period.</Subtitle>
+      <DocsLinks component="date-range-picker" framework="vue" />
       <Preview>
         <DaterangepickerDemo client:load slot="preview" />
         <PreviewCode slot="code" code={previewCode} />
@@ -239,33 +53,14 @@ const usageExample = `
     </div>
     <div id="installation">
       <SectionTitle>Installation</SectionTitle>
-      <InstallCommand component="date-picker" />
+      <InstallCommand component="date-range-picker" />
       <SectionContent>Install the following dependencies:</SectionContent>
       <InstallPackage>add @zag-js/date-picker @zag-js/vue</InstallPackage>
       <SectionContent>
-        Daterangepicker, Calendar, and Datepicker are the same date-picker
-        primitive (Zag ships one date-picker machine, not three) composed
-        differently: this page is{" "}
-        <span class="bg-foreground/15 px-1.5 py-px rounded-md">DatePickerRoot</span>{" "}
-        with{" "}
-        <span class="bg-foreground/15 px-1.5 py-px rounded-md">selectionMode="range"</span>,
-        which is what makes{" "}
-        <span class="bg-foreground/15 px-1.5 py-px rounded-md">DatePickerControl</span>{" "}
-        render a second input for the end date and the grid highlight
-        everything between the two picks. Only the day view is wired up here
-        (no month/year picker view); the plain border is a placeholder for
-        the{" "}
-        <span class="bg-foreground/15 px-1.5 py-px rounded-md">Frame</span>{" "}
-        primitive. Vue SFCs can't export multiple components from one file,
-        so DatePicker is a folder instead of a single file &mdash; copy all
-        of it into your project.
+        It runs on the Date Picker's machine, so it needs the
+        <span class="bg-foreground/15 px-1.5 py-px rounded-md">date-picker</span> folder too. Copy and paste the following code into your project.
       </SectionContent>
-      <PreviewCode title="components/ui/date-picker/context.ts" code={contextSource} />
-      <PreviewCode title="components/ui/date-picker/DatePickerRoot.vue" code={rootSource} />
-      <PreviewCode title="components/ui/date-picker/DatePickerControl.vue" code={controlSource} />
-      <PreviewCode title="components/ui/date-picker/DatePickerContent.vue" code={contentSource} />
-      <PreviewCode title="components/ui/date-picker/DatePickerCalendar.vue" code={calendarSource} />
-      <PreviewCode title="components/ui/date-picker/index.ts" code={indexSource} />
+      {sources.map(([name, code]) => <PreviewCode title={`components/ui/date-range-picker/${name}`} code={code} />)}
       <SectionContent>Update the import paths to match your project setup.</SectionContent>
     </div>
     <div id="usage">

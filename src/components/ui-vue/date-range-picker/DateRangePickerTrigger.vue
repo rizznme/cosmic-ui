@@ -5,21 +5,20 @@ import { twMerge } from "tailwind-merge";
 import type * as datePickerMachine from "@zag-js/date-picker";
 import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
 import { presetFrames } from "@/components/ui-vue/preset";
-import { DatePickerApiKey } from "./context";
-import { RANGE_PRESETS, pickedPreset, type DatePickerPreset } from "./presets";
+import { DatePickerApiKey } from "@/components/ui-vue/date-picker";
+import { RANGE_PRESETS, pickedPreset, type DateRangePreset } from "./presets";
 
-// The button that opens a range picker: the name of the range, when it is
-// one of the presets, and its first and last day. It wears the Field's frame.
+// The name of the range, when it is one of the presets, and its first and last day.
 const {
   class: className,
   presets = RANGE_PRESETS,
   placeholder = "Pick dates",
-} = defineProps<{ class?: string; presets?: DatePickerPreset[]; placeholder?: string }>();
+} = defineProps<{ class?: string; presets?: DateRangePreset[]; placeholder?: string }>();
 
 const injectedApi = inject(DatePickerApiKey);
-if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
+if (!injectedApi) throw new Error("DateRangePicker parts must be used within <DateRangePickerRoot>");
 const api = injectedApi;
-const framePaths = presetFrames["date-picker-control"] ?? parsePaths(
+const framePaths = presetFrames["date-range-picker-trigger"] ?? parsePaths(
   '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
 );
 
@@ -38,9 +37,9 @@ const range = computed(() => {
 <template>
   <button
     v-bind="api.getTriggerProps()"
-    data-slot="date-picker-control"
+    data-slot="date-range-picker-trigger"
     :class="
-      twMerge(['relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,1rem)] py-[var(--date-picker-control-padding-y,0.625rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit cursor-pointer [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
+      twMerge(['relative isolate flex items-center gap-2 px-[var(--date-range-picker-trigger-padding-x,1rem)] py-[var(--date-range-picker-trigger-padding-y,0.625rem)] text-[length:var(--date-range-picker-trigger-text-size,inherit)] leading-[var(--date-range-picker-trigger-line-height,inherit)] w-fit cursor-pointer [--color-frame-1-stroke:var(--date-range-picker-trigger-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-range-picker-trigger-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]', className])
     "
   >
     <Frame class="-z-10" :paths="framePaths" />

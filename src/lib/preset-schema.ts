@@ -475,6 +475,13 @@ Object.assign(schemas, {
       ...part("date-picker-content", "Calendar", { frames: 1 }, padding("--date-picker-content", 8, 8, 8, 8)),
     },
   },
+  "date-range-picker": {
+    label: "Date Range Picker",
+    parts: {
+      ...part("date-range-picker-trigger", "Button", { frames: 1 }, padding("--date-range-picker-trigger", 10, 16, 10, 16), textSize("--date-range-picker-trigger")),
+      ...part("date-range-picker-content", "Panel", { frames: 1 }, padding("--date-range-picker-content", 0, 0, 0, 0)),
+    },
+  },
   "number-input": { label: "Number Input", parts: part("number-input-control", "Field", { frames: 1 }, textSize("--number-input-control")) },
   pagination: {
     label: "Pagination",

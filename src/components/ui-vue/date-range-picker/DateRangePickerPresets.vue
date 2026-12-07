@@ -2,20 +2,20 @@
 import { computed, inject } from "vue";
 import { Check } from "@lucide/vue";
 import { twMerge } from "tailwind-merge";
-import { DatePickerApiKey } from "./context";
-import { RANGE_PRESETS, presetRange, pickedPreset, showEnd, type DatePickerPreset } from "./presets";
+import { DatePickerApiKey, showEnd } from "@/components/ui-vue/date-picker";
+import { RANGE_PRESETS, presetRange, pickedPreset, type DateRangePreset } from "./presets";
 
 const {
   class: className,
   presets = RANGE_PRESETS,
   title = "Range",
-} = defineProps<{ class?: string; presets?: DatePickerPreset[]; title?: string }>();
+} = defineProps<{ class?: string; presets?: DateRangePreset[]; title?: string }>();
 
 const injectedApi = inject(DatePickerApiKey);
-if (!injectedApi) throw new Error("DatePicker parts must be used within <DatePickerRoot>");
+if (!injectedApi) throw new Error("DateRangePicker parts must be used within <DateRangePickerRoot>");
 const api = injectedApi;
 const picked = computed(() => pickedPreset(api.value, presets));
-function triggerProps(preset: DatePickerPreset) {
+function triggerProps(preset: DateRangePreset) {
   const range = presetRange(api.value, preset.value);
   const props = api.value.getPresetTriggerProps({ value: range });
   return {

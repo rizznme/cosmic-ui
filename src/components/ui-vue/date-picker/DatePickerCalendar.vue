@@ -3,7 +3,7 @@ import { computed, inject, watch } from "vue";
 import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import { twMerge } from "tailwind-merge";
 import { DatePickerApiKey } from "./context";
-import { showEnd } from "./presets";
+import { showEnd } from "./range";
 
 // The day grid, with a prev/next month header. This is the one part shared
 // across Calendar (rendered inline, no popover), Datepicker (single selection,

@@ -54,7 +54,7 @@ const vueDemos = import.meta.glob("../components/demos/vue/*.vue", {
 }) as RawModules;
 
 /** Components whose demo goes by another name. */
-const DEMO_NAMES: Record<string, string> = { "date-picker": "datepicker" };
+const DEMO_NAMES: Record<string, string> = { "date-picker": "datepicker", "date-range-picker": "daterangepicker" };
 
 const DESCRIPTIONS: Record<string, string> = {
   accordion: "A vertically stacked set of interactive headings.",
@@ -70,7 +70,8 @@ const DESCRIPTIONS: Record<string, string> = {
   checkbox: "A control that toggles between checked and unchecked.",
   combobox: "An input with an autocomplete list of options.",
   "date-picker":
-    "Pick a day or a range: inline, or from a field or a button in a popover, with named ranges and two months side by side.",
+    "Pick a day, inline or from a field in a popover.",
+  "date-range-picker": "Pick a period from named ranges or two months side by side, from a button.",
   dialog: "A window overlaid on the page, rendering content beneath it inert.",
   frame: "The primitive every other component draws its sci-fi border with.",
   input: "A single-line text field.",

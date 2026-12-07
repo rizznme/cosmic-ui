@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useId } from "react";
 import { twMerge } from "tailwind-merge";
 import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Calendar as CalendarIcon, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, X } from "lucide-react";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as datePickerMachine from "@zag-js/date-picker";
 import { Portal } from "@/components/ui/portal";
@@ -206,122 +206,11 @@ function DatePickerCalendar({ className, months = 1 }: { className?: string; mon
   );
 }
 
-// Ranges with a name, for picking one in a click. Zag knows most of them by
-// name; "today" and "yesterday" are worked out from today.
-type DatePickerPreset = { label: string; value: datePickerMachine.DateRangePreset | "today" | "yesterday" };
-
-const RANGE_PRESETS: DatePickerPreset[] = [
-  { label: "Today", value: "today" },
-  { label: "Yesterday", value: "yesterday" },
-  { label: "Last 7 days", value: "last7Days" },
-  { label: "Last 30 days", value: "last30Days" },
-  { label: "This month", value: "thisMonth" },
-  { label: "Last month", value: "lastMonth" },
-  { label: "Last 90 days", value: "last90Days" },
-  { label: "This year", value: "thisYear" },
-];
-
 type Api = ReturnType<typeof datePickerMachine.connect>;
-
-function presetRange(api: Api, value: DatePickerPreset["value"]): datePickerMachine.DateValue[] {
-  if (value !== "today" && value !== "yesterday") return api.getRangePresetValue(value);
-  const today = api.getRangePresetValue("last7Days")[1];
-  const day = value === "today" ? today : today.subtract({ days: 1 });
-  return [day, day];
-}
 
 /** Lay the months out so the last one shown is the one `end` is in. */
 function showEnd(api: Api, end: datePickerMachine.DateValue) {
   api.setFocusedValue(api.numOfMonths > 1 ? end.subtract({ months: api.numOfMonths - 1 }) : end);
 }
 
-function pickedPreset(api: Api, presets: DatePickerPreset[]) {
-  const now = api.value.map(String).join();
-  return now ? presets.find((p) => presetRange(api, p.value).map(String).join() === now) : undefined;
-}
-
-function DatePickerPresets({
-  presets = RANGE_PRESETS,
-  title = "Range",
-  className,
-}: {
-  presets?: DatePickerPreset[];
-  title?: string;
-  className?: string;
-}) {
-  const api = useDatePickerContext();
-  const picked = pickedPreset(api, presets);
-
-  return (
-    <div className={twMerge(["flex flex-col gap-1 p-3", className])}>
-      <div className="px-3 pb-1 text-xs opacity-50">{title}</div>
-      {presets.map((preset) => {
-        const range = presetRange(api, preset.value);
-        const props = api.getPresetTriggerProps({ value: range });
-        return (
-        <button
-          key={preset.label}
-          {...props}
-          // Show the months the range ends in, as the latest days are the ones
-          // most looked at.
-          onClick={(e) => {
-            props.onClick?.(e);
-            showEnd(api, range[range.length - 1]);
-          }}
-          data-selected={picked === preset ? "" : undefined}
-          className="flex items-center justify-between gap-3 h-9 px-3 text-start cursor-pointer hover:bg-primary/10 data-[selected]:bg-primary/20"
-        >
-          {preset.label}
-          {picked === preset && <Check className="size-4" />}
-        </button>
-        );
-      })}
-    </div>
-  );
-}
-
-// The button that opens a range picker: the name of the range, when it is
-// one of the presets, and its first and last day. It wears the Field's frame.
-function DatePickerTrigger({
-  presets = RANGE_PRESETS,
-  placeholder = "Pick dates",
-  className,
-}: {
-  presets?: DatePickerPreset[];
-  placeholder?: string;
-  className?: string;
-}) {
-  const api = useDatePickerContext();
-  const picked = pickedPreset(api, presets);
-  const [start, end] = api.value;
-  const day = (value: datePickerMachine.DateValue, year: boolean) =>
-    new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "UTC" }).format(
-      value.toDate("UTC")
-    );
-  const range = start ? (end && end.compare(start) !== 0 ? `${day(start, start.year !== end.year)} - ${day(end, true)}` : day(start, true)) : "";
-
-  return (
-    <button
-      {...api.getTriggerProps()}
-      data-slot="date-picker-control"
-      className={twMerge([
-        "relative isolate flex items-center gap-2 px-[var(--date-picker-control-padding-x,1rem)] py-[var(--date-picker-control-padding-y,0.625rem)] text-[length:var(--date-picker-control-text-size,inherit)] leading-[var(--date-picker-control-line-height,inherit)] w-fit cursor-pointer [--color-frame-1-stroke:var(--date-picker-control-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-control-frame-1-fill,color-mix(in_oklab,var(--color-primary)_10%,transparent))]",
-        className,
-      ])}
-    >
-      <Frame
-        className="-z-10"
-        paths={presetFrames["date-picker-control"] ?? parsePaths(
-          '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
-        )}
-      />
-      <CalendarIcon className="size-4 opacity-70" />
-      {picked && <span>{picked.label}</span>}
-      <span className={picked ? "opacity-60" : start ? "" : "opacity-60"}>{range || placeholder}</span>
-      <ChevronDown className="size-4 opacity-70" />
-    </button>
-  );
-}
-
-export { DatePickerRoot, DatePickerControl, DatePickerTrigger, DatePickerContent, DatePickerCalendar, DatePickerPresets, RANGE_PRESETS };
-export type { DatePickerPreset };
+export { DatePickerRoot, DatePickerControl, DatePickerContent, DatePickerCalendar, useDatePickerContext, showEnd };
