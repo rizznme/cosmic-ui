@@ -24,10 +24,15 @@ function presetRange(api: Api, value: DatePickerPreset["value"]): datePickerMach
   return [day, day];
 }
 
+/** Lay the months out so the last one shown is the one `end` is in. */
+function showEnd(api: Api, end: datePickerMachine.DateValue) {
+  api.setFocusedValue(api.numOfMonths > 1 ? end.subtract({ months: api.numOfMonths - 1 }) : end);
+}
+
 function pickedPreset(api: Api, presets: DatePickerPreset[]) {
   const now = api.value.map(String).join();
   return now ? presets.find((p) => presetRange(api, p.value).map(String).join() === now) : undefined;
 }
 
-export { RANGE_PRESETS, presetRange, pickedPreset };
+export { RANGE_PRESETS, presetRange, pickedPreset, showEnd };
 export type { DatePickerPreset };

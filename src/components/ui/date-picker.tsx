@@ -1,4 +1,4 @@
-import { createContext, useContext, useId } from "react";
+import { createContext, useContext, useEffect, useId } from "react";
 import { twMerge } from "tailwind-merge";
 import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
@@ -130,6 +130,14 @@ function DatePickerCalendar({ className, months = 1 }: { className?: string; mon
         })()
   );
   const arrow = "p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer";
+  // Opened on a range, show the months it ends in: the latest days are the
+  // ones most looked at. Zag would show the months it starts in.
+  const end = api.value.length > 1 ? api.value[api.value.length - 1] : undefined;
+  useEffect(() => {
+    if (api.open && end) showEnd(api, end);
+    // Only when it opens, so the arrows still move freely after.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api.open]);
 
   return (
     <div className={twMerge(["p-3 flex gap-6", className])}>
@@ -165,7 +173,11 @@ function DatePickerCalendar({ className, months = 1 }: { className?: string; mon
             <tbody {...api.getTableBodyProps()}>
               {month.weeks.map((week, i) => (
                 <tr key={i} {...api.getTableRowProps()}>
-                  {week.map((value, j) => (
+                  {week.map((value, j) =>
+                    // Side by side, a day belongs to its own month only.
+                    months > 1 && value.month !== month.visibleRange.start.month ? (
+                      <td key={j} className="p-0.5" />
+                    ) : (
                     <td key={j} {...api.getDayTableCellProps({ value, visibleRange: month.visibleRange })} className="text-center p-0.5">
                       <div
                         {...api.getDayTableCellTriggerProps({ value, visibleRange: month.visibleRange })}
@@ -182,7 +194,8 @@ function DatePickerCalendar({ className, months = 1 }: { className?: string; mon
                         {value.day}
                       </div>
                     </td>
-                  ))}
+                    )
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -217,6 +230,11 @@ function presetRange(api: Api, value: DatePickerPreset["value"]): datePickerMach
   return [day, day];
 }
 
+/** Lay the months out so the last one shown is the one `end` is in. */
+function showEnd(api: Api, end: datePickerMachine.DateValue) {
+  api.setFocusedValue(api.numOfMonths > 1 ? end.subtract({ months: api.numOfMonths - 1 }) : end);
+}
+
 function pickedPreset(api: Api, presets: DatePickerPreset[]) {
   const now = api.value.map(String).join();
   return now ? presets.find((p) => presetRange(api, p.value).map(String).join() === now) : undefined;
@@ -237,17 +255,27 @@ function DatePickerPresets({
   return (
     <div className={twMerge(["flex flex-col gap-1 p-3", className])}>
       <div className="px-3 pb-1 text-xs opacity-50">{title}</div>
-      {presets.map((preset) => (
+      {presets.map((preset) => {
+        const range = presetRange(api, preset.value);
+        const props = api.getPresetTriggerProps({ value: range });
+        return (
         <button
           key={preset.label}
-          {...api.getPresetTriggerProps({ value: presetRange(api, preset.value) })}
+          {...props}
+          // Show the months the range ends in, as the latest days are the ones
+          // most looked at.
+          onClick={(e) => {
+            props.onClick?.(e);
+            showEnd(api, range[range.length - 1]);
+          }}
           data-selected={picked === preset ? "" : undefined}
           className="flex items-center justify-between gap-3 h-9 px-3 text-start cursor-pointer hover:bg-primary/10 data-[selected]:bg-primary/20"
         >
           {preset.label}
           {picked === preset && <Check className="size-4" />}
         </button>
-      ))}
+        );
+      })}
     </div>
   );
 }

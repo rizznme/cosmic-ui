@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, inject } from "vue";
+import { computed, inject, watch } from "vue";
 import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import { twMerge } from "tailwind-merge";
 import { DatePickerApiKey } from "./context";
+import { showEnd } from "./presets";
 
 // The day grid, with a prev/next month header. This is the one part shared
 // across Calendar (rendered inline, no popover), Datepicker (single selection,
@@ -32,6 +33,16 @@ const shown = computed(() =>
     return { weeks: offset.weeks, visibleRange: offset.visibleRange, title: offset.visibleRangeText.start };
   })
 );
+// Opened on a range, show the months it ends in: the latest days are the
+// ones most looked at. Zag would show the months it starts in. Only when it
+// opens, so the arrows still move freely after.
+watch(
+  () => api.value.open,
+  (open) => {
+    const value = api.value.value;
+    if (open && value.length > 1) showEnd(api.value, value[value.length - 1]);
+  }
+);
 const arrow = "p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer";
 </script>
 
@@ -59,9 +70,11 @@ const arrow = "p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-even
         </thead>
         <tbody v-bind="api.getTableBodyProps()">
           <tr v-for="(week, i) in month.weeks" :key="i" v-bind="api.getTableRowProps()">
+            <template v-for="(value, j) in week" :key="j">
+            <!-- Side by side, a day belongs to its own month only. -->
+            <td v-if="months > 1 && value.month !== month.visibleRange.start.month" class="p-0.5" />
             <td
-              v-for="(value, j) in week"
-              :key="j"
+              v-else
               v-bind="api.getDayTableCellProps({ value, visibleRange: month.visibleRange })"
               class="text-center p-0.5"
             >
@@ -72,6 +85,7 @@ const arrow = "p-1 hover:bg-primary/10 disabled:opacity-30 disabled:pointer-even
                 {{ value.day }}
               </div>
             </td>
+            </template>
           </tr>
         </tbody>
       </table>
