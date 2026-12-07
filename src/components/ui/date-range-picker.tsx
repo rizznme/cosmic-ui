@@ -71,7 +71,9 @@ function DateRangePickerTrigger({
     );
   const range = start ? (end && end.compare(start) !== 0 ? `${day(start, start.year !== end.year)} - ${day(end, true)}` : day(start, true)) : "";
 
+  // The control is what the panel is placed against.
   return (
+    <div {...api.getControlProps()} className="w-fit">
     <button
       {...api.getTriggerProps()}
       data-slot="date-range-picker-trigger"
@@ -91,6 +93,7 @@ function DateRangePickerTrigger({
       <span className={picked || !start ? "opacity-60" : ""}>{range || placeholder}</span>
       <ChevronDown className="size-4 opacity-70" />
     </button>
+    </div>
   );
 }
 

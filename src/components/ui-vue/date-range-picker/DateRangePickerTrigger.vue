@@ -35,6 +35,8 @@ const range = computed(() => {
 </script>
 
 <template>
+  <!-- The control is what the panel is placed against. -->
+  <div v-bind="api.getControlProps()" class="w-fit">
   <button
     v-bind="api.getTriggerProps()"
     data-slot="date-range-picker-trigger"
@@ -48,4 +50,5 @@ const range = computed(() => {
     <span :class="picked || !range ? 'opacity-60' : ''">{{ range || placeholder }}</span>
     <ChevronDown class="size-4 opacity-70" />
   </button>
+  </div>
 </template>
