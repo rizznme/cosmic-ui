@@ -640,6 +640,7 @@ async function cmdUse(cwd, names, flags) {
   }
   console.log(`${c.green("ok")} ${GUIDE_FILE} ${c.dim("(how to use all of it)")}`);
   console.log(`\n${c.bold("Cosmic UI is ready.")} Read ${GUIDE_FILE} before building any interface.`);
+  console.log(c.dim("Whole apps built with these components: https://cosmic-ui.com/templates/"));
 }
 
 /** COSMIC.md, for the components that are in the project right now. */
