@@ -21,9 +21,13 @@ body {
   letter-spacing: 0.05em;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4, h5, h6 {
-  color: inherit;
-  font-family: inherit;
+/* In Tailwind's base layer, so a class on a heading (font-roboto, text-primary)
+   still wins: outside a layer this would beat every utility. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    color: inherit;
+    font-family: inherit;
+  }
 }
 `;
 
