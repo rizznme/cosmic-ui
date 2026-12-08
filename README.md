@@ -1,6 +1,6 @@
 # Cosmic UI
 
-![Cosmic UI](public/preview.jpeg)
+![Cosmic UI: sci-fi components for React and Vue](.github/readme-hero.jpg)
 
 Sci-fi components for React and Vue, built on Tailwind CSS 4. Angular frames,
 glowing lines and HUD panels, as source files you copy into your project and own.
