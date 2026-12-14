@@ -4,6 +4,8 @@ import * as datePickerMachine from "@zag-js/date-picker";
 import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
 import { Portal } from "@/components/ui/portal";
+import { usePresence } from "@/components/ui/presence";
+import type { AnimatePreset } from "@/components/ui/animate";
 import { DatePickerCalendar, DatePickerRoot, showEnd, useDatePickerContext } from "@/components/ui/date-picker";
 
 // A button that opens two months side by side, with named ranges down the left:
@@ -143,16 +145,25 @@ function DateRangePickerContent({
   presets = RANGE_PRESETS,
   hint = "Or pick a first and last day on the calendar.",
   className,
+  animation,
   children,
-}: React.PropsWithChildren<{ presets?: DateRangePreset[] | false; hint?: string | false; className?: string }>) {
+}: React.PropsWithChildren<{
+  presets?: DateRangePreset[] | false;
+  hint?: string | false;
+  className?: string;
+  /** A preset from Animate to appear and disappear with. */
+  animation?: AnimatePreset;
+}>) {
   const api = useDatePickerContext();
   const positionerProps = api.getPositionerProps();
+  const presence = usePresence(api.open, animation);
 
   return (
     <Portal>
       <div {...positionerProps} style={{ ...positionerProps.style, zIndex: 70 }}>
         <div
           {...api.getContentProps()}
+          {...(animation ? { hidden: !presence.present, ref: presence.ref } : {})}
           data-slot="date-range-picker-content"
           className={twMerge([
             "relative isolate outline-none flex flex-col sm:flex-row px-[var(--date-range-picker-content-padding-x,0rem)] py-[var(--date-range-picker-content-padding-y,0rem)] [--color-frame-1-stroke:var(--date-range-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-range-picker-content-frame-1-fill,var(--color-background))]",

@@ -59,6 +59,8 @@ const DEMO_NAMES: Record<string, string> = { "date-picker": "datepicker", "date-
 const DESCRIPTIONS: Record<string, string> = {
   accordion: "A vertically stacked set of interactive headings.",
   alert: "Displays a callout for user attention.",
+  animate:
+    "Sci-fi presets for things appearing and disappearing, in hard steps: blinky, glitch, trail, stroke-n-fill, shuffle, crash-n-blink, slide-n-blink, color-flash, build-on. Also opens and closes Menu, Select, Combobox, Dialog, Sheet and Alert Dialog through their animation prop.",
   "alert-dialog":
     "A modal dialog that interrupts the user with important content and expects a response.",
   avatar: "An image element with a fallback for representing a user.",

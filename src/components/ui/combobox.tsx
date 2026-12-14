@@ -7,6 +7,7 @@ import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
 import { Portal } from "@/components/ui/portal";
 import { usePresence } from "@/components/ui/presence";
+import type { AnimatePreset } from "@/components/ui/animate";
 import { ChevronsUpDown, Search, Check } from "lucide-react";
 
 const ComboboxContext = createContext<ReturnType<typeof combobox.connect> | null>(
@@ -66,9 +67,14 @@ function ComboboxTrigger() {
 function ComboboxContent({
   children,
   className,
-}: React.PropsWithChildren<{ className?: string }>) {
+  animation,
+}: React.PropsWithChildren<{
+  className?: string;
+  /** A preset from Animate to open and close with, in place of the fade and zoom. */
+  animation?: AnimatePreset;
+}>) {
   const api = useComboboxContext();
-  const { present, ref } = usePresence(api.open);
+  const { present, ref } = usePresence(api.open, animation);
 
   const positionerProps = api.getPositionerProps();
 
@@ -82,8 +88,8 @@ function ComboboxContent({
           hidden={!present}
           className={twMerge([
             "group relative min-w-[max(var(--reference-width),var(--combobox-content-min-width,0px))] outline-none data-[placement^=bottom]:mt-[calc(var(--combobox-content-gap,4px)-8px)] data-[placement^=top]:mb-[calc(var(--combobox-content-gap,4px)-8px)]",
-            "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
-            "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
+            !animation && "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
+            !animation && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
             "[--color-frame-1-stroke:var(--combobox-content-frame-1-stroke,var(--color-primary))]",
             "[--color-frame-1-fill:var(--combobox-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
             "[--color-frame-2-stroke:var(--combobox-content-frame-2-stroke,var(--color-accent))]",

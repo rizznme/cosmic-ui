@@ -1,4 +1,4 @@
-import { createContext, useContext, useId } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as toast from "@zag-js/toast";
@@ -7,6 +7,7 @@ import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
 import { Portal } from "@/components/ui/portal";
 import { X } from "lucide-react";
+import { animate, holdStill, type AnimatePreset } from "@/components/ui/animate";
 
 const createToaster = toast.createStore;
 
@@ -61,12 +62,40 @@ function ToasterRoot({
 function ToastRoot({
   children,
   className,
-}: React.PropsWithChildren<{ className?: string }>) {
+  animation,
+}: React.PropsWithChildren<{
+  className?: string;
+  /**
+   * A preset from Animate to appear and disappear with, in place of the slide.
+   * The way out lasts the toaster's removeDelay (200ms unless you set one).
+   */
+  animation?: AnimatePreset;
+}>) {
   const api = useToastContext();
+  const rootProps = api.getRootProps();
+  const root = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const removeDelay = parseFloat(String((rootProps.style as Record<string, string>)?.["--remove-delay"] ?? "200"));
+
+  useLayoutEffect(() => {
+    const outer = root.current;
+    const inner = box.current;
+    if (!animation || !outer || !inner) return;
+    // Held still while it plays: the preset is the whole entrance and exit.
+    const release = holdStill(outer, !api.visible);
+    const handle = animate(inner, animation, api.visible ? {} : { direction: "out", duration: removeDelay });
+    // In: let go once it is in, so the stack can move it again.
+    if (api.visible) handle.finished.then(release);
+    return () => {
+      handle.cancel();
+      release();
+    };
+  }, [animation, api.visible]);
 
   return (
     <div
-      {...api.getRootProps()}
+      {...rootProps}
+      ref={root}
       className={twMerge([
         "[translate:var(--x)_var(--y)] [scale:var(--scale)] [z-index:var(--z-index)] [height:var(--height)] [opacity:var(--opacity)] [will-change:translate,scale]",
         "[transition:translate_400ms,_scale_400ms,_opacity_400ms] [transition-timing-function:cubic-bezier(0.21,_1.02,_0.73,_1)]",
@@ -75,6 +104,7 @@ function ToastRoot({
     >
       <div {...api.getGhostBeforeProps()} />
       <div data-slot="toast"
+        ref={box}
         className={twMerge([
           "relative me-1 px-[var(--toast-padding-x,1rem)] py-[var(--toast-padding-y,1rem)] font-[family-name:var(--font-cosmic,var(--font-orbitron))]",
           "[--color-frame-1-stroke:var(--toast-frame-1-stroke,var(--color-primary))]",

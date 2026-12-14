@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, X } from "lucide-r
 import { useMachine, normalizeProps } from "@zag-js/react";
 import * as datePickerMachine from "@zag-js/date-picker";
 import { Portal } from "@/components/ui/portal";
+import { usePresence } from "@/components/ui/presence";
+import type { AnimatePreset } from "@/components/ui/animate";
 
 const DatePickerContext = createContext<ReturnType<typeof datePickerMachine.connect> | null>(
   null
@@ -85,20 +87,27 @@ function DatePickerControl({ className }: { className?: string }) {
 }
 
 // Wraps <DatePickerCalendar> in a floating popover. getContentProps() already
-// manages its own `hidden` state, so unlike Dialog/Combobox this doesn't need
-// a separate presence hook for an exit animation.
+// manages its own `hidden` state; only with an `animation` does presence take
+// over, to keep it there while it plays out.
 function DatePickerContent({
   children,
   className,
-}: React.PropsWithChildren<{ className?: string }>) {
+  animation,
+}: React.PropsWithChildren<{
+  className?: string;
+  /** A preset from Animate to appear and disappear with. */
+  animation?: AnimatePreset;
+}>) {
   const api = useDatePickerContext();
   const positionerProps = api.getPositionerProps();
+  const presence = usePresence(api.open, animation);
 
   return (
     <Portal>
       <div {...positionerProps} style={{ ...positionerProps.style, zIndex: 70 }}>
         <div
           {...api.getContentProps()}
+          {...(animation ? { hidden: !presence.present, ref: presence.ref } : {})}
           data-slot="date-picker-content"
           className={twMerge(["relative isolate outline-none px-[var(--date-picker-content-padding-x,0.5rem)] py-[var(--date-picker-content-padding-y,0.5rem)] [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]", className])}
         >

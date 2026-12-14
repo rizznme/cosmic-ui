@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 import { useState, useContext, createContext } from "react";
 import { usePresence } from "@/components/ui/presence";
+import type { AnimatePreset } from "@/components/ui/animate";
 
 const PresentContext = createContext<{
   present: boolean;
@@ -14,10 +15,14 @@ const PresentContext = createContext<{
 function AlertRoot({
   className,
   children,
+  animation,
   ...rest
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & {
+  /** A preset from Animate to appear with, and to disappear with when closed. */
+  animation?: AnimatePreset;
+}) {
   const [present, setPresent] = useState(true);
-  const { present: mounted, ref } = usePresence(present);
+  const { present: mounted, ref } = usePresence(present, animation);
 
   return (
     <PresentContext.Provider
@@ -33,7 +38,7 @@ function AlertRoot({
         data-state={present ? "open" : "closed"}
         className={twMerge([
           "relative px-[var(--alert-padding-x,1rem)] py-[var(--alert-padding-y,1rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]",
-          "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200",
+          !animation && "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200",
           "[--color-frame-1-stroke:var(--alert-frame-1-stroke,var(--color-primary))]",
           "[--color-frame-1-fill:var(--alert-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
           "[--color-frame-2-stroke:var(--alert-frame-2-stroke,var(--color-primary))]",

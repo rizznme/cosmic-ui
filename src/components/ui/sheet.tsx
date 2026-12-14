@@ -8,6 +8,7 @@ import * as dialogMachine from "@zag-js/dialog";
 import { Button } from "@/components/ui/button";
 import { Portal } from "@/components/ui/portal";
 import { usePresence } from "@/components/ui/presence";
+import type { AnimatePreset } from "@/components/ui/animate";
 
 const SheetContext = createContext<ReturnType<typeof dialogMachine.connect> | null>(
   null
@@ -59,11 +60,17 @@ const sideClasses: Record<SheetSide, string> = {
 function SheetContent({
   children,
   className,
+  animation,
   side = "right",
-}: React.PropsWithChildren<{ className?: string; side?: SheetSide }>) {
+}: React.PropsWithChildren<{
+  className?: string;
+  /** A preset from Animate to open and close with, in place of the fade and zoom. */
+  animation?: AnimatePreset;
+  side?: SheetSide;
+}>) {
   const api = useSheetContext();
   const backdrop = usePresence(api.open);
-  const content = usePresence(api.open);
+  const content = usePresence(api.open, animation);
 
   return (
     <Portal>
@@ -81,8 +88,8 @@ function SheetContent({
           hidden={!content.present}
           className={twMerge([
             "outline-none fixed z-50 px-[var(--sheet-content-padding-x,1.5rem)] py-[var(--sheet-content-padding-y,1.5rem)] isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]",
-            "[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300",
-            "[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250",
+            !animation && "[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300",
+            !animation && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250",
             sideClasses[side],
             className,
           ])}

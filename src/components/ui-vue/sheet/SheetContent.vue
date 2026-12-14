@@ -5,12 +5,15 @@ import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
 import { presetFrames } from "@/components/ui-vue/preset";
 import Portal from "@/components/ui-vue/portal.vue";
 import { usePresence } from "@/components/ui-vue/presence";
+import type { AnimatePreset } from "@/components/ui-vue/animate";
 import { SheetApiKey } from "./context";
 
 type SheetSide = "top" | "right" | "bottom" | "left";
 
-const { class: className, side = "right" } = defineProps<{
+const { class: className, side = "right", animation } = defineProps<{
   class?: string;
+  /** A preset from Animate to open and close with, in place of the fade and zoom. */
+  animation?: AnimatePreset;
   side?: SheetSide;
 }>();
 
@@ -19,7 +22,7 @@ if (!injectedApi) throw new Error("Sheet parts must be used within <SheetRoot>")
 const api = injectedApi;
 
 const backdrop = usePresence(() => api.value.open);
-const content = usePresence(() => api.value.open);
+const content = usePresence(() => api.value.open, () => animation);
 
 // Each side needs its own edge, size, border, and slide direction - the rest
 // of the class list (positioning strategy, animation timing, surface) stays
@@ -54,8 +57,8 @@ const framePaths = presetFrames["sheet-content"] ?? parsePaths(
         :class="
           twMerge([
             'outline-none fixed z-50 px-[var(--sheet-content-padding-x,1.5rem)] py-[var(--sheet-content-padding-y,1.5rem)] isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]',
-            `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
-            `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
+            !animation && `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
+            !animation && `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
             sideClasses[side],
             className,
           ])
