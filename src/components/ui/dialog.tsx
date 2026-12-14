@@ -52,7 +52,7 @@ function DialogContent({
 }>) {
   const api = useDialogContext();
   const backdrop = usePresence(api.open);
-  const content = usePresence(api.open, animation);
+  const content = usePresence(api.open, animation, "--dialog-content-animation");
 
   return (
     <Portal>
@@ -70,8 +70,8 @@ function DialogContent({
           hidden={!content.present}
           className={twMerge([
             "outline-none backdrop-blur-sm fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] sm:max-w-[var(--dialog-content-max-width,32rem)] px-[var(--dialog-content-padding-x,1.5rem)] py-[var(--dialog-content-padding-y,1.5rem)]",
-            !animation && "[&[data-state='open']]:animate-in [&[data-state='open']]:fade-in-0 [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:duration-250",
-            !animation && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:duration-400",
+            !content.animated && "[&[data-state='open']]:animate-in [&[data-state='open']]:fade-in-0 [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:duration-250",
+            !content.animated && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:duration-400",
             "[--color-frame-1-stroke:var(--dialog-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_50%,transparent))]",
             "[--color-frame-1-fill:var(--dialog-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
             "[--color-frame-2-stroke:var(--dialog-content-frame-2-stroke,var(--color-accent))]",

@@ -18,7 +18,7 @@ const injectedApi = inject(ComboboxApiKey);
 if (!injectedApi) throw new Error("Combobox parts must be used within <ComboboxRoot>");
 const api = injectedApi;
 
-const presence = usePresence(() => api.value.open, () => animation);
+const presence = usePresence(() => api.value.open, () => animation, "--combobox-content-animation");
 
 const positionerStyle = computed(() => ({
   ...api.value.getPositionerProps().style,
@@ -41,8 +41,8 @@ const framePaths = presetFrames["combobox-content"] ?? parsePaths(
         :class="
           twMerge([
             'group relative min-w-[max(var(--reference-width),var(--combobox-content-min-width,0px))] outline-none data-[placement^=bottom]:mt-[calc(var(--combobox-content-gap,4px)-8px)] data-[placement^=top]:mb-[calc(var(--combobox-content-gap,4px)-8px)]',
-            !animation && `[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2`,
-            !animation && `[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200`,
+            !presence.animated.value && `[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2`,
+            !presence.animated.value && `[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200`,
             '[--color-frame-1-stroke:var(--combobox-content-frame-1-stroke,var(--color-primary))]',
             '[--color-frame-1-fill:var(--combobox-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]',
             '[--color-frame-2-stroke:var(--combobox-content-frame-2-stroke,var(--color-accent))]',

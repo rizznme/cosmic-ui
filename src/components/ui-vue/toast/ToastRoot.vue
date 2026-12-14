@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
-import { animate, holdStill, type AnimateHandle, type AnimatePreset } from "@/components/ui-vue/animate";
+import { animate, holdStill, presetFrom, type AnimateHandle, type AnimatePreset } from "@/components/ui-vue/animate";
 import { twMerge } from "tailwind-merge";
 import Frame, { parsePaths } from "@/components/ui-vue/frame.vue";
 import { presetFrames } from "@/components/ui-vue/preset";
@@ -28,9 +28,12 @@ const removeDelay = computed(() =>
 let stop = () => {};
 watch(
   [() => api.value.visible, () => animation, root, box],
-  ([visible, preset, outer, inner]) => {
+  ([visible, own, outer, inner]) => {
     stop();
-    if (!preset || !outer || !inner) return;
+    if (!outer || !inner) return;
+    // Its own, or else the one its design sets.
+    const preset = own ?? presetFrom(inner, "--toast-animation");
+    if (!preset) return;
     // Held still while it plays: the preset is the whole entrance and exit.
     const release = holdStill(outer, !visible);
     const handle: AnimateHandle = animate(

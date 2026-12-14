@@ -57,11 +57,16 @@ export type { FrameSet };
 </script>
 
 <script setup lang="ts">
-import { computed, ref, watch, onUnmounted, useAttrs } from "vue";
+import { computed, ref, watch, onMounted, onUnmounted, useAttrs } from "vue";
 import { twMerge } from "tailwind-merge";
 import { setupSvgRenderer } from "@left4code/svg-renderer";
+import { watchAppear } from "@/components/ui-vue/animate";
 
 defineOptions({ inheritAttrs: false });
+
+// Entrances a design gives its parts (see watchAppear). Before the first
+// paint, so a part that enters is never seen first in its place.
+onMounted(watchAppear);
 
 const props = defineProps<{
   class?: string;

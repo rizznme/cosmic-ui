@@ -22,7 +22,7 @@ if (!injectedApi) throw new Error("Sheet parts must be used within <SheetRoot>")
 const api = injectedApi;
 
 const backdrop = usePresence(() => api.value.open);
-const content = usePresence(() => api.value.open, () => animation);
+const content = usePresence(() => api.value.open, () => animation, "--sheet-content-animation");
 
 // Each side needs its own edge, size, border, and slide direction - the rest
 // of the class list (positioning strategy, animation timing, surface) stays
@@ -57,8 +57,8 @@ const framePaths = presetFrames["sheet-content"] ?? parsePaths(
         :class="
           twMerge([
             'outline-none fixed z-50 px-[var(--sheet-content-padding-x,1.5rem)] py-[var(--sheet-content-padding-y,1.5rem)] isolate overflow-y-auto [--color-frame-1-stroke:var(--sheet-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--sheet-content-frame-1-fill,var(--color-background))]',
-            !animation && `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
-            !animation && `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
+            !content.animated.value && `[&[data-state='open']]:animate-in [&[data-state='open']]:duration-300`,
+            !content.animated.value && `[&[data-state='closed']]:animate-out [&[data-state='closed']]:duration-250`,
             sideClasses[side],
             className,
           ])

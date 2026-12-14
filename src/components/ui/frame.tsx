@@ -1,6 +1,7 @@
 import { useRef, useEffect, useLayoutEffect } from "react";
 import { twMerge } from "tailwind-merge";
 import { type Paths, setupSvgRenderer } from "@left4code/svg-renderer";
+import { watchAppear } from "@/components/ui/animate";
 
 // useLayoutEffect draws before the browser paints, so there's never a frame
 // where the text is visible but the border isn't. useEffect (paints, then
@@ -82,6 +83,10 @@ function Frame({
 } & React.ComponentProps<"svg">) {
   const resolvedPaths = paths ?? (frames && frame ? frames[frame] : undefined);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  // Entrances a design gives its parts (see watchAppear). Before the first
+  // paint, so a part that enters is never seen first in its place.
+  useIsomorphicLayoutEffect(watchAppear, []);
 
   useIsomorphicLayoutEffect(() => {
     if (svgRef.current && svgRef.current.parentElement && resolvedPaths) {

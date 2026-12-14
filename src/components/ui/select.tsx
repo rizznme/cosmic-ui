@@ -77,7 +77,7 @@ function SelectContent({
   animation?: AnimatePreset;
 }>) {
   const api = useSelectContext();
-  const { present, ref } = usePresence(api.open, animation);
+  const { present, ref, animated } = usePresence(api.open, animation, "--select-content-animation");
 
   const positionerProps = api.getPositionerProps();
 
@@ -91,8 +91,8 @@ function SelectContent({
           hidden={!present}
           className={twMerge([
             "group relative min-w-[max(var(--reference-width),var(--select-content-min-width,0px))] px-[var(--select-content-padding-x,0.25rem)] py-[var(--select-content-padding-y,0.25rem)] outline-none data-[placement^=bottom]:mt-[calc(var(--select-content-gap,4px)-8px)] data-[placement^=top]:mb-[calc(var(--select-content-gap,4px)-8px)]",
-            !animation && "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
-            !animation && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
+            !animated && "[&[data-state='open']]:animate-in [&[data-state='open']]:zoom-in-80 [&[data-state='open']]:fade-in-0 [&[data-state='open']]:duration-200 [&[data-state='open'][data-placement='bottom-start']]:slide-in-from-top-2 [&[data-state='open'][data-placement='left-start']]:slide-in-from-right-2 [&[data-state='open'][data-placement='right-start']]:slide-in-from-left-2 [&[data-state='open'][data-placement='top-start']]:slide-in-from-bottom-2",
+            !animated && "[&[data-state='closed']]:animate-out [&[data-state='closed']]:zoom-out-80 [&[data-state='closed']]:fade-out-0 [&[data-state='closed']]:duration-200",
             "[--color-frame-1-stroke:var(--select-content-frame-1-stroke,var(--color-primary))]",
             "[--color-frame-1-fill:var(--select-content-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]",
             "[--color-frame-2-stroke:var(--select-content-frame-2-stroke,var(--color-accent))]",

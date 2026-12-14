@@ -156,14 +156,15 @@ function DateRangePickerContent({
 }>) {
   const api = useDatePickerContext();
   const positionerProps = api.getPositionerProps();
-  const presence = usePresence(api.open, animation);
+  const presence = usePresence(api.open, animation, "--date-range-picker-content-animation");
 
   return (
     <Portal>
       <div {...positionerProps} style={{ ...positionerProps.style, zIndex: 70 }}>
         <div
           {...api.getContentProps()}
-          {...(animation ? { hidden: !presence.present, ref: presence.ref } : {})}
+          ref={presence.ref}
+          {...(presence.animated ? { hidden: !presence.present } : {})}
           data-slot="date-range-picker-content"
           className={twMerge([
             "relative isolate outline-none flex flex-col sm:flex-row px-[var(--date-range-picker-content-padding-x,0rem)] py-[var(--date-range-picker-content-padding-y,0rem)] [--color-frame-1-stroke:var(--date-range-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-range-picker-content-frame-1-fill,var(--color-background))]",

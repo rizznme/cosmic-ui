@@ -30,9 +30,9 @@ if (!injectedApi) throw new Error("DateRangePicker parts must be used within <Da
 const api = injectedApi;
 // Zag hides it on its own; only with an animation does presence take over, to
 // keep it there while it plays out.
-const presence = usePresence(() => api.value.open, () => animation);
+const presence = usePresence(() => api.value.open, () => animation, "--date-range-picker-content-animation");
 const contentProps = computed(() =>
-  animation ? { ...api.value.getContentProps(), hidden: !presence.present.value } : api.value.getContentProps(),
+  presence.animated.value ? { ...api.value.getContentProps(), hidden: !presence.present.value } : api.value.getContentProps(),
 );
 const framePaths = presetFrames["date-range-picker-content"] ?? parsePaths(
   '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'

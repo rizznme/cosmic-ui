@@ -561,3 +561,73 @@ export function holdStill(el: HTMLElement, pin = false): () => void {
     Object.assign(el.style, before);
   };
 }
+
+/**
+ * The preset a design gives a part, read off the page: a design sets it as a
+ * CSS variable (`--menu-content-animation: glitch`), like its sizes and colours.
+ * Anything that isn't a preset's name, `none` included, means none.
+ */
+export function presetFrom(el: Element, cssVar: string): AnimatePreset | undefined {
+  const value = getComputedStyle(el).getPropertyValue(cssVar).trim();
+  return (animatePresets as readonly string[]).includes(value) ? (value as AnimatePreset) : undefined;
+}
+
+/**
+ * The variable a design sets on a part to give it an entrance, on the part's
+ * own element: `[data-slot="button"] { --cosmic-appear: glitch }`. Registered
+ * as not inherited, so a Card's never reaches the Button inside it.
+ */
+export const APPEAR_VAR = "--cosmic-appear";
+
+let watching = false;
+
+/**
+ * Plays each part's entrance, once, the first time it comes into view: every
+ * element with a `data-slot` and a preset on APPEAR_VAR, now and as they are
+ * added. Frame starts it, so any component drawn with one takes part. Calling
+ * it again does nothing.
+ */
+export function watchAppear() {
+  if (watching || typeof document === "undefined" || typeof IntersectionObserver === "undefined") return;
+  watching = true;
+
+  const seen = new WeakSet<Element>();
+  const held = new WeakMap<Element, Animation>();
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        io.unobserve(target);
+        held.get(target)?.cancel();
+        const preset = presetFrom(target, APPEAR_VAR);
+        if (preset && target instanceof HTMLElement) animate(target, preset);
+      }
+    },
+    { rootMargin: "0px 0px -5% 0px" },
+  );
+
+  const check = (el: Element) => {
+    if (seen.has(el) || !(el instanceof HTMLElement) || typeof el.animate !== "function") return;
+    seen.add(el);
+    const preset = presetFrom(el, APPEAR_VAR);
+    if (!preset || reducedMotion()) return;
+    // Where the variable is inherited after all (a browser without
+    // @property), the part it is set on plays it, not everything inside.
+    const parent = el.parentElement;
+    if (parent && presetFrom(parent, APPEAR_VAR) === preset) return;
+    // Hidden until it plays, so it never shows for a frame before. Without an
+    // end, so Frame's renderer doesn't keep redrawing for it.
+    held.set(el, el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: Infinity }));
+    io.observe(el);
+  };
+  const scan = (root: ParentNode) => {
+    if (root instanceof Element && root.hasAttribute("data-slot")) check(root);
+    root.querySelectorAll("[data-slot]").forEach(check);
+  };
+
+  scan(document);
+  new MutationObserver((records) => {
+    for (const record of records) record.addedNodes.forEach((node) => node instanceof Element && scan(node));
+  }).observe(document.documentElement, { childList: true, subtree: true });
+}

@@ -110,9 +110,25 @@ function compileSizes(part, source, where) {
   ];
 }
 
+/** Where a part's entrance is set: on its own element, and nowhere else. */
+const APPEAR_VAR = "--cosmic-appear";
+// Not inherited, or a Card's entrance would be every part's inside it too.
+const APPEAR_PROPERTY = `@property ${APPEAR_VAR} {\n  syntax: "*";\n  inherits: false;\n}`;
+
+/**
+ * The Animate preset of a part, as the variable its component reads: for one
+ * that opens and closes, what it does that with; for every other part, what it
+ * enters with when it first comes into view. Only by name, like a font: one
+ * this version doesn't know is left out, and the part keeps its own look.
+ */
+function animationOf(source, schema) {
+  const name = source.animation;
+  return typeof name === "string" && (schema.animations ?? []).includes(name) ? name : null;
+}
+
 /**
  * @param {any} preset An exported preset file.
- * @param {{ version: number, theme?: Record<string, string>, fonts?: Record<string, any>, components: Record<string, { parts: Record<string, any> }> }} schema
+ * @param {{ version: number, theme?: Record<string, string>, fonts?: Record<string, any>, animations?: readonly string[], components: Record<string, { parts: Record<string, any> }> }} schema
  * @returns {{ frames: Record<string, any>, css: string, font: { name: string, package: string, imports: string[] } | null, components: string[], unknown: string[] }}
  */
 export function compilePreset(preset, schema) {
@@ -123,6 +139,7 @@ export function compilePreset(preset, schema) {
 
   const frames = {};
   const rules = [];
+  let appears = false;
   const components = [];
   const seen = new Set();
   const rule = (selector, lines) => {
@@ -161,14 +178,22 @@ export function compilePreset(preset, schema) {
         }
       }
       if (part.stockFrames) frames[slot] = compileFrames(source.frames, part, where, states, color);
-      rule(part.scope, compileSizes(part, source, where));
+      const animation = animationOf(source, schema);
+      rule(part.scope, [...compileSizes(part, source, where), ...(animation && part.animation ? [`${part.animation}: ${animation};`] : [])]);
+      if (animation && part.appear) {
+        appears = true;
+        rule(`[data-slot="${slot}"]`, [`${APPEAR_VAR}: ${animation};`]);
+      }
       for (const [state, lines] of Object.entries(states)) rule(part.states[state].selector, lines);
     }
   }
 
   return {
     frames,
-    css: rules.map((r) => `${r.selector} {\n${r.lines.map((l) => `  ${l}`).join("\n")}\n}`).join("\n\n"),
+    css: [
+      ...(appears ? [APPEAR_PROPERTY] : []),
+      ...rules.map((r) => `${r.selector} {\n${r.lines.map((l) => `  ${l}`).join("\n")}\n}`),
+    ].join("\n\n"),
     font: font
       ? {
           name: font.label,

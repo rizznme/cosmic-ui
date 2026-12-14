@@ -47,6 +47,10 @@ export type PartSchema = {
   vars: Record<string, string[]>;
   /** CSS variable -> the text size it is the line height for, and how many times that. */
   lineHeights: Record<string, [string, number]>;
+  /** For a part that appears and disappears: the CSS variable naming the Animate preset it does that with. */
+  animation?: string;
+  /** Every other part: it can have an Animate preset it enters with, once, when it first comes into view. */
+  appear?: boolean;
 };
 
 export type ComponentSchema = {
@@ -119,7 +123,15 @@ const one = (selector: string) => ({ default: { label: "Default", selector } });
 function part(
   slot: string,
   label: string,
-  options: { frames?: number; prefix?: string; scope?: string; inherits?: string; states?: PartSchema["states"] },
+  options: {
+    frames?: number;
+    prefix?: string;
+    scope?: string;
+    inherits?: string;
+    states?: PartSchema["states"];
+    /** It appears and disappears, so a design can give it an Animate preset to do that with. */
+    animated?: boolean;
+  },
   ...fields: Fields[]
 ): Record<string, PartSchema> {
   const self = `[data-slot="${slot}"]`;
@@ -136,6 +148,7 @@ function part(
       settings: fields.flatMap((f) => f.settings ?? []),
       vars: Object.assign({}, ...fields.map((f) => f.vars)),
       lineHeights: Object.assign({}, ...fields.map((f) => f.lineHeights)),
+      ...(options.animated ? { animation: `${options.prefix ?? `--${slot}`}-animation` } : { appear: true }),
     },
   };
 }
@@ -185,7 +198,7 @@ const dropdown = (slot: string, gap: number, ...pad: [number, number, number, nu
   part(
     slot,
     "Dropdown",
-    { frames: 4 },
+    { frames: 4, animated: true },
     size(`--${slot}-gap`, "gap", "Spacing", "Gap to trigger", gap, [0, 64], "To trigger"),
     size(`--${slot}-item-gap`, "itemGap", "Spacing", "Gap between items", 2, [0, 48], "Items"),
     padding(`--${slot}`, ...pad),
@@ -302,7 +315,7 @@ export const schemas: Record<string, ComponentSchema> = {
       ...part(
         "dialog-content",
         "Window",
-        { frames: 5 },
+        { frames: 5, animated: true },
         padding("--dialog-content", 24, 24, 24, 24),
         size("--dialog-content-max-width", "maxWidth", "Size", "Max width", 512, [160, 1200]),
         color("--dialog-content-glow-color", "glow", "Glow", "Glow", tint("primary", 50)),
@@ -315,7 +328,7 @@ export const schemas: Record<string, ComponentSchema> = {
   alert: {
     label: "Alert",
     parts: {
-      ...part("alert", "Box", { frames: 3 }, padding("--alert", 16, 16, 16, 16), glow("--alert")),
+      ...part("alert", "Box", { animated: true, frames: 3 }, padding("--alert", 16, 16, 16, 16), glow("--alert")),
       ...title("alert-title"),
       ...description("alert-description"),
       ...closeButton("alert-close", 6),
@@ -324,7 +337,7 @@ export const schemas: Record<string, ComponentSchema> = {
   toast: {
     label: "Toast",
     parts: {
-      ...part("toast", "Box", { frames: 2 }, padding("--toast", 16, 16, 16, 16)),
+      ...part("toast", "Box", { animated: true, frames: 2 }, padding("--toast", 16, 16, 16, 16)),
       ...title("toast-title"),
       ...description("toast-description"),
       ...closeButton("toast-close", 6),
@@ -462,24 +475,24 @@ Object.assign(schemas, {
     parts: part(
       "alert-dialog-content",
       "Window",
-      { frames: 1 },
+      { frames: 1, animated: true },
       padding("--alert-dialog-content", 24, 24, 24, 24),
       size("--alert-dialog-content-max-width", "maxWidth", "Size", "Max width", 512, [160, 1200]),
     ),
   },
-  sheet: { label: "Sheet", parts: part("sheet-content", "Panel", { frames: 1 }, padding("--sheet-content", 24, 24, 24, 24)) },
+  sheet: { label: "Sheet", parts: part("sheet-content", "Panel", { frames: 1, animated: true }, padding("--sheet-content", 24, 24, 24, 24)) },
   "date-picker": {
     label: "Date Picker",
     parts: {
       ...part("date-picker-control", "Field", { frames: 1 }, padding("--date-picker-control", 10, 16, 10, 16), textSize("--date-picker-control")),
-      ...part("date-picker-content", "Calendar", { frames: 1 }, padding("--date-picker-content", 8, 8, 8, 8)),
+      ...part("date-picker-content", "Calendar", { frames: 1, animated: true }, padding("--date-picker-content", 8, 8, 8, 8)),
     },
   },
   "date-range-picker": {
     label: "Date Range Picker",
     parts: {
       ...part("date-range-picker-trigger", "Button", { frames: 1 }, padding("--date-range-picker-trigger", 10, 16, 10, 16), textSize("--date-range-picker-trigger")),
-      ...part("date-range-picker-content", "Panel", { frames: 1 }, padding("--date-range-picker-content", 0, 0, 0, 0)),
+      ...part("date-range-picker-content", "Panel", { frames: 1, animated: true }, padding("--date-range-picker-content", 0, 0, 0, 0)),
     },
   },
   "number-input": { label: "Number Input", parts: part("number-input-control", "Field", { frames: 1 }, textSize("--number-input-control")) },
@@ -555,4 +568,21 @@ export const fonts: Record<string, Font> = {
 };
 
 /** What /r/presets.json serves, and what compilePreset expects. */
-export const presetSchema = { version: PRESET_VERSION, theme: themeColors, fonts, components: schemas };
+/**
+ * What a part's `animation` may be: the names of the Animate presets. Written
+ * out rather than imported, because this file is read on its own, by Node
+ * included; cli/test/preset.test.mjs keeps it the same as animatePresets.
+ */
+export const animations: readonly string[] = [
+  "blinky",
+  "glitch",
+  "trail",
+  "stroke-n-fill",
+  "shuffle",
+  "crash-n-blink",
+  "slide-n-blink",
+  "color-flash",
+  "build-on",
+];
+
+export const presetSchema = { version: PRESET_VERSION, theme: themeColors, fonts, animations, components: schemas };

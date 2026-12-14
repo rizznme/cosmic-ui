@@ -7,7 +7,7 @@ import { Frame, parsePaths } from "@/components/ui/frame";
 import { presetFrames } from "@/components/ui/preset";
 import { Portal } from "@/components/ui/portal";
 import { X } from "lucide-react";
-import { animate, holdStill, type AnimatePreset } from "@/components/ui/animate";
+import { animate, holdStill, presetFrom, type AnimatePreset } from "@/components/ui/animate";
 
 const createToaster = toast.createStore;
 
@@ -80,10 +80,13 @@ function ToastRoot({
   useLayoutEffect(() => {
     const outer = root.current;
     const inner = box.current;
-    if (!animation || !outer || !inner) return;
+    if (!outer || !inner) return;
+    // Its own, or else the one its design sets.
+    const preset = animation ?? presetFrom(inner, "--toast-animation");
+    if (!preset) return;
     // Held still while it plays: the preset is the whole entrance and exit.
     const release = holdStill(outer, !api.visible);
-    const handle = animate(inner, animation, api.visible ? {} : { direction: "out", duration: removeDelay });
+    const handle = animate(inner, preset, api.visible ? {} : { direction: "out", duration: removeDelay });
     // In: let go once it is in, so the stack can move it again.
     if (api.visible) handle.finished.then(release);
     return () => {

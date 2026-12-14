@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type HTMLAttributes } from "react";
-import { animate, animatePresets, holdStill, type AnimateHandle, type AnimateOptions, type AnimatePreset } from "./core";
+import { animate, animatePresets, holdStill, presetFrom, watchAppear, APPEAR_VAR, type AnimateHandle, type AnimateOptions, type AnimatePreset } from "./core";
 
 type AnimateProps = HTMLAttributes<HTMLElement> & {
   /** Which preset to play. */
@@ -116,5 +116,5 @@ function Animate({
   );
 }
 
-export { Animate, animate, animatePresets, holdStill };
+export { Animate, animate, animatePresets, holdStill, presetFrom, watchAppear, APPEAR_VAR };
 export type { AnimatePreset, AnimateProps, AnimateHandle, AnimateOptions };

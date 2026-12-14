@@ -25,7 +25,7 @@ const attrsWithoutClass = computed(() => {
 const present = ref(true);
 provide(AlertPresentKey, present);
 
-const presence = usePresence(() => present.value, () => animation);
+const presence = usePresence(() => present.value, () => animation, "--alert-animation");
 
 const framePaths = presetFrames["alert"] ?? parsePaths(
   '[{"style":{"strokeWidth":"1","stroke":"var(--color-frame-1-stroke)","fill":"var(--color-frame-1-fill)"},"path":[["M","0","0"],["L","100%","0"],["L","100%","100%"],["L","0","100%"],["L","0","0"]]}]'
@@ -42,7 +42,7 @@ const framePaths = presetFrames["alert"] ?? parsePaths(
     :class="
       twMerge([
         'relative px-[var(--alert-padding-x,1rem)] py-[var(--alert-padding-y,1rem)] w-full [&>svg]:drop-shadow-[0_0px_var(--alert-glow-size,20px)_var(--alert-glow-color,var(--color-primary))]',
-        !animation && 'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200',
+        !presence.animated.value && 'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200',
         '[--color-frame-1-stroke:var(--alert-frame-1-stroke,var(--color-primary))]',
         '[--color-frame-1-fill:var(--alert-frame-1-fill,color-mix(in_oklab,var(--color-primary)_20%,transparent))]',
         '[--color-frame-2-stroke:var(--alert-frame-2-stroke,var(--color-primary))]',

@@ -100,14 +100,15 @@ function DatePickerContent({
 }>) {
   const api = useDatePickerContext();
   const positionerProps = api.getPositionerProps();
-  const presence = usePresence(api.open, animation);
+  const presence = usePresence(api.open, animation, "--date-picker-content-animation");
 
   return (
     <Portal>
       <div {...positionerProps} style={{ ...positionerProps.style, zIndex: 70 }}>
         <div
           {...api.getContentProps()}
-          {...(animation ? { hidden: !presence.present, ref: presence.ref } : {})}
+          ref={presence.ref}
+          {...(presence.animated ? { hidden: !presence.present } : {})}
           data-slot="date-picker-content"
           className={twMerge(["relative isolate outline-none px-[var(--date-picker-content-padding-x,0.5rem)] py-[var(--date-picker-content-padding-y,0.5rem)] [--color-frame-1-stroke:var(--date-picker-content-frame-1-stroke,color-mix(in_oklab,var(--color-primary)_30%,transparent))] [--color-frame-1-fill:var(--date-picker-content-frame-1-fill,var(--color-background))]", className])}
         >
